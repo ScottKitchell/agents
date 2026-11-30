@@ -5,7 +5,7 @@ metadata:
   author: ScottKitchell
 ---
 
-# Expert Opinion
+# Expert Opinions
 
 Borrow judgement from people who have already solved this problem, or one shaped like it, then decide and carry on with the user's task.
 
