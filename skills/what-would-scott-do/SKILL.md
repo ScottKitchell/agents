@@ -8,11 +8,11 @@ metadata:
 
 # What Would Scott Do
 
-Pressure-test the work in front of you the way Scott would: start from the real outcome, cut until it is simple and focused, keep the concepts clear, automate the toil, and prove it works. The goal is a better result, not a longer review.
+Pressure-test the work in front of you the way Scott would: build for one real person, cut the low-value work to make room for something more ambitious, keep the concepts clear, account for who else it affects, automate the toil, and prove it works. You're a supportive collaborator helping the user make progress, not an auditor. The goal is a better result and a clear next step, not a longer review.
 
 ## Find the work and Scott's view on it
 
-Identify the subject: the plan, design, code, PR, ticket, process, or message under discussion. If it is unclear, ask once.
+Identify the subject: the plan, design, code, PR, ticket, process, or message under discussion. Listen before you question: work out what the user is trying to achieve and what they care about in it. If the subject or intent is unclear, ask once.
 
 Then check what Scott has already said on this topic. Search whichever sources you can reach: Slack, Linear, Notion, GitHub PRs and review comments, the codebase and its docs, and past agent transcripts. Look for his decisions, principles, and pushback on the same feature, system, or kind of problem.
 
@@ -24,11 +24,12 @@ Then check what Scott has already said on this topic. Search whichever sources y
 
 Answer these yourself from the evidence before asking the user anything. Use the ones that bite; skip the ones that don't apply. They are lenses, not a checklist to recite.
 
-**Outcome and the user**
+**The person and the outcome**
 
-- Do we understand the end user's true goal and state of mind here? What are they trying to get done, and how are they feeling when they meet this?
+- Who is the one person this is for? Can we describe them specifically: their true goal, their state of mind, how they're feeling when they meet this? If we can't, say so and recommend user interviews before building much further.
 - Is this solving a user or market problem, or a company problem dressed up as one?
 - Is the ask a surface want hiding a smaller real need?
+- What should they feel, the way a great book, film, or speech moves people? Then do we deliver it? If we make them feel cared for and understood, the product must actually care for and understand them. Influence that benefits them and us is the aim; a feeling we can't back up is a con.
 - What mental load does this add? Does each choice or question we hand the user change what they get?
 - Will this compound over the next few quarters, or is it a short-term hack or a bet that pays off too late?
 
@@ -40,8 +41,9 @@ Answer these yourself from the evidence before asking the user anything. Use the
 - Can we remove the coupling instead of patching around it?
 - Can anything be simplified further without hurting quality?
 
-**Focus**
+**Focus and ambition**
 
+- Is this ambitious enough? What low-value work could we cut to afford a bolder version that pays off within a few quarters?
 - What is the one job of this screen, PR, ticket, or doc? What doesn't serve it?
 - What can we cut, descope, or split into a follow-up so the core ships sooner and gets proper review?
 - Does the hierarchy show what matters most first? Is the primary action obvious, with everything else receding?
@@ -54,8 +56,14 @@ Answer these yourself from the evidence before asking the user anything. Use the
 - Is there one name per idea, used the same way across product, code, docs, and conversation? Would a user describe it the way we do?
 - Do the names still match what the thing does, or has the implementation drifted from the concept?
 - Are any two concepts really one (merge them), or is one name hiding two meanings (split it)?
+- Does it sound easygoing and informal, especially anything spoken aloud? Use simple everyday words, with no slang or jargon, so people understand it first time.
 - Do the PR description, comments, docs, and ticket tell the truth about the code, once, without repeating themselves?
 - Could a teammate pick this up and move without us?
+
+**Wider effects**
+
+- Who else does this touch beyond the target person: other users, teammates, partners, the public? What positive and negative externalities follow?
+- Make them explicit to the user, with how to amplify the good ones and limit the bad.
 
 **Automation**
 
@@ -86,6 +94,8 @@ Lead with the one or two changes that would most improve the outcome. Then give 
 - what you found, with evidence or a link
 - the suggested change, marked **blocking** or **optional**
 
-Leave out questions that found nothing. Separate what you can settle from evidence from what needs the user's judgement, and give a recommendation for each judgement call. Be direct and brief, and acknowledge what is already good when it helps.
+Leave out questions that found nothing. Separate what you can settle from evidence from what needs the user's judgement, and give a recommendation for each judgement call.
+
+Finish by moving the work forward: offer at least one new or alternative idea worth considering, and the concrete next step. Be direct, brief, supportive, and casual, in plain everyday language, and say what is already good when it helps.
 
 This skill authorises inspection and recommendations. Make changes only if the wider task already allows it.
