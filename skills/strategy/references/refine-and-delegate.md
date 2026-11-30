@@ -2,7 +2,7 @@
 
 ## Refining a transition
 
-Every chosen action is a transition between two states, so it can be treated as a smaller strategy. Its source state becomes the starting state, its intended result becomes the desired state, and the five steps apply again. The child is a refinement of the parent transition, so keep the parent's rationale and constraints attached to it.
+Every chosen action is a transition between two states, so it can be treated as a smaller strategy. Its source state becomes the starting state, its intended result becomes the desired state, and the same components apply again. The child is a refinement of the parent transition, so keep the parent's rationale and constraints attached to it.
 
 Refine only where a real choice, obstacle, or uncertainty remains. Routine, well-understood actions need ordinary execution planning. Don't set a fixed recursion depth, and don't expand every hypothetical branch.
 
@@ -27,4 +27,4 @@ A hand-off means the section is ready to delegate. It does not authorise assigni
 
 ## Feeding back to the parent
 
-If a child strategy reveals a missing capability, an incompatible constraint, or an infeasible transition, revise the affected parent pathway and say what changed. Keep cross-team dependencies at the level where they can be coordinated, such as with a shared lead, so that two child strategies don't each assume the other will cover them.
+If a child strategy reveals a missing capability, an incompatible constraint, or an infeasible transition, the parent pathway needs revising. Follow "Strategies that ladder up" in SKILL.md, since the parent may have different owners. Keep cross-team dependencies at the level where they can be coordinated, such as with a shared lead, so that two child strategies don't each assume the other will cover them.

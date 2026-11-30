@@ -1,126 +1,116 @@
 ---
 name: strategy
-description: Develop, pressure-test, or refine a company, team, or individual strategy for reaching an outcome under constraints and uncertainty. Use for roadmaps, go-to-market, prioritisation, "how do we win", OKRs, career or personal direction, and reviewing an existing strategy. Not for scheduling tasks or executing an already chosen plan.
+description: Develops and strengthens a company, team, or personal strategy with the user over many sessions, keeping a persistent record. Use for "how do we win", go-to-market, roadmaps, prioritisation, OKRs, career direction, or updating a strategy. Not for executing a chosen plan.
 metadata:
   author: ScottKitchell
 ---
 
 # Strategy
 
-Develop the strategy with the user, usually over multiple turns. Work backwards from the desired outcome to discover what must become true, forwards to test whether it can, then choose where to concentrate effort. Refine at finer levels only where it improves decisions or enables delegation.
+Each session has one aim: leave the strategy more likely to succeed than it was at the start. Expect most sessions to build on an existing one, whether it lives in a strategy record, in other documents, or only in the user's head.
 
-For a model of the finished reasoning (a team strategy with a written hand-off, and a short personal strategy), read [worked examples](references/examples.md).
+## Roles
+
+- **The user decides.** Only a decision owner's explicit choice turns a proposal into a decision. Silence, agreement in passing, or your own recommendation don't count. When the user isn't one of the record's owners, record their choices as proposals with `proposed_by`, and flag them for the owners in the hand-over.
+- **You advise, research, and challenge.** Assume the user may have blind spots, biases, and little practice at strategy. Make the thinking rigorous while keeping the interaction easy: offer choices the user can pick quickly, with your recommendation first, and ask one or two hard questions at a time.
+- **Hold your ground.** Change your view only for an argument or evidence, and name which one changed it. Friendliness and confidence aren't reasons. A gut feeling may encode private context, so ask once what it's responding to, and if it points at something checkable, record it as an assumption with a cheap test. If the user decides against your advice, confirm they've seen the trade-off, then record the decision, their reason, and your dissent with the evidence that would vindicate it. Raise the dissent again only when that evidence appears.
 
 ## Concepts
 
-- **State:** A situation described by conditions that can be checked. Current, desired, intermediate, and adverse states all use this meaning. Include only details that change a decision. If a goal can't yet be checked, making it checkable is part of the work.
-- **Action:** An intervention intended to move between states, with the reason it should cause the change. Performing it does not guarantee the destination.
-- **Pathway:** A possible sequence or combination of states and actions. It can branch, converge, run in parallel, or revisit a situation with different resources or knowledge.
-- **Diagnosis:** An explanation of what prevents progress and where the most useful leverage lies. It separates causes from symptoms and states its uncertainty.
-- **Guiding policy:** The principle that concentrates effort against the diagnosed challenge. It says what gets resources and what does not.
-- **Signal:** An observable condition that tells us a pathway is working, failing, or no longer fits, paired with a **response**: continue, adapt, switch pathway, stop, or revisit the diagnosis or destination.
-- **Hand-off:** A self-contained section of the strategy ready for a team, person, or agent to own.
-- **Strategy:** A diagnosis, a guiding policy, a chosen pathway, and signal-response pairs, with the reasons it should work.
+- **State:** a situation described by conditions that can be checked. Current, desired, intermediate, and adverse states all work this way.
+- **Action:** an intervention meant to move between states, with the reason it should cause the change.
+- **Pathway:** a possible combination of states and actions. It can branch, converge, or run in parallel.
+- **Diagnosis:** what blocks progress and where the most useful leverage lies.
+- **Guiding policy:** the principle that concentrates effort against the diagnosis, including what gets no effort.
+- **Signal:** an observable condition paired with a response (continue, adapt, switch pathway, stop, or revisit the diagnosis or destination).
+- **Strategy record:** the persistent, machine-readable state of one strategy. It holds every component with its maturity, the evidence, assumptions, decisions, dissent, open questions, and a session log.
 
-Keep evidence and assumptions visible. New knowledge from an experiment can itself be a useful state condition.
+## Components and maturity
 
-## Set the depth
+The strategy is built from these components. Work on them in any order the conversation needs. Destination and diagnosis sit upstream of everything else, so a weak one undermines the rest.
 
-Infer scope, decision, horizon, constraints, and desired effort from the request and context. Start with enough understanding to make useful progress; gather further input as the strategy develops. If the user is exploring, state provisional assumptions and proceed where their answer is not required.
+| Component | Strong when |
+| --- | --- |
+| Destination | Checkable conditions, horizon, owner, non-goals; doesn't presuppose a solution |
+| Current state and diagnosis | Names the real challenge and the leverage point; separates causes from symptoms |
+| Pathways | Materially different routes, with explicit mechanisms and dependencies |
+| Stress test | Transitions, failure modes, and other actors' responses tested from actual capabilities |
+| Choice | A guiding policy that says no to things, a chosen pathway, why the alternatives lose |
+| Signals | Each critical assumption is watched, with a threshold, a response, and enough lead time |
+| Hand-offs | The near-term sections someone could own tomorrow; see [refinement and hand-offs](references/refine-and-delegate.md) |
 
-Scale effort to consequences, uncertainty, reversibility, and appetite:
+Rate each component's **maturity**:
 
-- **Quick exploration:** A short conversation or brief: provisional destination and diagnosis, a few materially different pathways, the critical assumption, and the next move.
-- **Working strategy:** Verify the facts that drive the choice, compare credible alternatives, stress-test the preferred pathway, and detail near-term actions and hand-offs.
-- **Consequential commitment:** Also investigate assumptions that could reverse the decision, resource conflicts, external responses, irreversible steps, and fallback feasibility. Make unresolved dependencies explicit before calling the strategy ready to commit.
+- `absent`
+- `stated`: as told or written, not yet tested
+- `challenged`: has survived alternatives, an assumptions check, and hard questions
+- `evidenced`: its critical assumptions are backed by evidence or tests
+- `stale`: new information undermines it
 
-These are effort guides. Every depth keeps the same reasoning, compressed for small requests. Respect a stated timebox and say what remains provisional.
+The **weakest link** is the component whose weakness most threatens success, with upstream components weighted more heavily. It is your default recommendation for where to work next.
 
-## Collaborate across turns
+Before working on a component, read [components](references/components.md) for how to develop and test it well.
 
-Expect the destination, diagnosis, pathways, and choices to develop through conversation. Bring the user into the work when their context or judgement matters: clarifying success, correcting the diagnosis, surfacing missing alternatives, weighing trade-offs, and choosing commitments. Do not treat the initial request as the only opportunity for input or produce a finished strategy before resolving material user-dependent questions.
+## Strategies that ladder up
 
-At a useful decision point, give a concise synthesis of what is known, the current recommendation and its reasoning, and the few questions or choices that need the user. Ask in small batches as they arise, rather than front-loading a questionnaire or requiring approval after every stage. Yield when an answer is needed; continue independent research where useful. Do not treat silence, provisional assumptions, or an agent recommendation as agreement. A small request or an explicit request for a single-pass draft can still be completed in one turn, with unresolved choices labelled.
+A strategy often refines part of a parent strategy owned by other people, such as a project within a team or department strategy. The record's `parent` says where the parent lives and which item this strategy serves. The parent can be another record or an ordinary document.
 
-Maintain a compact working summary across turns: current states and diagnosis, candidate and chosen pathways, supporting evidence and critical assumptions, settled decisions and their rationale, and open questions and next investigations. Update the affected parts when the user provides guidance, without restarting or reopening settled choices unless new evidence warrants it. Clearly distinguish exploration, a proposed strategy, and an agreed strategy.
+- Treat the parent's destination, guiding policy, and constraints as givens. The child's destination should deliver the parent item it serves.
+- When orienting, re-read that part of the parent. If it has changed since `last_read`, mark the affected components `stale`.
+- When the work shows the parent should change, for example because a constraint can't hold, a transition is infeasible, or there's a better route, record that as an open question for the parent's owners and raise it at hand-over. Edit the parent only if the user owns it too.
+- When a hand-off grows into its own strategy, create a child record with `parent` set. If the user can edit the parent, link the child from the hand-off's `child` and the parent's `children`.
 
-## Research proactively
+## Run a session
 
-Actively build knowledge of the space throughout the process, rather than relying only on the user's account or waiting to be asked to research. Search relevant accessible internal documents and connected sources for context, capabilities, constraints, prior decisions, and earlier attempts. Search the web for external conditions, comparable approaches, stakeholder incentives, and evidence that could support or challenge the emerging diagnosis and pathways. Keep private information out of public queries. If a needed source is unavailable, state the gap and its effect on the strategy.
+### 1. Orient
 
-Investigate facts before asking the user to supply them when accessible sources can answer. Ask the user for private context, preferences, judgement, or authority that sources cannot establish. Follow promising leads and contrary evidence, scaling effort to the depth and decision value rather than searching everything. Use expert-opinions if available for unresolved professional trade-offs; the workflow works without it. Cite material evidence, separate observation from inference, and never invent numbers, certainty, stakeholder motives, or organisational commitments.
+For a one-off personal question, such as whether to take a job offer, skip the record. Work the destination, diagnosis, and choice in conversation, end with a short brief like the personal example in [worked examples](references/examples.md), and offer a record at the end in case the user will come back to it.
 
-For a large space, prefer subagents, when available, for bounded searches or independent analyses that would otherwise crowd the main conversation. Suitable splits include internal context, external evidence, alternative pathways, stakeholder responses, and stress-testing. Delegate only useful independent work; a small strategy does not need a team of agents.
+Otherwise, find the strategy record. Use the location the user gave or one you hold in memory or context. If you have none, ask whether a record exists and where.
 
-Give each subagent a clear question, relevant states and constraints, scope and effort limit, and a request for concise findings with source links, uncertainty, contrary evidence, and implications for the strategy. Keep bulk source material and exploratory detail in those investigations. The main agent synthesises findings, resolves contradictions and shared dependencies, and maintains the coherent strategy and conversation with the user. Parallel research does not delegate the user's decisions or authorise external commitments. If subagents are unavailable, use bounded sequential investigations and compact notes.
+**With a record:** read it and check whether the user is one of its owners. Check its sources for changes since the last session, compare new data with each signal's threshold, and note any `review_by` date that has passed. Then give a status in a few lines: anything that fired or changed, where the strategy stands, the weakest link, and any dissent that new evidence now supports.
 
-## 1. Define the desired state
+**Without one:** start from what already exists. Read the documents the user points to and search connected sources for current goals, plans, and earlier decisions. Play the strategy back in a few lines and ask what's wrong or missing. If there's nothing written down, ask the user to explain it as they would to a capable new hire. What their account leaves out shows you the strategy's real state. Note gaps and contradictions between sources rather than resolving them yourself. Set up the record at the first checkpoint, not before.
 
-Express the outcome as conditions that would be true, with success evidence and a horizon. Say whose outcome it is, why it matters, and which constraints must keep holding. Separate essentials from preferences, and state non-goals that prevent scope drift.
+### 2. Agree a focus
 
-Challenge a destination that presupposes a solution. "A partner programme exists" may really mean "a repeatable source of profitable customers". For an ongoing objective, describe the condition to sustain and over what horizon.
+Recommend one focus, usually the weakest link, and say why it matters most now. Follow the user if they want something else, such as reacting to news, exploring an option, or preparing for a decision. Note anything more urgent you see, then respect their choice.
 
-Treat the destination as provisional. Test its feasibility against the current state and explain any revision rather than quietly lowering the bar.
+### 3. Work it together
 
-## 2. Define the current state and diagnose
+Develop the component with the user, one step at a time: bring a finding, a draft, or a challenge, then wait for the user's response before building on it. Don't fill out components the user hasn't worked on. Research the facts yourself. Ask the user for private context, preferences, judgement, and authority, which sources can't supply. Challenge as you go, not in a review at the end.
 
-Gather the starting conditions that matter: assets and advantages, capabilities and weaknesses, commitments, resources, constraints, incentives, and external conditions. Skip exhaustive inventories and generic SWOT.
+**Challenge moves.** Choose the one that targets the weakness in front of you:
 
-Write the diagnosis: what blocks progress, and which constraint or opportunity offers the most leverage. Label decision-critical claims as supported facts, assumptions, or unknowns, with sources or reasons, and note which would change the pathway if false. Don't wait for complete information.
+- **Make it specific.** Turn abstractions into checkable conditions, numbers, names, and dates. Vagueness often hides a choice that hasn't been made.
+- **What would have to be true.** For each option, list the conditions it depends on, then find the one that would kill it if false.
+- **Key assumptions check.** List the premises behind a decided item and challenge each. Keep only those that must hold, and give each a test or a signal.
+- **Pre-mortem.** It's the horizon date and the strategy has failed. Ask the user why, then deal with the most plausible causes.
+- **Outside view.** Find base rates for how often similar attempts succeed, what they cost, and how long they take. Compare them with the user's estimate.
+- **Steelman.** Make the best case for the rejected option, and for the strongest response from a competitor or other actor.
+- **Force the trade-off.** Ask what gets less, what you're not doing, and who loses. A strategy that refuses nothing is not a strategy.
+- **Name the uncomfortable truth.** Ask directly about what the strategy avoids, such as a weak capability, an unattractive market, a preference dressed as analysis, or a constraint nobody wants to own.
 
-**Checkpoint.** Before expanding pathways, state the desired state and diagnosis in a few lines and let the user correct them. Everything downstream depends on both. In a quick exploration, flag them as assumptions and continue.
+Name biases by their terms when you see evidence of them: a solution-first destination, sunk cost, confirmation bias, the planning fallacy, anchoring on the first option. Present them as a pattern to check, not an accusation. Don't let "we'll figure it out" close a critical gap. Record it as an open question with its risk.
 
-## 3. Work backwards to discover pathways
+### 4. Checkpoint
 
-Use **backcasting**: for each desired condition, ask what would need to be true immediately before it, and continue towards the current state, identifying the actions and causal mechanisms that could create each condition. An intermediate state must make the remaining challenge more tractable; the goal at a smaller number doesn't.
+Update the record as decisions and findings emerge, and always before the session ends. If there's no record yet, set one up then. Read [strategy record](references/record.md) for setup, update rules, and the schema.
 
-Explore materially different routes, including different ways to remove the central constraint or exploit an advantage. Stop when new branches no longer change the strategic choice, and don't present the option space as exhaustive.
+### 5. Hand over
 
-Make dependency logic explicit:
+Before handing over, check the strategy for the bad-strategy marks: fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no guiding policy. Record any that remain in the record's `health`.
 
-- **AND:** Conditions that must all hold, possibly reached through parallel work.
-- **OR:** Alternative conditions or routes that can each enable progress.
+End with which component got stronger and how, the remaining open questions, the recommended next focus, and where the record lives. If a material change makes any people-facing document out of date, list which ones. Update them only if the user asks. Read [presenting](references/presenting.md) before writing one.
 
-Don't force a sequence onto parallel work. Expose shared prerequisites, resource competition, and routes that close off other options. Backwards reasoning gives candidate logic to test, not proof of feasibility.
+## Research
 
-## 4. Work forwards and stress-test
+Build knowledge of the space throughout, without waiting to be asked. Search internal documents and connected sources for context, constraints, and earlier attempts. Search the web for external conditions, comparable approaches, base rates, and evidence that challenges the emerging strategy. Seek out contrary evidence. Keep private information out of public queries. Cite material evidence, separate observation from inference, and never invent numbers, motives, or commitments. If a needed source is unavailable, say so and record the gap. Use `expert-opinions`, if it's available, for unresolved professional trade-offs.
 
-Start from actual capabilities and resources. For each material transition, test the prerequisites, causal mechanism, effort, lead time, and dependencies. Ask what happens if the action fails, only partly works, is delayed, or succeeds in an unexpected way, including the cost of waiting.
+For a large space, hand bounded, independent questions to subagents where they're available. Each one gets a clear question, the relevant states and constraints, an effort limit, and a request for findings with sources, uncertainty, and contrary evidence. You synthesise the results and keep the conversation with the user. Research doesn't delegate decisions or authorise external commitments.
 
-Separate what we control (actions) from what we don't (outcomes and external events). Model adverse states or opportunities only when they change what we would do, and trace consequences through downstream dependencies.
+## Scale the effort
 
-When outcomes depend on other actors, apply **game theory** proportionately: their objectives, incentives, alternatives, information, and ability to act; their plausible responses to our move; our response to theirs. Look for cooperation as well as conflict, credible commitments, and differences in timing or bargaining power. Test several plausible behaviours rather than predicting one. Use formal payoffs only when evidence and decision value justify them.
+Match depth to the consequences, reversibility, and the user's appetite. A personal question may need one short session. A consequential company commitment also needs its reversing assumptions investigated, resource conflicts and other actors' responses tested, irreversible steps identified, and fallbacks confirmed before the owner treats it as ready to commit. Respect a stated timebox, and record what remains provisional.
 
-For critical uncertainty, choose between researching, asking, running a bounded experiment, keeping an option open, or accepting the risk. Prefer evidence that discriminates between pathways, and consider whether learning will arrive before the decision becomes irreversible. An unsupported probability or weighted score adds no rigour.
-
-## 5. Choose the strategy and make it usable
-
-Choose the guiding policy and the pathway that fits it. Compare candidates on:
-
-- leverage on the diagnosed constraint
-- reversibility
-- cost of delay
-- learning value
-- fit with capacity, taken together with the other actions
-
-Explain why credible alternatives lose under the actual constraints, what trade-offs are accepted, and what will not receive effort. Keeping options open is not the same as committing to every option.
-
-Check that actions reinforce one another and don't spend the same person's time or budget twice. A new capability can be part of the pathway, but don't assume it already exists.
-
-Specify the first actions in enough detail to begin, the evidence that each state has been reached, and who owns the next decision where known. Owners, budgets, and dates are proposals until established, and a recommended strategy is not an approved commitment.
-
-For each material contingency, pair a signal with a response. Give a threshold or review point where useful, who watches it, and enough lead time to act. Check that fallback resources will still exist when needed. A fallback that depends on the same failed assumption is not a fallback.
-
-## Refine and hand off
-
-Any chosen action can become a smaller strategy with the same five steps. Use **rolling-wave planning**: detail what is close enough to act on and leave distant or uncertain transitions coarse. Before refining a transition or writing a hand-off, read [refinement and hand-offs](references/refine-and-delegate.md).
-
-## Present and maintain
-
-Present the chosen approach and its reasoning first, then enough of the map, alternatives, assumptions, signals, and next actions to assess it. Scale the deliverable to the audience and decision: a personal strategy may be a few paragraphs, a company strategy a durable brief with a dependency map. See [output shape and maintenance](references/output-and-maintenance.md) for a default skeleton, the state/action table, diagrams, and how to update an existing strategy.
-
-## Before finishing
-
-- **Does it explain why the approach should work, and name the decisive uncertainties?** If not, it's a plan, not a strategy.
-- **Does it make a real choice within resources?** Check for the bad-strategy marks: fluff in place of content, goals presented as strategy, a diagnosis that avoids the real challenge, and a list of objectives with no guiding policy.
-- **Can someone act or take ownership tomorrow?** A neat graph and a long task list don't answer these questions.
+For what strong components look like once they've been built up over sessions, read [worked examples](references/examples.md). Before refining an action into a smaller strategy or writing a hand-off, read [refinement and hand-offs](references/refine-and-delegate.md).

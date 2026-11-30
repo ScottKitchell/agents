@@ -19,7 +19,7 @@ Everything here is agent-agnostic. It should work in Claude Code, Codex, Cursor,
 | [human-writing](skills/human-writing/SKILL.md) | Makes writing purposeful, clear, and natural, with focused guidance for messages, documents, overviews, review comments, and product copy. |
 | [next-fucking-level](skills/next-fucking-level/SKILL.md) | Uses deep research, empathy, and exacting editing to make a reader, listener, or viewer feel seen, understood, wanted, cared for, and excited. Agrees the brief and creative direction with you. Only runs when you ask for it. |
 | [rapid-fire](skills/rapid-fire/SKILL.md) | Turns feedback, reviews, or notes into a short queue of decisions that need your judgement, each with a recommendation. |
-| [strategy](skills/strategy/SKILL.md) | Develops, pressure-tests, or refines a company, team, or individual strategy for reaching an outcome under constraints and uncertainty. |
+| [strategy](skills/strategy/SKILL.md) | Develops and strengthens a company, team, or personal strategy with you over many sessions: challenges your thinking, researches, and keeps a persistent record so work resumes where it left off. You always make the decisions. |
 | [what-would-scott-do](skills/what-would-scott-do/SKILL.md) | Pressure-tests a plan, design, PR, or message with the questions I habitually ask (user goals, simplify, focus, concepts, automation, verification), checking what I've already said on the topic first. Only runs when you ask for it. |
 
 Each skill's `README.md` explains why it exists, the research behind it, and how to test changes. Agents never load it.
