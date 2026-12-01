@@ -21,6 +21,7 @@ Everything here is agent-agnostic. It should work in Claude Code, Codex, Cursor,
 | [next-fucking-level](skills/next-fucking-level/SKILL.md) | Uses deep research, empathy, and exacting editing to make a reader, listener, or viewer feel seen, understood, wanted, cared for, and excited. Agrees the brief and creative direction with you. Only runs when you ask for it. |
 | [rapid-fire](skills/rapid-fire/SKILL.md) | Turns feedback, reviews, or notes into a short queue of decisions that need your judgement, each with a recommendation. |
 | [strategy](skills/strategy/SKILL.md) | Develops and strengthens a company, team, or personal strategy with you over many sessions: challenges your thinking, researches, and keeps a persistent record so work resumes where it left off. You always make the decisions. |
+| [thoughts](skills/thoughts/SKILL.md) | When you ask for its thoughts, gives a considered view (drawing on skills like `expert-opinions`) instead of rushing to a solution or changing anything. |
 | [what-would-scott-do](skills/what-would-scott-do/SKILL.md) | Pressure-tests a plan, design, PR, or message with the questions I habitually ask (one target person, ambition, honest emotional design, externalities, simplify, concepts, automation, verification), then suggests ideas and next steps, checking what I've already said on the topic first. Only runs when you ask for it. |
 
 Each skill's `README.md` explains why it exists, the research behind it, and how to test changes. Agents never load it.
