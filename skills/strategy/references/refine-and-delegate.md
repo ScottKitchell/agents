@@ -27,4 +27,4 @@ A hand-off means the section is ready to delegate. It does not authorise assigni
 
 ## Feeding back to the parent
 
-If a child strategy reveals a missing capability, an incompatible constraint, or an infeasible transition, the parent pathway needs revising. Follow "Strategies that ladder up" in SKILL.md, since the parent may have different owners. Keep cross-team dependencies at the level where they can be coordinated, such as with a shared lead, so that two child strategies don't each assume the other will cover them.
+If a child strategy reveals a missing capability, an incompatible constraint, or an infeasible transition, the parent pathway needs revising. Follow "Strategies that ladder up" in WORKFLOW.md, since the parent may have different owners. Keep cross-team dependencies at the level where they can be coordinated, such as with a shared lead, so that two child strategies don't each assume the other will cover them.

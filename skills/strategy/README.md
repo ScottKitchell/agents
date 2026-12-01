@@ -21,11 +21,13 @@ It's a practical synthesis, not a validated framework:
 - The agent asks where the record lives instead of assuming a location. It offers a local file or a shared store such as Notion or Google Drive.
 - Strategies ladder up through `parent` and `children` links between records, so each level can be iterated on separately by its own owners. A child treats its parent as given and proposes changes to the parent instead of making them.
 - Solutions the user offers early are parked as **ideas** instead of being debated or filed as candidate pathways. That keeps them from being lost across sessions without letting them anchor the strategy before the diagnosis is sound.
+- The skill triggers automatically but runs the workflow only after the user opts in, by asking for it, by an existing record, or by accepting a one-line offer. It's too heavy and opinionated to take over loosely related conversations, and manual-only would hide it from people asking in plain words. See the opt-in gate in `agent-docs`.
 - Only a named decision owner's explicit choice becomes a decision. When an owner overrules the agent, its dissent is recorded and raised again only when evidence that would vindicate it appears.
 
 ## Layout
 
-- `SKILL.md`: roles, components and maturity, the session loop, and the challenge moves.
+- `SKILL.md`: the opt-in gate that decides whether to run the workflow.
+- `WORKFLOW.md`: roles, components and maturity, the session loop, and the challenge moves.
 - `references/components.md`: how to develop and test each component.
 - `references/record.md`: setting up the record, the rules for updating it, and its schema.
 - `references/presenting.md`: the skeleton for people-facing strategy documents.
@@ -34,6 +36,7 @@ It's a practical synthesis, not a validated framework:
 
 ## Iterating
 
+- Test the gate: an explicit request or an existing record runs the workflow without asking, a plain request gets one offer, a declined offer isn't repeated, and an automated run doesn't start it.
 - Test across sessions: create a record in one session, then start a fresh session and check that it resumes with a short status and a sensible weakest link, without starting again from scratch.
 - Test bootstrapping from existing documents, and from the user's head alone.
 - Test pushback: give a weak reason for overruling the agent and check that it holds its position, then records the decision and its dissent.
