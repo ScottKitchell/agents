@@ -11,8 +11,7 @@ prompt=$(awk '/^# What the user actually/{exit} {print}' "$input")
 work=$(mktemp -d)   # outputs the agent writes to files land here; keep them for labelling
 args=(-p --safe-mode --model opus --output-format json)
 if [ "$arm" = target ]; then
-  args+=(--add-dir "$skill" --allowedTools "Read"
-    --append-system-prompt "The human-writing skill is loaded for this task because the user's request matches it. Its instructions follow; reference files it links to are in $skill/references/.
+  args+=(--append-system-prompt "The human-writing skill is loaded for this task because the user's request matches it. Its instructions follow.
 
 $(cat "$skill/SKILL.md")")
 fi

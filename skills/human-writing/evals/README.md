@@ -23,5 +23,5 @@ No code checks yet: none of the owner's failures were mechanical (em dashes, pre
 
 1. Cases 09-12 are real requests disguised into other domains. Cases 01-04 are undisguised real requests: they live in the git-ignored `private/` folder and only the owner has them. Disguise them before sharing.
 2. Per case and arm: `evals/run-claude.sh <input_file> <target|baseline> <trial> <outdir>`. Use an outdir outside the repo. The `smoke` cases (02, 06, 08) cost about $0.60 for both arms. The full suite costs about $6. Case 03 writes an HTML file, which is the real output to label.
-3. Build a blind sheet: for each case, show both outputs in random order as A and B, keeping the key separate. The owner marks each pass or fail with one sentence.
+3. Build a blind sheet with `python3 evals/build-sheet.py runs/<name>.html <seed> <case>=<target.json>,<baseline.json> ...`. It renders both arms the same way, including HTML files a run wrote, and keeps the key in a separate file. The owner marks each output pass or fail with one sentence, then copies the labels into chat.
 4. Unblind, add results to a report in `reports/`, and add new labels to `private/`.
