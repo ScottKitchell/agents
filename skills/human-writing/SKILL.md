@@ -11,7 +11,7 @@ Write for a smart, busy reader. Express each idea in its simplest natural form, 
 
 ## Choose the approach
 
-Infer who is reading, what they already know, and what the writing should help them understand, decide, do, or experience. Ask a focused question only when missing information could materially change the result.
+Infer who is reading, what they already know, their situation and state of mind when they read it, and what the writing should help them understand, decide, do, or experience. Write what will be most valuable to them in that moment. Ask the user a focused question only when missing information could materially change the result.
 
 Read the one reference that matches the reader's task. Read a second only when the deliverable genuinely combines tasks.
 
@@ -32,7 +32,7 @@ When a specialist skill applies, let it own the workflow, required content, and 
 - Make requests and next steps explicit, but do not manufacture an action for an informative message.
 - Say only what serves the communication's purpose. Omit background, examples, qualifications, and side points unless they change understanding, confidence, a decision, or an action.
 - Preserve meaningful uncertainty, disagreement, and trade-offs. Do not invent facts or consensus.
-- Order ideas for the reader's task: importance for an update, sequence for instructions, or a developing argument for an essay. Use paragraphs by default and structure only when it improves navigation or scanning.
+- Order ideas for the reader's task: importance for an update, sequence for instructions, or a developing argument for an essay. Use lists for parallel points, steps, options, and details the reader will scan or act on. Use paragraphs for reasoning, narrative, and sensitive messages.
 - Match the reader's knowledge, the relationship, the writer's vocabulary, and the conventions of the medium.
 - Include only the sensitive detail the reader needs.
 
@@ -48,7 +48,7 @@ Remove:
 - manufactured contrasts, rhetorical questions, and dramatic fragments
 - redundant restatement and lists created for symmetry
 - vague hedging that hides the actual view
-- excessive headings, bolding, or bullets
+- headings, bolding, or bullets on content that reads better as prose
 
 Prefer one natural sentence over several slogan-like fragments.
 

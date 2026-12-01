@@ -1,1 +1,4 @@
 .DS_Store
+# Eval cases from real work and raw run output stay local
+**/evals/private/
+**/evals/runs/

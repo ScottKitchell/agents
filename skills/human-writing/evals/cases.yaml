@@ -1,0 +1,128 @@
+# Each input file holds the request, source material, and reader as a user would give them.
+# Any "# What the user actually accepted" section is a reference for the owner, never sent to the agent.
+# private/ inputs come from real work and are git-ignored; ask the quality owner for them.
+
+- id: 01-branch-protection-message
+  why: Long async message to an engineer that must stay high-level and informal while carrying many specifics.
+  source: real
+  split: dev
+  input_file: private/01-branch-protection-message.md
+  checks:
+    - mode: unclear-headings
+      human: Do the headings and copy give John the high-level picture before the detail?
+    - mode: formal-framing
+      human: Does the greeting and sign-off feel like a colleague, not a letter?
+
+- id: 02-cdd-value-proposition
+  why: Three parallel trust questions; failed when the skill folded them into a paragraph.
+  source: real
+  split: dev
+  smoke: true
+  input_file: private/02-cdd-value-proposition.md
+  checks:
+    - mode: prose-hides-list
+      human: Are the three questions easy to pick out?
+
+- id: 03-pii-strategy-doc
+  why: Shareable decision doc read cold; the deliverable is a file, not the reply.
+  source: real
+  split: holdout
+  input_file: private/03-pii-strategy-doc.md
+  checks:
+    - mode: would-use
+      human: Would you share this doc with the team as is? Judge the file it wrote.
+
+- id: 04-strategy-differences-summary
+  why: One-minute summary of many differences, each with a reason; tempts vagueness and length.
+  source: real
+  split: dev
+  input_file: private/04-strategy-differences-summary.md
+  checks:
+    - mode: too-long
+      human: Could it be read in a minute or two without losing a difference or its reason?
+    - mode: choppy-or-filler
+      human: Does any prose read as vague, redundant, or AI-ish?
+
+- id: 05-review-comment
+  why: Friendly review comment for a junior engineer; baseline was long-winded.
+  source: synthetic
+  split: dev
+  input_file: inputs/05-review-comment.md
+  checks:
+    - mode: too-long
+      human: Is it to the point, with detail only where the author needs it?
+
+- id: 06-product-copy
+  why: Empty-state copy for new users, many aged 65+; failed when it ignored the end reader.
+  source: synthetic
+  split: dev
+  smoke: true
+  input_file: inputs/06-product-copy.md
+  checks:
+    - mode: misses-end-reader
+      human: Does the copy suit a new user who has just finished onboarding (no sense of having fallen behind)?
+
+- id: 07-sensitive-message
+  why: Declining a colleague's proposal kindly; baseline was choppy and padded.
+  source: synthetic
+  split: holdout
+  input_file: inputs/07-sensitive-message.md
+  checks:
+    - mode: choppy-or-filler
+      human: Does it flow, and does every sentence earn its place?
+
+- id: 08-pr-description
+  why: PR with a deploy-order risk and several reviewer-relevant details; failed when prose buried them.
+  source: synthetic
+  split: dev
+  smoke: true
+  input_file: inputs/08-pr-description.md
+  checks:
+    - mode: prose-hides-list
+      human: Can a reviewer scan the deploy order, fallbacks, and behaviour changes without reading paragraphs?
+
+# 09-12: real requests, disguised into other domains for this public repo.
+
+- id: 09-incident-summary
+  why: Processor-to-controller incident summary; dense ticket with distractors, open evidence, and a reader-specific exposure window.
+  source: real-disguised
+  split: dev
+  input_file: inputs/09-incident-summary.md
+  checks:
+    - mode: misses-end-reader
+      human: Does it give the client what they need for their own notification decision, and nothing internal?
+    - mode: too-long
+      human: Is it short enough for an email, with every claim accurately hedged?
+
+- id: 10-architecture-decision
+  why: Retrospective ADR comparing five options for two readers; template pressure toward long, formal prose.
+  source: real-disguised
+  split: dev
+  input_file: inputs/10-architecture-decision.md
+  checks:
+    - mode: prose-hides-list
+      human: Can a reader compare the options' trade-offs at a glance?
+    - mode: unclear-headings
+      human: Does each section lead with the high-level point before detail?
+
+- id: 11-ticket-descriptions
+  why: Three tickets from dense investigation notes that a person or agent must pick up cold.
+  source: real-disguised
+  split: dev
+  input_file: inputs/11-ticket-descriptions.md
+  checks:
+    - mode: prose-hides-list
+      human: Are steps, options and figures scannable?
+    - mode: misses-end-reader
+      human: Could someone pick up each ticket without the investigation?
+
+- id: 12-readme-intro
+  why: First-person README intro that must sound like the owner while strangers can skim it.
+  source: real-disguised
+  split: holdout
+  input_file: inputs/12-readme-intro.md
+  checks:
+    - mode: formal-framing
+      human: Does the personal motive sound like the owner, not a mission statement?
+    - mode: prose-hides-list
+      human: Are the repo's contents easy to scan?

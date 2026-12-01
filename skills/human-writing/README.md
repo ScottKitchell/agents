@@ -18,7 +18,7 @@ The approach draws on [Mailchimp's shared principles and content-specific guidan
 
 ## Iterating
 
-- Compare real drafts with and without the skill. Check whether the intended reader can understand, decide, or act with less effort while the author's meaning and uncertainty survive. Shorter is useful only when nothing necessary is lost.
+- Run the suite in `evals/` (see its README) before and after changes. Compare real drafts with and without the skill. Check whether the intended reader can understand, decide, or act with less effort while the author's meaning and uncertainty survive. Shorter is useful only when nothing necessary is lost.
 - Cover an async request, a standalone guide, a change overview, a review comment, and an interface error. Also check an essay opening and a sensitive message so directness does not become a rigid template.
 - Check that only relevant references load and that specialist formats remain intact. Try code-only work, analysis without a writing deliverable, and verbatim transcription as near misses for activation.
 - Check the agent returns the finished copy without explaining its edits.
