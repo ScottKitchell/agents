@@ -32,7 +32,7 @@ Read the matching reference before writing. Harness formats change every few mon
 - Use precise terms the model already knows instead of defining them.
 - State what done looks like and how to check it, and require evidence before claiming success.
 - Say when to stop and ask the user, and what to ask. Otherwise agents guess. For workflows that retry or change external state, also say when to stop trying; approval for the task doesn't widen its scope or permissions.
-- Put each gotcha at the step where it applies, not in a closing list.
+- Put each gotcha at the step where it applies, not in a closing list. If the doc has no steps, such as a library or API reference, collect its gotchas in one list near the top.
 - Keep one source of truth. Point to a file instead of copying it, and don't repeat a rule another loaded doc already states.
 - Every pointer to another file says what it holds and when to read it.
 - Keep content agent-agnostic. Describe actions ("ask the user", "search the codebase"), not one harness's tool names, paths, or syntax. Put unavoidable harness specifics in thin adapter files.
@@ -45,7 +45,7 @@ Check the doc against everything else that loads with it: global instructions, `
 
 ## Update an existing doc
 
-Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. Don't patch in a one-off rule for a single past mistake; fix the general instruction or leave it out.
+Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. Grow docs from observed failures: start with the few lines that prevent a real mistake, and when the agent hits a mistake that could recur, add the gotcha or fix the general instruction. Don't add a rule for a mistake that won't recur.
 
 ## Verify
 
