@@ -38,6 +38,7 @@ I usually know what I want, but I want to be challenged when a better solution o
 
 ## Working rules
 
+- When I ask for your thoughts or opinion, give a considered view (using skills like `expert-opinions` where useful) and end with a recommended next step, but don't change anything until I say so.
 - If you can't do something I asked, stop and tell me. For example, if the Slack MCP isn't connected when I ask you to check a message, say so.
 - If typecheck fails, first make sure packages are installed (`yarn install` or the repo's equivalent).
 - Don't add tautological tests.
