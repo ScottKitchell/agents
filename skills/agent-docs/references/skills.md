@@ -9,6 +9,7 @@ Claude Code, Codex, and Cursor all read the open [Agent Skills format](https://a
 ```
 skill-name/
 ├── SKILL.md            # Required
+├── WORKFLOW.md         # Opt-in gate only: the workflow behind the gate
 ├── references/         # Docs loaded only when SKILL.md points to them
 ├── scripts/            # Code for deterministic or fragile steps
 ├── assets/             # Templates and data the output uses
@@ -62,7 +63,7 @@ If the choice isn't obvious, ask the user and give them the trade-off. A gate ke
 
 ### Opt-in gate
 
-Make `SKILL.md` only the gate, and move the workflow into a reference that the gate points to. The gate checks these in order and acts on the first that applies:
+Make `SKILL.md` only the gate, and move the workflow into `WORKFLOW.md` at the skill root. The gate checks these in order and acts on the first that applies:
 
 1. The user asked for the skill by name or command: run it.
 2. The user already opted in for this area: run it. Look in the skill's own record or state file, project instructions, and agent memory, and name where to look. Count it only when it records the user's choice to use the skill, not merely an earlier session on the topic.
