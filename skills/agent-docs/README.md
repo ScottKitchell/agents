@@ -13,6 +13,7 @@ Design choices, from research in November 2026:
 - Require verification steps, ask-the-human points, and gotchas placed where they apply. Their absence was the most common skill smell in a [survey of 238 SKILL.md files](https://codex.danielvaughan.com/2026/07/13/configuration-smells-agents-md-skill-md-codex-cli-detection-remediation-lint-leakage-context-bloat/).
 - Manual-only skills need three adapters, because Codex ignores `disable-model-invocation`.
 - Invocation follows whose call it is to run the skill, not whether it has side effects. Anthropic recommends manual-only for side-effecting skills. OpenAI's skill-creator keeps them discoverable and confirms before the change, because a hidden skill gets improvised around. This takes the middle ground.
+- Heavy, opinionated workflows get a third option, an opt-in gate: the skill stays automatic so plain requests find it, but its `SKILL.md` only decides whether to run the workflow and asks the user first. Manual-only hid these skills from the people who needed them, and plain automatic let them take over loosely related conversations.
 
 ## Iterating
 
