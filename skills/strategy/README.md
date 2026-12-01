@@ -20,6 +20,7 @@ It's a practical synthesis, not a validated framework:
 - The record is agent-facing. People-facing documents are written from it on request and tracked as sources, so the agent can flag them when they go stale.
 - The agent asks where the record lives instead of assuming a location. It offers a local file or a shared store such as Notion or Google Drive.
 - Strategies ladder up through `parent` and `children` links between records, so each level can be iterated on separately by its own owners. A child treats its parent as given and proposes changes to the parent instead of making them.
+- Solutions the user offers early are parked as **ideas** instead of being debated or filed as candidate pathways. That keeps them from being lost across sessions without letting them anchor the strategy before the diagnosis is sound.
 - Only a named decision owner's explicit choice becomes a decision. When an owner overrules the agent, its dissent is recorded and raised again only when evidence that would vindicate it appears.
 
 ## Layout

@@ -17,6 +17,7 @@ One record per strategy. It is the agent's working state, not a document for peo
 - Give every item a stable ID (`D1`, `A3`, `P2`) and never reuse one. Cross-reference by ID.
 - Don't delete history. Mark replaced items `superseded`, with `superseded_by`, and keep rejected pathways with the reason they lost.
 - Set `status: decided` only after a decision owner's explicit choice, and add a matching entry under `decisions`. Everything else you write is `draft` or `proposed`, with `proposed_by` when a non-owner proposed it.
+- Record ideas in the user's words. When one shapes an item, mark it `used` with `used_in`; when it loses, mark it `dropped` with the reason.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
 - Recompute `health` and append one `log` entry per session.
 - Validate the YAML after writing.
@@ -129,6 +130,16 @@ open_questions:
     text: ""
     risk: ""
     next_step: ""
+
+ideas:                      # parked until the component they might serve is worked on
+  - id: I1
+    text: ""                # the user's words, lightly cleaned
+    raised_by: ""
+    date: YYYY-MM-DD
+    might_serve: []         # components or items, such as pathways or D2
+    status: parked          # parked | used | dropped
+    used_in: ""             # the item it shaped, such as P3
+    reason: ""              # why it was dropped
 
 health:
   destination: stated       # absent | stated | challenged | evidenced | stale

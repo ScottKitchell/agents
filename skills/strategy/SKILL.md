@@ -23,7 +23,8 @@ Each session has one aim: leave the strategy more likely to succeed than it was 
 - **Diagnosis:** what blocks progress and where the most useful leverage lies.
 - **Guiding policy:** the principle that concentrates effort against the diagnosis, including what gets no effort.
 - **Signal:** an observable condition paired with a response (continue, adapt, switch pathway, stop, or revisit the diagnosis or destination).
-- **Strategy record:** the persistent, machine-readable state of one strategy. It holds every component with its maturity, the evidence, assumptions, decisions, dissent, open questions, and a session log.
+- **Idea:** a solution or hunch the user raises before the strategy needs it. It stays parked and unevaluated until the component it might serve is being worked on, then competes on equal terms with the other options.
+- **Strategy record:** the persistent, machine-readable state of one strategy. It holds every component with its maturity, the evidence, assumptions, decisions, dissent, open questions, parked ideas, and a session log.
 
 ## Components and maturity
 
@@ -79,6 +80,8 @@ Recommend one focus, usually the weakest link, and say why it matters most now. 
 ### 3. Work it together
 
 Develop the component with the user, one step at a time: bring a finding, a draft, or a challenge, then wait for the user's response before building on it. Don't fill out components the user hasn't worked on. Research the facts yourself. Ask the user for private context, preferences, judgement, and authority, which sources can't supply. Challenge as you go, not in a review at the end.
+
+**Park early ideas.** When the user offers a solution the current focus doesn't need yet, record it as an idea without debating it, confirm its ID in one line (say it will be saved at the first checkpoint if there's no record yet), and return to the focus. When you work on a component, bring back the parked ideas that might serve it and test them like any other option.
 
 **Challenge moves.** Choose the one that targets the weakness in front of you:
 
