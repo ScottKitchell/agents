@@ -18,7 +18,7 @@ Before building anything, establish:
 - **Target:** the artifact and version under test, and what it's for.
 - **Decision:** what the result will decide, and what it's compared against (the **baseline**): no artifact, the previous version, or another model. When the user just wants evals with no change pending, default to "does it beat having no artifact?", then keep the suite as a regression gate for future edits.
 - **Quality owner:** the one person whose judgement defines "good". Usually the user or a domain expert they name, not the developer.
-- **Existing setup:** look for an eval runner, suite, or testing notes already in place (a test framework, promptfoo, Inspect, a harness's built-in eval command, skill-creator workspaces, a README's testing section) and build on it rather than starting a parallel one.
+- **Existing setup:** look for an eval runner, suite, or testing notes already in place (a test framework, promptfoo, Inspect, a harness's built-in eval command, skill-creator workspaces, a README's testing section) and build on it rather than starting a parallel one. Also search for a public benchmark or eval set for the same task. Use its tasks directly only when they match what the artifact does for its users, for example a coding benchmark's tasks for coding-agent instructions. Otherwise borrow its case designs, rubrics, and graders, and still build cases from real use: public scores say little about one team's use and may be inflated by training contamination.
 
 Then set the **rigour tier**: the higher of the two rows below. Ask the user how bad a wrong output is and who it reaches if the context doesn't tell you, and recommend a tier with one line of reasoning.
 
@@ -36,6 +36,8 @@ Hill-climbing (repeatedly changing the artifact to raise its score) needs at lea
 | High | 50+ | 3-5, report pass^k | As Standard, plus a second labeller to check agreement | Locked, refreshed from new real cases |
 
 If the output is subjective, cheap to eyeball, and rarely used, say an eval isn't worth it and suggest the owner reviews a few outputs after each change instead.
+
+Research finds improvements more cheaply than evals do, but it can't show they work. When the user's real aim is to improve the artifact and it hasn't yet been compared with how experienced practitioners do the same job, suggest that research first (an expert-research skill if one is installed), and give the eval its improvements to test.
 
 ## 2. Look at real outputs before writing checks
 
@@ -93,7 +95,7 @@ Write the report from [references/suite.md](references/suite.md). It must let so
 
 - A one-line verdict against the baseline, saying "can't tell" when the difference is within noise.
 - Pass rates with intervals. Small suites detect only large differences: roughly 25 points at 20 cases, 15 at 50, and 10 at 100.
-- Failure modes ranked by severity × count, each with example case IDs, evidence, and the most likely fix.
+- Failure modes ranked by severity × count, each with example case IDs, evidence, and the most likely fix. Base each fix on how practitioners handle that failure rather than a guess, so each hill-climbing round tests a stronger candidate.
 - Cost and time per run, and the change since the last report.
 - Eval health: checks that never fail or always agree with the baseline, cases with mixed results across trials (flaky), judge agreement, and anything not covered.
 
