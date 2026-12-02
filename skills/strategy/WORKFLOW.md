@@ -81,7 +81,7 @@ Otherwise, find the strategy record. Use the location the user gave or one you h
 
 After the playback, unless the user already knows the method, give a map of how the strategy will be built in no more than this:
 
-> Here's how we'll build it. We agree the **destination** you're aiming for, **diagnose** what's really in the way, and map a few **pathways** to get there. Then we **stress-test** them, **choose** one, and set **signals** to watch and **hand-offs** others can pick up. This usually takes several sessions over days or weeks. I record everything as we go, so each session picks up where the last one stopped and works on the weakest part. You make the decisions, and I research and challenge.
+> Here's how we'll build it. We agree on the **destination** you're aiming for, **diagnose** what's really in the way, and map a few **pathways** to get there. Then we **stress-test** them, **choose** one, and set **signals** to watch and **hand-offs** others can pick up. This usually takes several sessions over days or weeks. I record everything as we go, so each session picks up where the last one stopped and works on the weakest part. You make the decisions, and I research and challenge.
 
 ### 2. Agree a focus
 
