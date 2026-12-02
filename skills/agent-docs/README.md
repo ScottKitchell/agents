@@ -1,6 +1,6 @@
 # agent-docs
 
-One skill for writing and maintaining anything a coding agent reads: skills, `AGENTS.md`, rules, subagents, commands, and plugins. `SKILL.md` holds the rules shared by every doc type; `references/` holds the format details for each type and each harness (Claude Code, Codex, Cursor).
+One skill for writing and maintaining anything a coding agent reads: skills, `AGENTS.md`, rules, subagents, commands, and plugins. `SKILL.md` holds the rules shared by every doc type; `references/` holds the format details for each type and each harness (Claude Code, Codex, Grok Build).
 
 ## Why it exists
 

@@ -24,7 +24,7 @@ Integrity first. Then parsimony. Name them before you get clever. Make the **out
 
 Quick example, because otherwise this is just heat without light: selling ongoing access to a programme. `BillingManager` and `UserData` are where meaning goes to die, slowly, in meetings. Prefer **Plan**, **Subscription**, **PaymentAttempt**. They change independently, so keep them separate. Then make the UI, the code, the tests, and the analytics tell that same small honest story. Once you've lived in a system like that, going back feels like choosing to misplace your own keys every morning.
 
-Do this with AI too. Or don't, and watch it generate impeccable soup: typed, tested, cheerfully summarised, and conceptually vacant. Give Cursor or Claude the concepts, demand they hold, refuse silent redefinition, and suddenly the agent has something worth aligning to. This is one of the highest-leverage habits I've found, and I will keep saying it until it stops being optional in my own head.
+Do this with AI too. Or don't, and watch it generate impeccable soup: typed, tested, cheerfully summarised, and conceptually vacant. Give Grok Build or Claude the concepts, demand they hold, refuse silent redefinition, and suddenly the agent has something worth aligning to. This is one of the highest-leverage habits I've found, and I will keep saying it until it stops being optional in my own head.
 
 Tomorrow: pick one messy corner. Write the concepts. Hunt the exceptions. Don't rename the world yet. Just *see* the model. Then on the next change, refuse to quietly poison it.
 

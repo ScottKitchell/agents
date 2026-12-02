@@ -2,7 +2,7 @@
 
 Checked against harness docs in November 2026. Re-check the links at the end if this is more than a few months old.
 
-Claude Code, Codex, and Cursor all read the open [Agent Skills format](https://agentskills.io/specification). Write to it.
+Claude Code, Codex, and Grok Build all read the open [Agent Skills format](https://agentskills.io/specification). Write to it.
 
 ## Layout
 
@@ -21,7 +21,7 @@ skill-name/
 - Move content that only one branch of the task needs into `references/`, one level deep, with a pointer that says when to read it.
 - Add a script only when the step must be exact or repeatable. Reference it by path relative to the skill root.
 - Put everything about the skill, as opposed to instructions for the agent, in `README.md`: what the skill is, the problem it solves, and how to iterate on it (scripts, evals, how to test a change). Keep it short. `SKILL.md` never points to it, and nothing the agent needs lives only there. Use no other meta files (no `SPEC.md`, changelog, or sources file); fold them into the README.
-- Install locations differ by harness (Codex and Cursor read `.agents/skills/`; Claude Code reads `.claude/skills/`). Follow the host repo's install convention rather than copying folders by hand.
+- Install locations differ by harness (Codex and Grok Build read `.agents/skills/`; Claude Code reads `.claude/skills/`). Follow the host repo's install convention rather than copying folders by hand.
 
 ## Frontmatter
 
@@ -42,7 +42,7 @@ metadata:
 
 Add other fields only when they change behaviour:
 
-- `paths`: glob patterns that limit automatic activation to matching files (Claude Code, Cursor).
+- `paths`: glob patterns that limit automatic activation to matching files (Claude Code, Grok Build).
 - `compatibility`: real environment requirements such as required CLIs or network access.
 - `allowed-tools`: experimental and inconsistently supported. Use it only to pre-approve narrow commands.
 - Harness-only fields such as Claude Code's `context: fork`, `model`, or `argument-hint` are ignored elsewhere. Use one only when the behaviour can't be portable, and make sure the skill still works without it.
@@ -76,7 +76,7 @@ Keep the description an ordinary automatic trigger. The gate, not the descriptio
 
 Set all three of these, because each harness honours a different one:
 
-1. `disable-model-invocation: true` in the frontmatter (Claude Code, Cursor).
+1. `disable-model-invocation: true` in the frontmatter (Claude Code, Grok Build).
 2. `agents/openai.yaml` (Codex ignores the frontmatter flag):
 
    ```yaml
@@ -122,4 +122,4 @@ The body loads only after the skill triggers, so it starts with the work.
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills)
-- [Cursor skills](https://cursor.com/docs/skills)
+- [Grok Build skills](https://cursor.com/docs/skills)

@@ -2,7 +2,7 @@
 
 A heavyweight, collaborative process for writing or speech that has to move a reader, listener, or viewer: they feel deeply seen, understood, wanted, cared for, and excited by a possibility that matters to them. It combines research with empathic inference to get beneath practical needs to emotional stakes, agrees a brief and creative direction with the user, then drafts and edits for emotional resonance. The user controls meaning, voice, direction, and when the piece is final; the agent handles routine editorial work.
 
-It is manual-only. It commits to deep research and creative exploration, so it should never fire on an ordinary message. The adapters are `disable-model-invocation: true` in the frontmatter (Claude Code, Cursor) and `agents/openai.yaml` (Codex).
+It is manual-only. It commits to deep research and creative exploration, so it should never fire on an ordinary message. The adapters are `disable-model-invocation: true` in the frontmatter (Claude Code, Grok Build) and `agents/openai.yaml` (Codex).
 
 ## Why it exists
 
@@ -46,4 +46,4 @@ Compare the previous and revised skill on the same briefs in fresh sessions. Inc
 - Try a factual or action-oriented piece. Necessary information, numbers, and explicit next steps should survive without a forced story or emotional arc.
 - Give feedback that changes one line, then feedback that changes the audience. Only the latter should reopen the reader brief. Check that settled decisions persist across turns.
 - Check that the agent delivers when no material issue remains and waits for feedback, rather than polishing indefinitely or asking the user to declare completion. Placeholders and material uncertainty must remain visible.
-- Confirm it never loads unless invoked: a compelling launch email request should not trigger it in Claude Code, Cursor, or Codex.
+- Confirm it never loads unless invoked: a compelling launch email request should not trigger it in Claude Code, Grok Build, or Codex.

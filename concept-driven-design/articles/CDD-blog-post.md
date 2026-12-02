@@ -8,7 +8,7 @@ Then there's the opposite: the `Utils` graveyard, the screen that says "plan" wh
 
 Most of us can recognise beauty in software. Far fewer can say how to make it on purpose.
 
-I think a big part of the answer is something I've been calling **Concept-Driven Development** (CDD). It isn't a framework, a folder religion, or "DDD Lite™." It's a stubborn habit: design around a coherent set of concepts before you argue about mechanisms, and make those concepts visible in the shape of the product and the code. It works when you're writing the code yourself, and it works especially well when Claude or Cursor is writing half the diff.
+I think a big part of the answer is something I've been calling **Concept-Driven Development** (CDD). It isn't a framework, a folder religion, or "DDD Lite™." It's a stubborn habit: design around a coherent set of concepts before you argue about mechanisms, and make those concepts visible in the shape of the product and the code. It works when you're writing the code yourself, and it works especially well when Claude or Grok Build is writing half the diff.
 
 ## Meaning beats mechanisms
 
@@ -62,7 +62,7 @@ And when the model no longer fits, **align**, **redefine**/split, or **document 
 
 AI tools are extraordinary at plausible mechanisms, and much weaker at protecting a coherent conceptual model unless you give them one. Feed them `Manager` soup and three synonyms for the same idea, and they'll confidently generate more soup: fast, typed, tested, and cheerfully summarised.
 
-Give them concepts that must hold and stay distinct, demand that the outline tell that story, and refuse silent redefinition, and suddenly the agent has a steering wheel. I've started putting concept definitions in the brief for Cursor and Claude, and it's one of the highest-leverage moves I've found. Clean code was never merely tidy code; it is code whose outline communicates what the system means. AI just makes the absence of that generate faster.
+Give them concepts that must hold and stay distinct, demand that the outline tell that story, and refuse silent redefinition, and suddenly the agent has a steering wheel. I've started putting concept definitions in the brief for Grok Build and Claude, and it's one of the highest-leverage moves I've found. Clean code was never merely tidy code; it is code whose outline communicates what the system means. AI just makes the absence of that generate faster.
 
 ## Try it on the next messy thing
 

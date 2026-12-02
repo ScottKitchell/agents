@@ -6,7 +6,7 @@ Send the factual question and, when useful, scope/as-of date, depth (`quick`, `s
 
 Configure the model in the parent or harness, not in source workers. Start with a fast mid-level model at medium effort (where supported); these are baselines to evaluate, not fixed requirements:
 
-- **Cursor:** latest available Composer
+- **Grok Build:** latest available Composer
 - **Claude:** Sonnet 5.5; test Haiku 5.5 for bounded lookups and extraction
 - **Codex:** latest available Terra
 

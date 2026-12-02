@@ -4,7 +4,7 @@ Checked against harness docs in November 2026. Plugin formats change fastest, so
 
 ## Commands
 
-Claude Code and Cursor have merged custom commands into skills, and Codex invokes skills by name with `$skill-name`. Write a new command as a manual-only skill (see [skills.md](skills.md)), and migrate old command files the same way.
+Claude Code and Grok Build have merged custom commands into skills, and Codex invokes skills by name with `$skill-name`. Write a new command as a manual-only skill (see [skills.md](skills.md)), and migrate old command files the same way.
 
 ## Plugins
 
@@ -16,7 +16,7 @@ Keep a single `skills/<name>/SKILL.md` tree at the plugin root and add one manif
 | --- | --- | --- |
 | Claude Code | `.claude-plugin/plugin.json` (the only file in that folder; components stay at the plugin root) | `.claude-plugin/marketplace.json` |
 | Codex | `.codex-plugin/plugin.json`, with `"skills": "./skills/"` | See Codex docs |
-| Cursor | `.cursor-plugin/plugin.json` | `.cursor-plugin/marketplace.json` |
+| Grok Build | `.cursor-plugin/plugin.json` | `.cursor-plugin/marketplace.json` |
 
 ## Check
 
@@ -27,4 +27,4 @@ Keep a single `skills/<name>/SKILL.md` tree at the plugin root and add one manif
 
 - [Claude Code plugins](https://code.claude.com/docs/en/plugins/create) and [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference)
 - [Codex plugins](https://developers.openai.com/plugins/build/plugins)
-- [Cursor plugins](https://cursor.com/docs/plugins) and [reference](https://cursor.com/docs/reference/plugins)
+- [Grok Build plugins](https://cursor.com/docs/plugins) and [reference](https://cursor.com/docs/reference/plugins)

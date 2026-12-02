@@ -11,7 +11,7 @@ Write the Markdown file as the canonical source and add a TOML adapter for Codex
 | Harness | Project path | Personal path | Format |
 | --- | --- | --- | --- |
 | Claude Code | `.claude/agents/<name>.md` | `~/.claude/agents/` | Frontmatter `name`, `description`, optional `tools` and `model`; body is the system prompt |
-| Cursor | `.cursor/agents/<name>.md` | `~/.cursor/agents/` | Frontmatter `name`, `description`, optional `model`, `readonly`, `is_background`; also reads `.claude/agents/` |
+| Grok Build | `.cursor/agents/<name>.md` | `~/.cursor/agents/` | Frontmatter `name`, `description`, optional `model`, `readonly`, `is_background`; also reads `.claude/agents/` |
 | Codex | `.codex/agents/<name>.toml` | `~/.codex/agents/` | Required `name`, `description`, `developer_instructions`; optional `model`, `model_reasoning_effort`, `sandbox_mode` |
 
 Copy the Markdown body into `developer_instructions` and start the TOML with a comment naming the Markdown file as canonical, so the two stay in sync.
@@ -32,4 +32,4 @@ Copy the Markdown body into `developer_instructions` and start the TOML with a c
 
 - [Claude Code subagents](https://code.claude.com/docs/en/sub-agents)
 - [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-- [Cursor subagents](https://cursor.com/docs/subagents)
+- [Grok Build subagents](https://cursor.com/docs/subagents)

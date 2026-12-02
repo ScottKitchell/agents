@@ -18,7 +18,7 @@ Well-made means the boundary is clear and the implementation stays faithful to i
 
 Then you let that model show up in the **outline**: the shape of the UI, the order of a file, the names in tests and events, the way related steps group together. Naming helps, but outline is what lets someone see the meaning without reconstructing it from fragments. When the product, the code, and the language your team uses all tell the same story, something relaxes. People stop translating. They start thinking.
 
-AI fits into this more naturally than I expected. Tools like Cursor and Claude are astonishing at producing plausible mechanisms, and they will happily fill a weak model with more of itself. Give them concepts that must hold, ask them to keep the outline honest, and refuse silent redefinition, and they become something else entirely: a way to move faster without losing the plot. The brief stops being "build the feature" and starts being "honour the model."
+AI fits into this more naturally than I expected. Tools like Grok Build and Claude are astonishing at producing plausible mechanisms, and they will happily fill a weak model with more of itself. Give them concepts that must hold, ask them to keep the outline honest, and refuse silent redefinition, and they become something else entirely: a way to move faster without losing the plot. The brief stops being "build the feature" and starts being "honour the model."
 
 If you want somewhere to begin, take one corner of a product you care about and ask what concepts would make it make sense. Write them down. Notice where they already leak. On the next change, protect them. Align with what still fits, redefine what doesn't, and let the shape of the work say the same thing the words do.
 

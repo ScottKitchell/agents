@@ -6,7 +6,7 @@ Retrieves evidence and resolves factual questions across connected sources. Retu
 
 | Platform | Project setup |
 | --- | --- |
-| Cursor | Copy `search-engine.md` to `.cursor/agents/search-engine.md`. |
+| Grok Build | Copy `search-engine.md` to `.cursor/agents/search-engine.md`. |
 | Claude Code | Copy `search-engine.md` to `.claude/agents/search-engine.md`. |
 | Codex | Copy `search-engine.codex.toml` to `.codex/agents/search-engine.toml`. |
 
