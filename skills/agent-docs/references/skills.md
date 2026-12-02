@@ -11,7 +11,7 @@ skill-name/
 ├── SKILL.md            # Required
 ├── WORKFLOW.md         # Opt-in gate only: the workflow behind the gate
 ├── references/         # Docs loaded only when SKILL.md points to them
-├── scripts/            # Code for deterministic or fragile steps
+├── scripts/            # Code the agent runs or imports
 ├── assets/             # Templates and data the output uses
 ├── agents/openai.yaml  # Codex adapter, only when needed
 └── README.md           # For maintainers; never loaded by the agent
@@ -19,7 +19,7 @@ skill-name/
 
 - Keep `SKILL.md` well under 500 lines. Most good skills are under 100.
 - Move content that only one branch of the task needs into `references/`, one level deep, with a pointer that says when to read it.
-- Add a script only when the step must be exact or repeatable. Reference it by path relative to the skill root.
+- Add a script when a step must be exact or repeatable, or when the agent would otherwise rewrite the same boilerplate every run. Small helper functions the agent can import and combine let it write its own scripts for the task. Reference scripts by path relative to the skill root.
 - Put everything about the skill, as opposed to instructions for the agent, in `README.md`: what the skill is, the problem it solves, and how to iterate on it (scripts, evals, how to test a change). Keep it short. `SKILL.md` never points to it, and nothing the agent needs lives only there. Use no other meta files (no `SPEC.md`, changelog, or sources file); fold them into the README.
 - Install locations differ by harness (Codex and Grok Build read `.agents/skills/`; Claude Code reads `.claude/skills/`). Follow the host repo's install convention rather than copying folders by hand.
 
@@ -109,9 +109,17 @@ The body loads only after the skill triggers, so it starts with the work.
 - Write instructions meant to persist across later turns as standing rules, since the body isn't re-read each turn.
 - Write for the class of task, not the run that inspired the skill: strip one-off file names, repos, and examples that won't generalise.
 
+## Config and saved data
+
+Installers replace the skill folder on update, so the skill must never write inside it while running.
+
+- Keep per-user settings, such as account names, channels, and IDs, in a config file outside the skill folder, usually `~/.config/<skill-name>/`. Name the path in `SKILL.md`. If the file is missing or incomplete, ask the user, save the answers, and continue. Never guess a value.
+- Keep anything a later run needs, such as run history or last results, outside the skill folder too, usually in an append-only log or JSON file under `~/.local/state/<skill-name>/`. Say when to read it and when to write it.
+
 ## Check
 
 - Frontmatter parses, and `name` matches the folder.
+- The skill writes nothing inside its own folder while running.
 - `metadata.author` is set, and the invocation decision is reflected in all three manual-only adapters (or none).
 - If `skills-ref` is installed, `skills-ref validate <skill-dir>` passes.
 - For automatic skills, check the description triggers on three realistic prompts and stays quiet on three near misses.
