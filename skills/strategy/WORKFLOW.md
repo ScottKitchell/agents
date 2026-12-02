@@ -16,7 +16,7 @@ Each session has one aim: leave the strategy more likely to succeed than it was 
 - **Pathway:** a possible combination of states and actions. It can branch, converge, or run in parallel.
 - **Diagnosis:** what blocks progress and where the most useful leverage lies.
 - **Guiding policy:** the principle that concentrates effort against the diagnosis, including what gets no effort.
-- **Brief:** a near-term transition packaged for someone else to own, saying what and why but not how.
+- **Hand-off:** a near-term transition packaged for someone else to own, saying what and why but not how.
 - **Signal:** an observable condition paired with a response (continue, adapt, switch pathway, stop, or revisit the diagnosis or destination).
 - **Idea:** a solution or hunch the user raises before the strategy needs it. It stays parked and unevaluated until the component it might serve is being worked on, then competes on equal terms with the other options.
 - **Strategy record:** the persistent, machine-readable state of one strategy. It holds every component with its maturity, the evidence, assumptions, decisions, dissent, open questions, parked ideas, and a session log.
@@ -33,7 +33,7 @@ The strategy is built from these components. Work on them in any order the conve
 | Stress test | Transitions, failure modes, and other actors' responses tested from actual capabilities |
 | Choice | A guiding policy that says no to things, a chosen pathway, why the alternatives lose |
 | Signals | Each critical assumption is watched, with a threshold, a response, and enough lead time |
-| Briefs | The near-term transitions someone could own tomorrow; see [refinement and briefs](references/refine-and-delegate.md) |
+| Hand-offs | The near-term transitions someone could own tomorrow; see [refinement and hand-offs](references/refine-and-delegate.md) |
 
 Rate each component's **maturity**:
 
@@ -54,7 +54,7 @@ A strategy often refines part of a parent strategy owned by other people, such a
 - Treat the parent's destination and guiding policy as givens, and carry its relevant goals into the child as `maintain` goals. The child's destination should deliver the parent item it serves.
 - When orienting, re-read that part of the parent. If it has changed since `last_read`, mark the affected components `stale`.
 - When the work shows the parent should change, for example because one of its goals can't hold, a transition is infeasible, or there's a better route, record that as an open question for the parent's owners and raise it at hand-over. Edit the parent only if the user owns it too.
-- When a brief grows into its own strategy, create a child record with `parent` set. If the user can edit the parent, link the child from the brief's `child` and the parent's `children`.
+- When a hand-off grows into its own strategy, create a child record with `parent` set. If the user can edit the parent, link the child from the hand-off's `child` and the parent's `children`.
 
 ## In chat
 
@@ -64,7 +64,8 @@ The user follows a long session on any screen, often a phone, and can't keep doz
 - Lead with the finding, draft, or challenge. Put record bookkeeping in one closing line, `Recorded: …`, just before the question.
 - Show what must be true as a nested list, never a code block or ASCII diagram: the item in bold, then its conditions as bullets, with **All of** or **Either … or** marking AND and OR. Keep code blocks for code and YAML.
 - Present options as a list, recommended first and marked, each with its mechanism and main risk. Keep tables to short comparisons of three columns or fewer.
-- When the focus moves to another component, show one line of maturity across components, such as *Destination challenged · Diagnosis challenged · Pathways 2 of 3 drafted · Choice, Signals, Briefs absent*.
+- When the focus moves to another component, show one line of maturity across components, such as *Destination challenged · Diagnosis challenged · Pathways 2 of 3 drafted · Choice, Signals, Hand-offs absent*.
+- The first time a component is worked on in a record (check the log), say in one sentence what it is and why it comes now, such as: "Next are pathways: a few different routes from today to your goals, so we choose between real options instead of taking the first idea."
 
 ## Run a session
 
@@ -77,6 +78,10 @@ Otherwise, find the strategy record. Use the location the user gave or one you h
 **With a record:** read it and check whether the user is one of its owners. Check its sources for changes since the last session, compare new data with each signal's threshold, and note any `review_by` date that has passed. Then give a status in a few lines: anything that fired or changed, where the strategy stands, the weakest link, and any dissent that new evidence now supports.
 
 **Without one:** start from what already exists. Read the documents the user points to and search connected sources for current goals, plans, and earlier decisions. Play the strategy back in a few lines and ask what's wrong or missing. If there's nothing written down, ask the user to explain it as they would to a capable new hire. What their account leaves out shows you the strategy's real state. Note gaps and contradictions between sources rather than resolving them yourself. Set up the record at the first checkpoint, not before.
+
+After the playback, unless the user already knows the method, give a map of how the strategy will be built in no more than this:
+
+> Here's how we'll build it. We agree the **destination** you're aiming for, **diagnose** what's really in the way, and map a few **pathways** to get there. Then we **stress-test** them, **choose** one, and set **signals** to watch and **hand-offs** others can pick up. Each session works on the weakest part. You make the decisions, and I research, challenge, and keep a record so we pick up where we left off.
 
 ### 2. Agree a focus
 
@@ -121,4 +126,4 @@ For a large space, hand bounded, independent questions to subagents where they'r
 
 Match depth to the consequences, reversibility, and the user's appetite. A personal question may need one short session. A consequential company commitment also needs its reversing assumptions investigated, resource conflicts and other actors' responses tested, irreversible steps identified, and fallbacks confirmed before the owner treats it as ready to commit. Respect a stated timebox, and record what remains provisional.
 
-For what strong components look like once they've been built up over sessions, read [worked examples](references/examples.md). Before refining an action into a smaller strategy or writing a brief, read [refinement and briefs](references/refine-and-delegate.md).
+For what strong components look like once they've been built up over sessions, read [worked examples](references/examples.md). Before refining an action into a smaller strategy or writing a hand-off, read [refinement and hand-offs](references/refine-and-delegate.md).

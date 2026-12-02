@@ -1,4 +1,4 @@
-# Refinement and briefs
+# Refinement and hand-offs
 
 ## Refining a transition
 
@@ -12,7 +12,7 @@ Detail the work close enough to act on and leave distant or uncertain transition
 
 Stop when the next section can be handed to a team, person, or agent who could pick it up and choose how. For an individual's own strategy, the recipient is the person themselves: stop at the point where they know what to do next and what would change the plan.
 
-## What a brief contains
+## What a hand-off contains
 
 - **Starting and desired state:** conditions, in checkable terms.
 - **Parent rationale and what must keep holding:** why this transition is part of the strategy, and the `maintain` goals it must respect.
@@ -23,7 +23,7 @@ Stop when the next section can be handed to a team, person, or agent who could p
 
 Leave the recipient room to choose how. Don't prescribe every step.
 
-A brief means the transition is ready to delegate. It does not authorise assigning work, contacting people, or committing budget. Owners and dates stay proposals until the user or the accountable person confirms them.
+A hand-off means the transition is ready to delegate. It does not authorise assigning work, contacting people, or committing budget. Owners and dates stay proposals until the user or the accountable person confirms them.
 
 ## Feeding back to the parent
 

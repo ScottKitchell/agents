@@ -27,11 +27,11 @@ Partner and direct routes are alternatives for the first pilot. Delivery measure
 
 **Conditional response:** If the partner has not agreed to a dated pilot within two weeks, move the pilot effort to the direct route, provided a small manual test shows the audience can be reached within the remaining budget. Set that check before spending the full fortnight. If neither route is affordable, revisit the offer or horizon rather than assuming a fallback exists. If delivery economics fail, pause acquisition expansion and revisit the diagnosis.
 
-**Refinement and brief:** Refine ST-0 → ST-1a into a smaller strategy for securing a pilot agreement: identify a partner sponsor, establish a mutual benefit, and agree scope and measurement. Hand it over once a proposed owner has the partner context, spending boundary, success conditions, and escalation trigger for exclusivity demands. Do not prescribe every email. Keep the shared delivery measurement dependency with the coordinating lead.
+**Refinement and hand-off:** Refine ST-0 → ST-1a into a smaller strategy for securing a pilot agreement: identify a partner sponsor, establish a mutual benefit, and agree scope and measurement. Hand it off once a proposed owner has the partner context, spending boundary, success conditions, and escalation trigger for exclusivity demands. Do not prescribe every email. Keep the shared delivery measurement dependency with the coordinating lead.
 
 **Review:** Pilot results update the diagnosis and subsequent pathway. The immediate plan is concrete; the expansion plan stays coarse until evidence supports it.
 
-### The brief, written out
+### The hand-off, written out
 
 This is the child strategy for ST-0 → ST-1a, as a recipient would receive it.
 

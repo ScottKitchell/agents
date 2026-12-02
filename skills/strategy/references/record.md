@@ -34,7 +34,7 @@ scope: ""                   # whose strategy, the decision it informs, the horiz
 owners: []                  # decision owners
 parent:                     # the strategy this one ladders up to, if any
   ref: ""                   # location of the parent record or document
-  serves: ""                # the parent item this refines, such as BRIEF-2 or PATH-1/ST-0>ST-1a
+  serves: ""                # the parent item this refines, such as HAND-2 or PATH-1/ST-0>ST-1a
   last_read: YYYY-MM-DD
 children: []                # locations of strategies that ladder up to this one
 updated: YYYY-MM-DD
@@ -109,8 +109,8 @@ signals:
     watcher: ""
     review_by: YYYY-MM-DD
 
-briefs:                     # near-term transitions packaged for someone else to own
-  - id: BRIEF-1
+handoffs:                   # near-term transitions packaged for someone else to own
+  - id: HAND-1
     name: ""
     transition: PATH-1/ST-0>ST-1a
     owner: ""               # proposed until confirmed
@@ -165,7 +165,7 @@ health:
   stress_test: absent
   choice: absent
   signals: absent
-  briefs: absent
+  handoffs: absent
   bad_strategy_marks: []    # fluff, goal-as-strategy, dodged challenge, no guiding policy
   weakest_link: diagnosis
   why: ""

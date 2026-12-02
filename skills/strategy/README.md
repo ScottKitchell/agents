@@ -32,8 +32,8 @@ It's a practical synthesis, not a validated framework:
 - `references/components.md`: how to develop and test each component.
 - `references/record.md`: setting up the record, the rules for updating it, and its schema.
 - `references/presenting.md`: the skeleton for people-facing strategy documents.
-- `references/refine-and-delegate.md`: refining a transition and what a brief contains.
-- `references/examples.md`: worked team and personal strategies, including a written brief.
+- `references/refine-and-delegate.md`: refining a transition and what a hand-off contains.
+- `references/examples.md`: worked team and personal strategies, including a written hand-off.
 
 ## Iterating
 
