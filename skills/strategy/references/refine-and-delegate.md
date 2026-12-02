@@ -15,7 +15,7 @@ Stop when the next section can be handed to a team, person, or agent who could p
 ## What a brief contains
 
 - **Starting and desired state:** conditions, in checkable terms.
-- **Parent rationale and what must keep holding:** why this transition is part of the strategy, and what must keep holding.
+- **Parent rationale and what must keep holding:** why this transition is part of the strategy, and the `maintain` goals it must respect.
 - **Evidence and critical assumptions:** what is known, what is assumed, and which assumption would change the approach if false.
 - **Boundaries:** budget, time, authority, and what is out of scope.
 - **Success test:** the evidence that the desired state has been reached.
