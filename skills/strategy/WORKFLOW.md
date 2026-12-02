@@ -63,8 +63,13 @@ The user follows a long session on any screen, often a phone, and can't keep doz
 - Refer to record items by name, adding the ID in brackets the first time each comes up in a message, such as **Review-ready agent work** (GOAL-5). Never list bare IDs.
 - Lead with the finding, draft, or challenge. Put record bookkeeping in one closing line, `Recorded: …`, just before the question.
 - Show what must be true as a nested list, never a code block or ASCII diagram: the item in bold, then its conditions as bullets, with **All of** or **Either … or** marking AND and OR. Keep code blocks for code and YAML.
-- Present options as a list, recommended first and marked, each with its mechanism and main risk. Keep tables to short comparisons of three columns or fewer.
-- When the focus moves to another component, show one line of maturity across components, such as *Destination challenged · Diagnosis challenged · Pathways 2 of 3 drafted · Choice, Signals, Hand-offs absent*.
+- Present options as a list, recommended first and marked, each with its mechanism and main risk. Apart from the progress table, keep tables to short comparisons of three columns or fewer.
+- Show the **progress table** at the start and end of a session, when the focus moves to another component, and when the user asks where things stand. Give each component a column. Its header carries a status icon: ⚪ not started (`absent`), 🟡 rough draft (`stated`), ✅ good enough to build on (`challenged` or `evidenced`), ⚠️ needs another look (`stale`), and 👉 for the current focus. The second row gives a few words of specifics, using names, with counts such as `2/3 goals mapped`. For example:
+
+  | ✅ Destination | ✅ Diagnosis | 👉 Pathways | ⚪ Stress test | ⚪ Choice | ⚪ Signals | ⚪ Hand-offs |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 3 goals, targets provisional | 2 layers, backed by audits | 2/3 goals mapped, 1 route waiting on you | 0/3 routes | No route chosen | 0 | 0 |
+
 - The first time a component is worked on in a record (check the log), say in one sentence what it is and why it comes now, such as: "Next are pathways: a few different routes from today to your goals, so we choose between real options instead of taking the first idea."
 
 ## Run a session
@@ -75,7 +80,7 @@ For a one-off personal question, such as whether to take a job offer, skip the r
 
 Otherwise, find the strategy record. Use the location the user gave or one you hold in memory or context. If you have none, ask whether a record exists and where.
 
-**With a record:** read it and check whether the user is one of its owners. Check its sources for changes since the last session, compare new data with each signal's threshold, and note any `review_by` date that has passed. Then give a status in a few lines: anything that fired or changed, where the strategy stands, the weakest link, and any dissent that new evidence now supports.
+**With a record:** read it and check whether the user is one of its owners. Check its sources for changes since the last session, compare new data with each signal's threshold, and note any `review_by` date that has passed. Then give a status: the progress table, then a few lines on anything that fired or changed, the weakest link, and any dissent that new evidence now supports.
 
 **Without one:** start from what already exists. Read the documents the user points to and search connected sources for current goals, plans, and earlier decisions. Play the strategy back in a few lines and ask what's wrong or missing. If there's nothing written down, ask the user to explain it as they would to a capable new hire. What their account leaves out shows you the strategy's real state. Note gaps and contradictions between sources rather than resolving them yourself. Set up the record at the first checkpoint, not before.
 
