@@ -6,7 +6,7 @@ Every chosen action is a transition between two states, so it can be treated as 
 
 Refine only where a real choice, obstacle, or uncertainty remains. Routine, well-understood actions need ordinary execution planning. Don't set a fixed recursion depth, and don't expand every hypothetical branch.
 
-Detail the work close enough to act on and leave distant or uncertain transitions coarse (**rolling-wave planning**). Pilot results, for example, should reshape the later pathway, so don't plan it in detail before they arrive.
+Detail the work close enough to act on and leave distant or uncertain transitions coarse (**rolling-wave planning**). Pilot results, for example, should reshape the later route, so don't plan it in detail before they arrive.
 
 ## When to stop
 
@@ -14,11 +14,11 @@ Stop when the next section can be handed to a team, person, or agent who could p
 
 ## What a hand-off contains
 
-- **Starting and desired state:** conditions, in checkable terms.
+- **Starting point and goals:** conditions, in checkable terms.
 - **Parent rationale and what must keep holding:** why this transition is part of the strategy, and the `maintain` goals it must respect.
 - **Evidence and critical assumptions:** what is known, what is assumed, and which assumption would change the approach if false.
 - **Boundaries:** budget, time, authority, and what is out of scope.
-- **Success test:** the evidence that the desired state has been reached.
+- **Success test:** the evidence that the goals are met.
 - **Escalation signals:** the observed conditions that mean the recipient should come back, for example a demand that crosses a boundary.
 
 Leave the recipient room to choose how. Don't prescribe every step.
@@ -27,4 +27,4 @@ A hand-off means the transition is ready to delegate. It does not authorise assi
 
 ## Feeding back to the parent
 
-If a child strategy reveals a missing capability, a goal that can't keep holding, or an infeasible transition, the parent pathway needs revising. Follow "Strategies that ladder up" in WORKFLOW.md, since the parent may have different owners. Keep cross-team dependencies at the level where they can be coordinated, such as with a shared lead, so that two child strategies don't each assume the other will cover them.
+If a child strategy reveals a missing capability, a goal that can't keep holding, or an infeasible transition, the parent route needs revising. Follow "Strategies that ladder up" in WORKFLOW.md, since the parent may have different owners. Keep cross-team dependencies at the level where they can be coordinated, such as with a shared lead, so that two child strategies don't each assume the other will cover them.

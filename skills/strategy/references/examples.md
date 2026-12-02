@@ -4,18 +4,18 @@
 
 All facts, thresholds, budgets, and actors below are fictional. They illustrate the reasoning, not recommended business benchmarks.
 
-**Desired state:** Within one quarter, the team has a repeatable acquisition route whose observed contribution covers delivery and acquisition costs, without exceeding its available capacity.
+**Goals:** Within one quarter, the team has a repeatable acquisition route whose observed contribution covers delivery and acquisition costs, without exceeding its available capacity.
 
-**Current state:** Two people can work on acquisition; there are some satisfied customers but no reliable cost or conversion data. One potential partner is interested, without a commitment. The team can afford a small pilot, not a broad launch.
+**Where we are now:** Two people can work on acquisition; there are some satisfied customers but no reliable cost or conversion data. One potential partner is interested, without a commitment. The team can afford a small pilot, not a broad launch.
 
 **Diagnosis:** The binding constraint is evidence of a viable acquisition mechanism. Increasing activity before testing conversion and delivery cost could consume the quarter without finding one. This diagnosis is provisional until the existing customer evidence is inspected.
 
 **Backwards map:**
 
-- ST-3: A route repeats with acceptable economics. Requires ST-2 **AND** capacity to deliver repeatedly.
-- ST-2: A bounded pilot demonstrates conversion and delivery economics with enough evidence to justify repetition.
-- ST-1a: A partner has agreed to a concrete pilot and the team can measure it; **OR** ST-1b: a reachable direct audience and measurable offer are ready.
-- ST-0: The current state above.
+- MS-3: A route repeats with acceptable economics. Requires MS-2 **AND** capacity to deliver repeatedly.
+- MS-2: A bounded pilot demonstrates conversion and delivery economics with enough evidence to justify repetition.
+- MS-1a: A partner has agreed to a concrete pilot and the team can measure it; **OR** MS-1b: a reachable direct audience and measurable offer are ready.
+- NOW: Where we are now, above.
 
 Partner and direct routes are alternatives for the first pilot. Delivery measurement is a shared prerequisite; label it once rather than treating it as a separate strategic route.
 
@@ -23,20 +23,20 @@ Partner and direct routes are alternatives for the first pilot. Delivery measure
 
 **Guiding policy:** Concentrate on proving one affordable mechanism before expanding acquisition activity.
 
-**Chosen pathway:** First inspect existing customer and cost evidence. Assuming it supports the diagnosis, pursue the partner pilot because access to its audience could reduce the team's initial effort. Keep preparation bounded; do not build integrations ahead of agreement. Reserve capacity for delivery measurement. Defer a broad paid campaign because this team lacks both evidence and budget for it.
+**Chosen route:** First inspect existing customer and cost evidence. Assuming it supports the diagnosis, pursue the partner pilot because access to its audience could reduce the team's initial effort. Keep preparation bounded; do not build integrations ahead of agreement. Reserve capacity for delivery measurement. Defer a broad paid campaign because this team lacks both evidence and budget for it.
 
 **Conditional response:** If the partner has not agreed to a dated pilot within two weeks, move the pilot effort to the direct route, provided a small manual test shows the audience can be reached within the remaining budget. Set that check before spending the full fortnight. If neither route is affordable, revisit the offer or horizon rather than assuming a fallback exists. If delivery economics fail, pause acquisition expansion and revisit the diagnosis.
 
-**Refinement and hand-off:** Refine ST-0 → ST-1a into a smaller strategy for securing a pilot agreement: identify a partner sponsor, establish a mutual benefit, and agree scope and measurement. Hand it off once a proposed owner has the partner context, spending boundary, success conditions, and escalation trigger for exclusivity demands. Do not prescribe every email. Keep the shared delivery measurement dependency with the coordinating lead.
+**Refinement and hand-off:** Refine NOW → MS-1a into a smaller strategy for securing a pilot agreement: identify a partner sponsor, establish a mutual benefit, and agree scope and measurement. Hand it off once a proposed owner has the partner context, spending boundary, success conditions, and escalation trigger for exclusivity demands. Do not prescribe every email. Keep the shared delivery measurement dependency with the coordinating lead.
 
-**Review:** Pilot results update the diagnosis and subsequent pathway. The immediate plan is concrete; the expansion plan stays coarse until evidence supports it.
+**Review:** Pilot results update the diagnosis and subsequent route. The immediate plan is concrete; the expansion plan stays coarse until evidence supports it.
 
 ### The hand-off, written out
 
-This is the child strategy for ST-0 → ST-1a, as a recipient would receive it.
+This is the child strategy for NOW → MS-1a, as a recipient would receive it.
 
 - **Start:** One partner has expressed interest, with no commitment, dates, or named sponsor.
-- **Destination:** Within two weeks, the partner has agreed to a dated pilot with a defined scope, and both sides agree how conversion and delivery cost will be measured.
+- **Goals:** Within two weeks, the partner has agreed to a dated pilot with a defined scope, and both sides agree how conversion and delivery cost will be measured.
 - **Why this matters:** The parent strategy needs evidence of a viable acquisition mechanism within the quarter, and the partner route is the cheapest way to get an audience.
 - **Must keep holding:** No integration work before agreement. No exclusivity. Spend stays within the small pilot budget.
 - **Critical assumption:** The partner has an incentive to prioritise the pilot. Check this first, in the opening conversation.
@@ -47,7 +47,7 @@ This is the child strategy for ST-0 → ST-1a, as a recipient would receive it.
 
 Fictional. It shows the method at the "quick exploration" depth, as a short brief, with no table or diagram.
 
-**Destination:** Within a year, move from senior engineer to a role leading a small team, in work I find meaningful, without dropping below my current pay. Non-goal: moving cities.
+**Goals:** Within a year, move from senior engineer to a role leading a small team, in work I find meaningful, without dropping below my current pay. Non-goal: moving cities.
 
 **Diagnosis:** My technical record is strong, but I have little evidence that I can lead others, and no one with hiring authority has seen me do it. Assumption to check: my current company has a team-lead opening within the year. If it doesn't, the constraint shifts from evidence to opportunity.
 
@@ -58,6 +58,6 @@ Fictional. It shows the method at the "quick exploration" depth, as a short brie
 
 **Choice:** Concentrate on building visible leadership evidence inside the current company, because it is reversible and cheap, and it also strengthens the outside option. I will not start a broad job search yet.
 
-**Signals and responses:** If my manager can't name a path to a lead role by the next review, begin the outside route, since external opportunities take months to arrive. If I lead a project and find I dislike it, revisit the destination.
+**Signals and responses:** If my manager can't name a path to a lead role by the next review, begin the outside route, since external opportunities take months to arrive. If I lead a project and find I dislike it, revisit the goals.
 
 **Next move:** Ask my manager this week which upcoming project could use a lead, and what they would need to see.

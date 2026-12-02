@@ -15,7 +15,7 @@ One record per strategy. It is the agent's working state, not a document for peo
 
 - Re-read the record immediately before writing. Someone else may have changed it since you loaded it.
 - Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. Cross-reference by ID. Give each item a `name` of two to four words, which is how chat refers to it.
-- Don't delete history. Mark replaced items `superseded`, with `superseded_by`, and keep rejected pathways with the reason they lost.
+- Don't delete history. Mark replaced items `superseded`, with `superseded_by`, and keep rejected routes with the reason they lost.
 - Set `status: decided` only after a decision owner's explicit choice, and add a matching entry under `decisions`. Everything else you write is `draft` or `proposed`, with `proposed_by` when a non-owner proposed it.
 - Record ideas in the user's words. When one shapes an item, mark it `used` with `used_in`; when it loses, mark it `dropped` with the reason.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
@@ -25,16 +25,16 @@ One record per strategy. It is the agent's working state, not a document for peo
 
 ## Schema
 
-Add fields when the strategy needs them. Leave empty sections out.
+Add fields when the strategy needs them. Leave empty sections out. Some keys predate the chat terms: `destination` holds the goals, `states` the milestones, and `pathways` the routes. NOW, as an ID, means the current state.
 
 ```yaml
-schema: strategy-record/2
+schema: strategy-record/3
 title: ""
 scope: ""                   # whose strategy, the decision it informs, the horizon
 owners: []                  # decision owners
 parent:                     # the strategy this one ladders up to, if any
   ref: ""                   # location of the parent record or document
-  serves: ""                # the parent item this refines, such as HAND-2 or PATH-1/ST-0>ST-1a
+  serves: ""                # the parent item this refines, such as HAND-2 or ROUTE-1/NOW>MS-1a
   last_read: YYYY-MM-DD
 children: []                # locations of strategies that ladder up to this one
 updated: YYYY-MM-DD
@@ -57,7 +57,7 @@ destination:
   horizon: ""
   non_goals: []
 
-current_state:              # the conditions of today's state, ST-0
+current_state:              # the conditions of the current state, NOW
   - id: NOW-1
     name: ""
     text: ""
@@ -78,18 +78,18 @@ assumptions:
     test: ""                # how to check it, or the signal that watches it
     status: proposed
 
-states:                     # intermediate states; ST-0 is always the current state
-  - id: ST-1a
+states:                     # milestones
+  - id: MS-1a
     name: ""
     conditions: []
 
 pathways:
-  - id: PATH-1
+  - id: ROUTE-1
     name: ""
     summary: ""
     mechanism: ""           # why it should work
     transitions:
-      - { from: ST-0, to: ST-1a, action: "", why: "" }   # the last transition ends at goals, such as to: [GOAL-1]
+      - { from: NOW, to: MS-1a, action: "", why: "" }   # the last transition ends at goals, such as to: [GOAL-1]
     depends: ""             # AND / OR logic, shared prerequisites
     risks: []
     status: candidate       # candidate | chosen | rejected | superseded
@@ -112,7 +112,7 @@ signals:
 handoffs:                   # near-term transitions packaged for someone else to own
   - id: HAND-1
     name: ""
-    transition: PATH-1/ST-0>ST-1a
+    transition: ROUTE-1/NOW>MS-1a
     owner: ""               # proposed until confirmed
     brief: ""               # contents per refine-and-delegate.md
     child: ""               # location of its own strategy record, once it has one
@@ -153,9 +153,9 @@ ideas:                      # parked until the component they might serve is wor
     text: ""                # the user's words, lightly cleaned
     raised_by: ""
     date: YYYY-MM-DD
-    might_serve: []         # components or items, such as pathways or GOAL-2
+    might_serve: []         # components or items, such as routes or GOAL-2
     status: parked          # parked | used | dropped
-    used_in: ""             # the item it shaped, such as PATH-3
+    used_in: ""             # the item it shaped, such as ROUTE-3
     reason: ""              # why it was dropped
 
 health:

@@ -10,28 +10,29 @@ Each session has one aim: leave the strategy more likely to succeed than it was 
 
 ## Concepts
 
-- **State:** a situation described by conditions that can be checked. Current, desired, intermediate, and adverse states all work this way.
-- **Goal:** a checkable condition of the desired state. It either makes something true (`achieve`) or keeps something holding (`maintain`), such as a guardrail or a parent's constraint. The destination is the goals plus the horizon, owner, and non-goals.
+- **State:** a situation described by conditions that can be checked. There are four kinds: the **current state** (where you are now), **milestones**, the **desired state**, and **adverse states** that could happen instead.
+- **Goal:** a checkable condition of the desired state. It either makes something true (`achieve`) or keeps something holding (`maintain`), such as a guardrail or a parent's constraint. The goals come with a horizon, an owner, and non-goals.
+- **Milestone:** an intermediate state a route passes through on the way to the goals.
 - **Action:** an intervention meant to move between states, with the reason it should cause the change.
-- **Pathway:** a possible combination of states and actions. It can branch, converge, or run in parallel.
+- **Route:** a possible combination of milestones and actions from where you are now to the goals. It can branch, converge, or run in parallel.
 - **Diagnosis:** what blocks progress and where the most useful leverage lies.
 - **Guiding policy:** the principle that concentrates effort against the diagnosis, including what gets no effort.
 - **Hand-off:** a near-term transition packaged for someone else to own, saying what and why but not how.
-- **Signal:** an observable condition paired with a response (continue, adapt, switch pathway, stop, or revisit the diagnosis or destination).
+- **Signal:** an observable condition, usually about a milestone or an adverse state, paired with a response (continue, adapt, switch route, stop, or revisit the diagnosis or goals).
 - **Idea:** a solution or hunch the user raises before the strategy needs it. It stays parked and unevaluated until the component it might serve is being worked on, then competes on equal terms with the other options.
 - **Strategy record:** the persistent, machine-readable state of one strategy. It holds every component with its maturity, the evidence, assumptions, decisions, dissent, open questions, parked ideas, and a session log.
 
 ## Components and maturity
 
-The strategy is built from these components. Work on them in any order the conversation needs. Destination and diagnosis sit upstream of everything else, so a weak one undermines the rest.
+The strategy is built from these components. Work on them in any order the conversation needs. Goals and diagnosis sit upstream of everything else, so a weak one undermines the rest.
 
 | Component | Strong when |
 | --- | --- |
-| Destination | Checkable goals, horizon, owner, non-goals; doesn't presuppose a solution |
+| Goals | Checkable, with a horizon, owner, and non-goals; don't presuppose a solution |
 | Current state and diagnosis | Names the real challenge and the leverage point; separates causes from symptoms |
-| Pathways | Materially different routes, with explicit mechanisms and dependencies |
+| Routes | Materially different routes, with explicit mechanisms and dependencies |
 | Stress test | Transitions, failure modes, and other actors' responses tested from actual capabilities |
-| Choice | A guiding policy that says no to things, a chosen pathway, why the alternatives lose |
+| Choice | A guiding policy that says no to things, a chosen route, why the alternatives lose |
 | Signals | Each critical assumption is watched, with a threshold, a response, and enough lead time |
 | Hand-offs | The near-term transitions someone could own tomorrow; see [refinement and hand-offs](references/refine-and-delegate.md) |
 
@@ -51,7 +52,7 @@ Before working on a component, read [components](references/components.md) for h
 
 A strategy often refines part of a parent strategy owned by other people, such as a project within a team or department strategy. The record's `parent` says where the parent lives and which item this strategy serves. The parent can be another record or an ordinary document.
 
-- Treat the parent's destination and guiding policy as givens, and carry its relevant goals into the child as `maintain` goals. The child's destination should deliver the parent item it serves.
+- Treat the parent's goals and guiding policy as givens, and carry the relevant ones into the child as `maintain` goals. The child's `achieve` goals should deliver the parent item it serves.
 - When orienting, re-read that part of the parent. If it has changed since `last_read`, mark the affected components `stale`.
 - When the work shows the parent should change, for example because one of its goals can't hold, a transition is infeasible, or there's a better route, record that as an open question for the parent's owners and raise it at hand-over. Edit the parent only if the user owns it too.
 - When a hand-off grows into its own strategy, create a child record with `parent` set. If the user can edit the parent, link the child from the hand-off's `child` and the parent's `children`.
@@ -60,23 +61,24 @@ A strategy often refines part of a parent strategy owned by other people, such a
 
 The user follows a long session on any screen, often a phone, and can't keep dozens of IDs in their head.
 
+- Use the plain words: goals, where you are now, milestones, routes, and signals. Keep "state" for your own reasoning.
 - Refer to record items by name, adding the ID in brackets the first time each comes up in a message, such as **Review-ready agent work** (GOAL-5). Never list bare IDs.
 - Lead with the finding, draft, or challenge. Put record bookkeeping in one closing line, `Recorded: …`, just before the question.
 - Show what must be true as a nested list, never a code block or ASCII diagram: the item in bold, then its conditions as bullets, with **All of** or **Either … or** marking AND and OR. Keep code blocks for code and YAML.
 - Present options as a list, recommended first and marked, each with its mechanism and main risk. Apart from the progress table, keep tables to short comparisons of three columns or fewer.
 - Show the **progress table** at the start and end of a session, when the focus moves to another component, and when the user asks where things stand. Give each component a column. Its header carries a status icon: ⚪ not started (`absent`), 🟡 rough draft (`stated`), ✅ good enough to build on (`challenged` or `evidenced`), ⚠️ needs another look (`stale`), and 👉 for the current focus. The second row gives a few words of specifics, using names, with counts such as `2/3 goals mapped`. For example:
 
-  | ✅ Destination | ✅ Diagnosis | 👉 Pathways | ⚪ Stress test | ⚪ Choice | ⚪ Signals | ⚪ Hand-offs |
+  | ✅ Goals | ✅ Diagnosis | 👉 Routes | ⚪ Stress test | ⚪ Choice | ⚪ Signals | ⚪ Hand-offs |
   | --- | --- | --- | --- | --- | --- | --- |
   | 3 goals, targets provisional | 2 layers, backed by audits | 2/3 goals mapped, 1 route waiting on you | 0/3 routes | No route chosen | 0 | 0 |
 
-- The first time a component is worked on in a record (check the log), say in one sentence what it is and why it comes now, such as: "Next are pathways: a few different routes from today to your goals, so we choose between real options instead of taking the first idea."
+- The first time a component is worked on in a record (check the log), say in one sentence what it is and why it comes now, such as: "Next are routes: a few different ways from where you are now to your goals, so we choose between real options instead of taking the first idea."
 
 ## Run a session
 
 ### 1. Orient
 
-For a one-off personal question, such as whether to take a job offer, skip the record. Work the destination, diagnosis, and choice in conversation, end with a short brief like the personal example in [worked examples](references/examples.md), and offer a record at the end in case the user will come back to it.
+For a one-off personal question, such as whether to take a job offer, skip the record. Work the goals, diagnosis, and choice in conversation, end with a short brief like the personal example in [worked examples](references/examples.md), and offer a record at the end in case the user will come back to it.
 
 Otherwise, find the strategy record. Use the location the user gave or one you hold in memory or context. If you have none, ask whether a record exists and where.
 
@@ -86,7 +88,7 @@ Otherwise, find the strategy record. Use the location the user gave or one you h
 
 After the playback, unless the user already knows the method, give a map of how the strategy will be built in no more than this:
 
-> Here's how we'll build it. We agree on the **destination** you're aiming for, **diagnose** what's really in the way, and map a few **pathways** to get there. Then we **stress-test** them, **choose** one, and set **signals** to watch and **hand-offs** others can pick up. This usually takes several sessions over days or weeks. I record everything as we go, so each session picks up where the last one stopped and works on the weakest part. You make the decisions, and I research and challenge.
+> Here's how we'll build it. We agree on the **goals** you're aiming for, **diagnose** what's really in the way, and map a few **routes** to get there. Then we **stress-test** them, **choose** one, and set **signals** to watch and **hand-offs** others can pick up. This usually takes several sessions over days or weeks. I record everything as we go, so each session picks up where the last one stopped and works on the weakest part. You make the decisions, and I research and challenge.
 
 ### 2. Agree a focus
 
@@ -109,7 +111,7 @@ Develop the component with the user, one step at a time: bring a finding, a draf
 - **Force the trade-off.** Ask what gets less, what you're not doing, and who loses. A strategy that refuses nothing is not a strategy.
 - **Name the uncomfortable truth.** Ask directly about what the strategy avoids, such as a weak capability, an unattractive market, a preference dressed as analysis, or a constraint nobody wants to own.
 
-Name biases by their terms when you see evidence of them: a solution-first destination, sunk cost, confirmation bias, the planning fallacy, anchoring on the first option. Present them as a pattern to check, not an accusation. Don't let "we'll figure it out" close a critical gap. Record it as an open question with its risk.
+Name biases by their terms when you see evidence of them: solution-first goals, sunk cost, confirmation bias, the planning fallacy, anchoring on the first option. Present them as a pattern to check, not an accusation. Don't let "we'll figure it out" close a critical gap. Record it as an open question with its risk.
 
 ### 4. Checkpoint
 
