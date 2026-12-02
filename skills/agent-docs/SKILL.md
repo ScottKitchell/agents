@@ -39,7 +39,7 @@ Read the matching reference before writing. Harness formats change every few mon
 
 ## Cut
 
-Your drafts will be bloated, like every agent's. Apply the no-op test to every line: if deleting it wouldn't change what the agent does, delete it. Delete whole sentences rather than trimming words. A doc that improves usually gets shorter.
+When reviewing or updating an agent doc, look for whole sections to delete before polishing sentences. Remove instructions the intended models reliably follow from the task, repo, and other loaded instructions. Revisit older workarounds when the model or harness changes.
 
 Check the doc against everything else that loads with it: global instructions, `AGENTS.md`, and installed skills. Remove contradictions and overlaps. Overlapping skills trigger unpredictably.
 
