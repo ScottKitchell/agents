@@ -11,13 +11,13 @@ Put the chosen approach and its reasoning first. Cut sections that don't help th
 3. **Options:** a few materially different pathways, each with its mechanism and main risk.
 4. **Choice:** the guiding policy, the chosen pathway, why the alternatives lose, and what gets no effort.
 5. **Signals and responses:** observable conditions paired with what we would do.
-6. **Next move:** the first actions, who decides, and any hand-off that's ready.
+6. **Next move:** the first actions, who decides, and any brief that's ready.
 
 A personal strategy may fit in a few paragraphs. A company strategy may need a durable brief with supporting evidence and a dependency map.
 
 ## Representing pathways
 
-Default to readable prose and a compact table, using the record's state labels (S0, S1a, S1b).
+Default to readable prose and a compact table, using the record's state IDs (ST-0, ST-1a, ST-1b).
 
 | From | Action and why it should work | To, and evidence it was reached | Dependencies and uncertainty |
 | --- | --- | --- | --- |

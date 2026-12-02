@@ -14,12 +14,13 @@ One record per strategy. It is the agent's working state, not a document for peo
 ## Update rules
 
 - Re-read the record immediately before writing. Someone else may have changed it since you loaded it.
-- Give every item a stable ID (`D1`, `A3`, `P2`) and never reuse one. Cross-reference by ID.
+- Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. Cross-reference by ID. Give each item a `name` of two to four words, which is how chat refers to it.
 - Don't delete history. Mark replaced items `superseded`, with `superseded_by`, and keep rejected pathways with the reason they lost.
 - Set `status: decided` only after a decision owner's explicit choice, and add a matching entry under `decisions`. Everything else you write is `draft` or `proposed`, with `proposed_by` when a non-owner proposed it.
 - Record ideas in the user's words. When one shapes an item, mark it `used` with `used_in`; when it loses, mark it `dropped` with the reason.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
 - Recompute `health` and append one `log` entry per session.
+- If the record's `schema` is older than the one below, migrate it to the current IDs and fields before writing, and tell the user.
 - Validate the YAML after writing.
 
 ## Schema
@@ -27,38 +28,41 @@ One record per strategy. It is the agent's working state, not a document for peo
 Add fields when the strategy needs them. Leave empty sections out.
 
 ```yaml
-schema: strategy-record/1
+schema: strategy-record/2
 title: ""
 scope: ""                   # whose strategy, the decision it informs, the horizon
 owners: []                  # decision owners
 parent:                     # the strategy this one ladders up to, if any
   ref: ""                   # location of the parent record or document
-  serves: ""                # the parent item this refines, such as H2 or P1/S0-S1a
+  serves: ""                # the parent item this refines, such as BRIEF-2 or PATH-1/ST-0>ST-1a
   last_read: YYYY-MM-DD
 children: []                # locations of strategies that ladder up to this one
 updated: YYYY-MM-DD
 
 sources:                    # documents the record draws on or that present it to people
-  - id: SRC1
+  - id: SRC-1
+    name: ""
     ref: ""                 # link or path
     role: input             # input | data | people-doc
     query: ""               # for data: how to pull the latest numbers
     last_read: YYYY-MM-DD
 
 destination:
-  conditions:
-    - id: D1
+  goals:                    # the checkable conditions of the desired state
+    - id: GOAL-1
+      name: ""
       text: ""
+      kind: achieve         # achieve (make true) | maintain (must keep holding, such as a guardrail or a parent's constraint)
       status: proposed      # draft | proposed | decided | superseded
   horizon: ""
   non_goals: []
-  constraints: []
 
-current_state:
-  - id: C1
+current_state:              # the conditions of today's state, ST-0
+  - id: NOW-1
+    name: ""
     text: ""
     basis: told             # told (by a person) | sourced (documented or measured) | assumed | unknown
-    evidence: [E1]
+    evidence: [EVID-1]
 
 diagnosis:
   challenge: ""
@@ -66,19 +70,26 @@ diagnosis:
   status: proposed
 
 assumptions:
-  - id: A1
+  - id: ASM-1
+    name: ""
     text: ""
     basis: assumed
     if_false: ""            # what would change in the strategy
     test: ""                # how to check it, or the signal that watches it
     status: proposed
 
+states:                     # intermediate states; ST-0 is always the current state
+  - id: ST-1a
+    name: ""
+    conditions: []
+
 pathways:
-  - id: P1
+  - id: PATH-1
+    name: ""
     summary: ""
     mechanism: ""           # why it should work
     transitions:
-      - { from: S0, to: S1a, action: "", why: "" }
+      - { from: ST-0, to: ST-1a, action: "", why: "" }   # the last transition ends at goals, such as to: [GOAL-1]
     depends: ""             # AND / OR logic, shared prerequisites
     risks: []
     status: candidate       # candidate | chosen | rejected | superseded
@@ -90,22 +101,25 @@ guiding_policy:
   status: proposed
 
 signals:
-  - id: G1
+  - id: SIG-1
+    name: ""
     watch: ""
     threshold: ""
     response: ""
     watcher: ""
     review_by: YYYY-MM-DD
 
-handoffs:
-  - id: H1
-    transition: P1/S0-S1a
+briefs:                     # near-term transitions packaged for someone else to own
+  - id: BRIEF-1
+    name: ""
+    transition: PATH-1/ST-0>ST-1a
     owner: ""               # proposed until confirmed
     brief: ""               # contents per refine-and-delegate.md
     child: ""               # location of its own strategy record, once it has one
 
 decisions:
-  - id: X1
+  - id: DEC-1
+    name: ""
     date: YYYY-MM-DD
     decided_by: ""
     choice: ""
@@ -117,7 +131,8 @@ decisions:
       vindicated_if: ""
 
 evidence:
-  - id: E1
+  - id: EVID-1
+    name: ""
     date: YYYY-MM-DD
     summary: ""
     source: ""
@@ -126,19 +141,21 @@ evidence:
     challenges: []
 
 open_questions:
-  - id: Q1
+  - id: Q-1
+    name: ""
     text: ""
     risk: ""
     next_step: ""
 
 ideas:                      # parked until the component they might serve is worked on
-  - id: I1
+  - id: IDEA-1
+    name: ""
     text: ""                # the user's words, lightly cleaned
     raised_by: ""
     date: YYYY-MM-DD
-    might_serve: []         # components or items, such as pathways or D2
+    might_serve: []         # components or items, such as pathways or GOAL-2
     status: parked          # parked | used | dropped
-    used_in: ""             # the item it shaped, such as P3
+    used_in: ""             # the item it shaped, such as PATH-3
     reason: ""              # why it was dropped
 
 health:
@@ -148,7 +165,7 @@ health:
   stress_test: absent
   choice: absent
   signals: absent
-  handoffs: absent
+  briefs: absent
   bad_strategy_marks: []    # fluff, goal-as-strategy, dodged challenge, no guiding policy
   weakest_link: diagnosis
   why: ""
@@ -157,6 +174,6 @@ log:
   - date: YYYY-MM-DD
     with: ""                # who took part
     focus: ""
-    changes: [D1, X2]
+    changes: [GOAL-1, DEC-2]
     next: ""
 ```

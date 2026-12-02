@@ -4,7 +4,7 @@ How to develop and test each component. Work on whichever one the session is foc
 
 ## Destination
 
-Express the outcome as conditions that would be true, with success evidence and a horizon. Say whose outcome it is, why it matters, and which constraints must keep holding. Separate essentials from preferences, and state non-goals that prevent scope drift.
+Express the outcome as conditions that would be true, with success evidence and a horizon. Say whose outcome it is and why it matters, and record what must keep holding as `maintain` goals. Separate essentials from preferences, and state non-goals that prevent scope drift.
 
 Challenge a destination that presupposes a solution. "A partner programme exists" may really mean "a repeatable source of profitable customers". For an ongoing objective, describe the condition to sustain and over what horizon. If a goal can't yet be checked, making it checkable is part of the work.
 
@@ -12,7 +12,7 @@ Test feasibility against the current state. If the destination has to change, ex
 
 ## Current state and diagnosis
 
-Gather the starting conditions that matter: assets and advantages, capabilities and weaknesses, commitments, resources, constraints, incentives, and external conditions. Skip exhaustive inventories and generic SWOT.
+Gather the starting conditions that matter: assets and advantages, capabilities and weaknesses, commitments, resources, limits, incentives, and external conditions. Skip exhaustive inventories and generic SWOT.
 
 Write the diagnosis: what blocks progress, and which constraint or opportunity offers the most leverage. Mark each decision-critical claim as told, sourced, assumed, or unknown, give sources or reasons, and note which ones would change the pathway if false. Don't wait for complete information.
 
@@ -36,7 +36,7 @@ For critical uncertainty, choose between researching, asking, running a bounded 
 
 ## Choice
 
-Propose a guiding policy and the pathway that fits it. Compare candidates on leverage against the diagnosed constraint, reversibility, cost of delay, learning value, and fit with capacity alongside the other actions. Explain why credible alternatives lose under the actual constraints, which trade-offs are accepted, and what will get no effort. Keeping options open is not the same as committing to every option.
+Propose a guiding policy and the pathway that fits it. Compare candidates on leverage against the diagnosed constraint, reversibility, cost of delay, learning value, and fit with capacity alongside the other actions. Explain why credible alternatives lose under the actual conditions, which trade-offs are accepted, and what will get no effort. Keeping options open is not the same as committing to every option.
 
 Check that actions reinforce one another and don't spend the same person's time or budget twice. A new capability can be part of the pathway, but don't assume it already exists.
 

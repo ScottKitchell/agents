@@ -11,10 +11,12 @@ Each session has one aim: leave the strategy more likely to succeed than it was 
 ## Concepts
 
 - **State:** a situation described by conditions that can be checked. Current, desired, intermediate, and adverse states all work this way.
+- **Goal:** a checkable condition of the desired state. It either makes something true (`achieve`) or keeps something holding (`maintain`), such as a guardrail or a parent's constraint. The destination is the goals plus the horizon, owner, and non-goals.
 - **Action:** an intervention meant to move between states, with the reason it should cause the change.
 - **Pathway:** a possible combination of states and actions. It can branch, converge, or run in parallel.
 - **Diagnosis:** what blocks progress and where the most useful leverage lies.
 - **Guiding policy:** the principle that concentrates effort against the diagnosis, including what gets no effort.
+- **Brief:** a near-term transition packaged for someone else to own, saying what and why but not how.
 - **Signal:** an observable condition paired with a response (continue, adapt, switch pathway, stop, or revisit the diagnosis or destination).
 - **Idea:** a solution or hunch the user raises before the strategy needs it. It stays parked and unevaluated until the component it might serve is being worked on, then competes on equal terms with the other options.
 - **Strategy record:** the persistent, machine-readable state of one strategy. It holds every component with its maturity, the evidence, assumptions, decisions, dissent, open questions, parked ideas, and a session log.
@@ -25,13 +27,13 @@ The strategy is built from these components. Work on them in any order the conve
 
 | Component | Strong when |
 | --- | --- |
-| Destination | Checkable conditions, horizon, owner, non-goals; doesn't presuppose a solution |
+| Destination | Checkable goals, horizon, owner, non-goals; doesn't presuppose a solution |
 | Current state and diagnosis | Names the real challenge and the leverage point; separates causes from symptoms |
 | Pathways | Materially different routes, with explicit mechanisms and dependencies |
 | Stress test | Transitions, failure modes, and other actors' responses tested from actual capabilities |
 | Choice | A guiding policy that says no to things, a chosen pathway, why the alternatives lose |
 | Signals | Each critical assumption is watched, with a threshold, a response, and enough lead time |
-| Hand-offs | The near-term sections someone could own tomorrow; see [refinement and hand-offs](references/refine-and-delegate.md) |
+| Briefs | The near-term transitions someone could own tomorrow; see [refinement and briefs](references/refine-and-delegate.md) |
 
 Rate each component's **maturity**:
 
@@ -49,10 +51,20 @@ Before working on a component, read [components](references/components.md) for h
 
 A strategy often refines part of a parent strategy owned by other people, such as a project within a team or department strategy. The record's `parent` says where the parent lives and which item this strategy serves. The parent can be another record or an ordinary document.
 
-- Treat the parent's destination, guiding policy, and constraints as givens. The child's destination should deliver the parent item it serves.
+- Treat the parent's destination and guiding policy as givens, and carry its relevant goals into the child as `maintain` goals. The child's destination should deliver the parent item it serves.
 - When orienting, re-read that part of the parent. If it has changed since `last_read`, mark the affected components `stale`.
-- When the work shows the parent should change, for example because a constraint can't hold, a transition is infeasible, or there's a better route, record that as an open question for the parent's owners and raise it at hand-over. Edit the parent only if the user owns it too.
-- When a hand-off grows into its own strategy, create a child record with `parent` set. If the user can edit the parent, link the child from the hand-off's `child` and the parent's `children`.
+- When the work shows the parent should change, for example because one of its goals can't hold, a transition is infeasible, or there's a better route, record that as an open question for the parent's owners and raise it at hand-over. Edit the parent only if the user owns it too.
+- When a brief grows into its own strategy, create a child record with `parent` set. If the user can edit the parent, link the child from the brief's `child` and the parent's `children`.
+
+## In chat
+
+The user follows a long session on any screen, often a phone, and can't keep dozens of IDs in their head.
+
+- Refer to record items by name, adding the ID in brackets the first time each comes up in a message, such as **Review-ready agent work** (GOAL-5). Never list bare IDs.
+- Lead with the finding, draft, or challenge. Put record bookkeeping in one closing line, `Recorded: …`, just before the question.
+- Show what must be true as a nested list, never a code block or ASCII diagram: the item in bold, then its conditions as bullets, with **All of** or **Either … or** marking AND and OR. Keep code blocks for code and YAML.
+- Present options as a list, recommended first and marked, each with its mechanism and main risk. Keep tables to short comparisons of three columns or fewer.
+- When the focus moves to another component, show one line of maturity across components, such as *Destination challenged · Diagnosis challenged · Pathways 2 of 3 drafted · Choice, Signals, Briefs absent*.
 
 ## Run a session
 
@@ -74,7 +86,7 @@ Recommend one focus, usually the weakest link, and say why it matters most now. 
 
 Develop the component with the user, one step at a time: bring a finding, a draft, or a challenge, then wait for the user's response before building on it. Don't fill out components the user hasn't worked on. Research the facts yourself. Ask the user for private context, preferences, judgement, and authority, which sources can't supply. Challenge as you go, not in a review at the end.
 
-**Park early ideas.** When the user offers a solution the current focus doesn't need yet, record it as an idea without debating it, confirm its ID in one line (say it will be saved at the first checkpoint if there's no record yet), and return to the focus. When you work on a component, bring back the parked ideas that might serve it and test them like any other option.
+**Park early ideas.** When the user offers a solution the current focus doesn't need yet, record it as an idea without debating it, confirm it by name in one line (say it will be saved at the first checkpoint if there's no record yet), and return to the focus. When you work on a component, bring back the parked ideas that might serve it and test them like any other option.
 
 **Challenge moves.** Choose the one that targets the weakness in front of you:
 
@@ -109,4 +121,4 @@ For a large space, hand bounded, independent questions to subagents where they'r
 
 Match depth to the consequences, reversibility, and the user's appetite. A personal question may need one short session. A consequential company commitment also needs its reversing assumptions investigated, resource conflicts and other actors' responses tested, irreversible steps identified, and fallbacks confirmed before the owner treats it as ready to commit. Respect a stated timebox, and record what remains provisional.
 
-For what strong components look like once they've been built up over sessions, read [worked examples](references/examples.md). Before refining an action into a smaller strategy or writing a hand-off, read [refinement and hand-offs](references/refine-and-delegate.md).
+For what strong components look like once they've been built up over sessions, read [worked examples](references/examples.md). Before refining an action into a smaller strategy or writing a brief, read [refinement and briefs](references/refine-and-delegate.md).

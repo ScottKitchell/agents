@@ -22,6 +22,7 @@ It's a practical synthesis, not a validated framework:
 - Strategies ladder up through `parent` and `children` links between records, so each level can be iterated on separately by its own owners. A child treats its parent as given and proposes changes to the parent instead of making them.
 - Solutions the user offers early are parked as **ideas** instead of being debated or filed as candidate pathways. That keeps them from being lost across sessions without letting them anchor the strategy before the diagnosis is sound.
 - The skill triggers automatically but runs the workflow only after the user opts in, by asking for it, by an existing record, or by accepting a one-line offer. It's too heavy and opinionated to take over loosely related conversations, and manual-only would hide it from people asking in plain words. See the opt-in gate in `agent-docs`.
+- Record IDs use readable prefixes (`GOAL-1`, `DEC-3`), and chat refers to items by short name with the ID in brackets. Long sessions create dozens of items, and bare IDs became unreadable. Chat output also avoids code blocks and wide tables, because users follow sessions on phones.
 - Only a named decision owner's explicit choice becomes a decision. When an owner overrules the agent, its dissent is recorded and raised again only when evidence that would vindicate it appears.
 
 ## Layout
@@ -31,8 +32,8 @@ It's a practical synthesis, not a validated framework:
 - `references/components.md`: how to develop and test each component.
 - `references/record.md`: setting up the record, the rules for updating it, and its schema.
 - `references/presenting.md`: the skeleton for people-facing strategy documents.
-- `references/refine-and-delegate.md`: refining a transition and what a hand-off contains.
-- `references/examples.md`: worked team and personal strategies, including a written hand-off.
+- `references/refine-and-delegate.md`: refining a transition and what a brief contains.
+- `references/examples.md`: worked team and personal strategies, including a written brief.
 
 ## Iterating
 
