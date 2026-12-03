@@ -26,6 +26,7 @@ Include, in this order, leaving out sections that are still empty:
 4. **Progress:** the progress table from chat.
 5. **What we're betting on:** the critical assumptions, each with its status and the signal watching it.
 6. **Recent decisions:** the last few, each with its reason.
+7. **Terms and background:** each agreed term with its definition and the words it replaces, then the background notes with their sources, so someone joining can read the rest correctly.
 
 ## Documents for people
 
@@ -40,4 +41,4 @@ Put the chosen approach and its reasoning first. Cut sections that don't help th
 5. **Signals and responses:** what will be watched, and what happens when it moves.
 6. **Next move:** the first actions, who decides, and any hand-off that's ready.
 
-A personal strategy may fit in a few paragraphs. A company strategy may need a longer document with supporting evidence and the map from the overview.
+Define any term the audience may read differently, using the glossary. A personal strategy may fit in a few paragraphs. A company strategy may need a longer document with supporting evidence and the map from the overview.

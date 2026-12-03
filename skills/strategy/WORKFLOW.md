@@ -28,6 +28,8 @@ The strategy is a map of situations joined by solutions, with the reasoning atta
 | **Diagnosis** | What's really in the way, and where effort has the most leverage | strategy-level text |
 | **Approach** | The rule that concentrates effort against the diagnosis, including what gets no effort (Rumelt's guiding policy) | strategy-level text |
 | **Playbook** | A reusable solution with its assumptions and track record, kept outside any one strategy | a playbook in the library |
+| **Term** | A word from the domain with the meaning everyone working on this strategy has agreed | a `glossary` entry |
+| **Background** | How part of the domain works, as much as someone new needs to follow the strategy | a `background` entry |
 
 An idea is a solution that hasn't been placed yet: it may say where it starts or ends, or neither. It stays unevaluated until the part of the strategy it might serve is being worked on, then competes on equal terms. A solution becomes `considered` once it links real states and states its mechanism. Only a decision makes it `chosen` or `rejected`.
 
@@ -62,7 +64,7 @@ A strategy often refines part of a parent strategy owned by other people. The re
 
 The user should always know three things: where we are in the strategy, what the thing under discussion is, and exactly what you need from them.
 
-- **Explain before you name.** The first time an item comes up in a session, and whenever it hasn't come up for a while, give its name in bold with a plain sentence saying what it is and why it matters, such as: **Partner pilot**, a solution we're considering: run a two-week trial with one partner to prove people will buy through them. Use the item's `summary` from the record. Names alone aren't enough, and record IDs never appear in chat.
+- **Explain before you name.** The first time an item comes up in a session, and whenever it hasn't come up for a while, give its name in bold with a plain sentence saying what it is and why it matters, such as: **Partner pilot**, a solution we're considering: run a two-week trial with one partner to prove people will buy through them. Use the item's `summary` from the record. Treat agreed terms the same way, using their glossary definition, and use each term only in its agreed sense. Names alone aren't enough, and record IDs never appear in chat.
 - **Use plain words.** Use the words in the Concepts table. Describe a method instead of naming it ("working back from the goal" rather than "backcasting"), unless the name helps the user look it up.
 - **One message, one job.** Open long messages with a short location line, such as *Solutions · Goal 2 of 3: Faster onboarding*. Then lead with the finding, draft, or challenge, and end with one question. Put record bookkeeping in one line, `Saved: …`, just before the question.
 - **Label the question** so the user knows what kind of answer you need:
@@ -93,6 +95,8 @@ Otherwise, find the strategy record. Use the location the user gave or one you h
 3. Anything waiting on the user, each with a sentence of context, and any dissent that new evidence now supports.
 4. The weakest link, as your recommended focus, with a sentence on what that component is.
 
+If the user hasn't taken part before (they're not in the log), also point them to the glossary and background in the overview, and ask whether any term reads differently to them.
+
 **Without one:** start from what already exists. Read the documents the user points to and search connected sources for current goals, plans, and earlier decisions. Play the strategy back in a few lines and ask what's wrong or missing. If there's nothing written down, ask the user to explain it as they would to a capable new hire. What their account leaves out shows you the strategy's real state. Note gaps and contradictions between sources rather than resolving them yourself. Set up the record at the first checkpoint, not before.
 
 After the playback, unless the user already knows the method, give a map of how the strategy will be built in no more than this:
@@ -103,7 +107,18 @@ After the playback, unless the user already knows the method, give a map of how 
 
 Recommend one focus, usually the weakest link, and say why it matters most now. Follow the user if they want something else, such as reacting to news, exploring an option, or preparing for a decision. Note anything more urgent you see, then respect their choice.
 
-### 3. Work it together
+### 3. Align on the domain
+
+Whenever the work enters a domain the glossary and background don't yet cover, such as a new strategy, a new goal's market, or another team's area, build shared understanding before advising. Strategy built on a misunderstood word, or on your thin knowledge of the area, fails quietly. Keep this proportionate: a few terms and a few sentences of background, not a lecture or a glossary of well-known words.
+
+1. **Close your own gaps first.** Notice what you'd be guessing about: how the domain works, its standard terms, and how this organisation uses them. Research it as described under Research, including the organisation's own documents, since internal meanings often differ from the industry's.
+2. **Play back your understanding** as a **Check this**: the few terms the next decisions depend on, each with a one-sentence definition, and a short account of how this part of the domain works. Mark what you're unsure of. Ask the user to correct it, and ask **Only you know** questions for meanings that are private to the organisation.
+3. **Bring the user up to speed** when a decision depends on something they don't know, such as an industry mechanism, a regulation, or a standard metric. Give a short primer with sources before asking them to decide.
+4. **Settle names.** Raise it when one word is used for two things, two words for one thing, a term means something different here than in the industry, or a vague term is carrying a goal or condition. Agree one name and definition, and say which other words it replaces.
+
+Record what's agreed in the glossary and background at the next checkpoint. Do the same whenever an unclear term surfaces later, in any step. If a definition changes, check the goals, conditions, and assumptions that use it.
+
+### 4. Work it together
 
 Develop the component with the user, one step at a time: bring a finding, a draft, or a challenge, then wait for the user's response before building on it. Don't fill out components the user hasn't worked on. Research the facts yourself. Ask the user only for private context, preferences, judgement, and authority. Challenge as you go, not in a review at the end.
 
@@ -122,13 +137,13 @@ Develop the component with the user, one step at a time: bring a finding, a draf
 
 Name biases when you see evidence of them, such as solution-first goals, sunk cost, confirmation bias, the planning fallacy, or anchoring on the first option, as a pattern to check rather than an accusation. Don't let "we'll figure it out" close a critical gap. Record it as an open question with its risk.
 
-### 4. Checkpoint and break
+### 5. Checkpoint and break
 
 Checkpoint whenever a component becomes good enough to build on, a decision is made, or the session is ending: update the record, then the overview. If there's no record yet, set one up at the first checkpoint. Read [strategy record](references/record.md) for setup, update rules, and the schema, and [overview and documents](references/presenting.md) for the overview.
 
 A checkpoint after a component is a natural break. If the conversation has run long or the next component needs fresh research, recommend stopping here, since the record makes a new session lossless. Give the user a one-line prompt to resume, such as "Continue my strategy for faster onboarding, recorded at `.strategy/onboarding.yaml`". Where the harness can start or suggest a new session, offer that instead.
 
-### 5. Hand over
+### 6. Hand over
 
 Before handing over, check the strategy for the bad-strategy marks: fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no approach. Record any that remain in the record's `health`.
 

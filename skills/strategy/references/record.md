@@ -23,6 +23,7 @@ The record is a graph. **States** are the situations (now, milestones, goals, ri
 - Record ideas in the user's words as solutions at stage `idea`, with `proposed_by` and whatever `from` and `to` they imply, possibly none.
 - Record what the stress test finds where it will be used: failure modes as risks, things that must hold as assumptions (marking those that would change the plan `critical`), and findings as evidence. Keep effort and lead time in the solution's `cost`.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
+- Add a glossary term as `agreed` only once a participant has confirmed its meaning; until then it's `proposed`. Write conditions, goals, and summaries in glossary terms, never their `aliases`. When a definition changes, supersede the old term rather than editing it, so earlier decisions keep the meaning they were made with.
 - Recompute `health` and append one `log` entry per session.
 - If the record's `schema` is older than the one below, migrate it before writing and tell the user. From `strategy-record/3`: goals become `goal` states and `current_state` becomes the conditions of `NOW`; milestones keep their IDs as `milestone` states; each route transition becomes a solution that keeps its route's status, with `candidate` as `considered`; parked ideas become `idea` solutions, used ones are dropped in favour of what they shaped, and dropped ones become `rejected`; `guiding_policy` becomes `approach`; `destination`, `pathways`, and `ideas` keys go.
 - Validate the YAML after writing.
@@ -44,6 +45,24 @@ children: []                # locations of strategies that ladder up to this one
 overview: ""                # where the people-facing overview lives
 playbooks: ""               # location of the playbook library, if the user keeps one
 updated: YYYY-MM-DD
+
+glossary:                   # agreed meanings of domain terms
+  - id: TERM-1
+    name: ""                # the term, as used everywhere in the strategy
+    summary: ""             # what it means here, in one sentence, checkable where possible
+    not: ""                 # what it doesn't mean here, such as the industry sense or a nearby term
+    aliases: []             # other words people use for it, which the strategy avoids
+    basis: told             # told | sourced | assumed
+    source: ""
+    status: proposed        # proposed | agreed | superseded
+    agreed_by: ""
+
+background:                 # how the domain works, for anyone new to it
+  - id: BG-1
+    name: ""
+    summary: ""             # a few sentences, written for a capable newcomer
+    sources: []
+    date: YYYY-MM-DD
 
 sources:                    # documents the record draws on or that present it to people
   - id: SRC-1
