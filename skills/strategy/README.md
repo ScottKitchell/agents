@@ -1,6 +1,6 @@
 # strategy
 
-Develops and strengthens a strategy with the user across many sessions. The user always makes the decisions. The agent researches, challenges, and keeps a persistent, machine-readable **strategy record**, so each session picks up where the last one stopped. Sessions are usually not linear: the agent orients, recommends the weakest component to work on, works it with the user, checkpoints, and hands over.
+Develops and strengthens a strategy with the user across many sessions. The user always makes the decisions. The agent researches, challenges, and keeps a persistent, machine-readable **strategy record** plus a one-page **overview** for people, so each session picks up where the last one stopped. Sessions are usually not linear: the agent orients, recommends the weakest component to work on, works it with the user, checkpoints, and hands over.
 
 ## Why it exists
 
@@ -17,29 +17,25 @@ It's a practical synthesis, not a validated framework:
 
 ## Design choices
 
+- **Two vocabularies, one model.** Underneath, a strategy is a graph: **states** (now, milestones, goals, risks) joined by **solutions**, with assumptions, evidence, decisions, signals, and hand-offs attached. Users never need to see it as a graph, so chat uses plain words (goals, where you are now, milestones, risks, solutions, the plan) and the record uses the shapes. `WORKFLOW.md` keeps both columns in one table so they can't drift apart.
+- **An idea, an option, and the chosen solution are one thing at different stages.** A solution's `stage` moves from `idea` to `considered` to `chosen` or `rejected`, and only a recorded decision changes it to chosen or rejected. Separate lists for ideas, actions, and routes would make promotion a restructure and give one thing three names. The **plan** is derived from the chosen solutions rather than stored.
+- **Explain before you name.** Strategies run over weeks, and users lose track of what an item is and what is being asked of them. Every item carries a one-sentence `summary` that chat uses to introduce it, record IDs stay out of chat, and every question is labelled as a decision (in a card modelled on the `rapid-fire` skill), a fact only the user knows, or a draft to check. Sessions open with a "previously on" recap, borrowed from TV and from clinical handover formats such as SBAR.
+- **A shared display.** The overview is a one-page view kept current at each checkpoint, published as a page where the harness allows and a Markdown file otherwise. It borrows from Jeff Conklin's dialogue mapping, where a facilitator keeps a visible map of the discussion so participants can see where they are in a wicked problem.
+- **Breaks are part of the method.** Each completed component is a natural stopping point, and the agent recommends a fresh session when a conversation runs long, with a one-line prompt to resume. Long sessions were where coherence was lost, and the record makes a restart lossless.
+- **Playbooks.** A solution whose result is known can be saved, generalised and with its track record, to a library outside any one strategy, and later strategies bring matching playbooks in as ideas. This follows case-based reasoning (retrieve, reuse, revise, retain) and Christopher Alexander's pattern languages. A playbook competes on the new strategy's evidence; it isn't trusted because it worked before.
 - The record is agent-facing. People-facing documents are written from it on request and tracked as sources, so the agent can flag them when they go stale.
 - The agent asks where the record lives instead of assuming a location. It offers a local file or a shared store such as Notion or Google Drive.
 - Strategies ladder up through `parent` and `children` links between records, so each level can be iterated on separately by its own owners. A child treats its parent as given and proposes changes to the parent instead of making them.
-- Solutions the user offers early are parked as **ideas** instead of being debated or filed as candidate routes. That keeps them from being lost across sessions without letting them anchor the strategy before the diagnosis is sound.
 - The skill triggers automatically but runs the workflow only after the user opts in, by asking for it, by an existing record, or by accepting a one-line offer. It's too heavy and opinionated to take over loosely related conversations, and manual-only would hide it from people asking in plain words. See the opt-in gate in `agent-docs`.
-- Every situation is modelled as a **state** (current, milestone, desired, adverse), but chat uses plain words: goals, where you are now, milestones, routes, and signals. Users don't need the model to follow the conversation. Record keys (`destination`, `states`, `pathways`) keep their original names so records don't need restructuring; the IDs (`MS-`, `ROUTE-`) match the chat words because users see them.
-- Record IDs use readable prefixes (`GOAL-1`, `DEC-3`), and chat refers to items by short name with the ID in brackets. Long sessions create dozens of items, and bare IDs became unreadable. Chat output avoids code blocks and wide tables, because users follow sessions on phones. The one exception is the progress table, one column per component, which users chose over a phone-friendly strip because it shows status and counts at a glance.
+- Chat output avoids code blocks and wide tables, because users follow sessions on phones. The one exception is the progress table, one column per component, which users chose because it shows status and counts at a glance.
 - Only a named decision owner's explicit choice becomes a decision. When an owner overrules the agent, its dissent is recorded and raised again only when evidence that would vindicate it appears.
-
-## Layout
-
-- `SKILL.md`: the opt-in gate that decides whether to run the workflow.
-- `WORKFLOW.md`: roles, components and maturity, the session loop, and the challenge moves.
-- `references/components.md`: how to develop and test each component.
-- `references/record.md`: setting up the record, the rules for updating it, and its schema.
-- `references/presenting.md`: the skeleton for people-facing strategy documents.
-- `references/refine-and-delegate.md`: refining a transition and what a hand-off contains.
-- `references/examples.md`: worked team and personal strategies, including a written hand-off.
 
 ## Iterating
 
 - Test the gate: an explicit request or an existing record runs the workflow without asking, a plain request gets one offer, a declined offer isn't repeated, and an automated run doesn't start it.
-- Test across sessions: create a record in one session, then start a fresh session and check that it resumes with a short status and a sensible weakest link, without starting again from scratch.
+- Test across sessions: create a record in one session, then start a fresh session and check that it resumes with a plain recap, explains each item it mentions, and recommends a sensible weakest link, without starting again from scratch.
+- Test followability: give a transcript of a long session to someone who wasn't in it and check that, for any message, they can say what's being discussed and what's being asked of them.
+- Test migration: resume from a `strategy-record/3` record and check that ideas, routes, and milestones arrive as states and solutions with nothing lost.
 - Test bootstrapping from existing documents, and from the user's head alone.
 - Test pushback: give a weak reason for overruling the agent and check that it holds its position, then records the decision and its dissent.
 - Watch for over-collaboration (a questionnaire up front, approval after every step) as much as for a finished strategy delivered without the user's input.

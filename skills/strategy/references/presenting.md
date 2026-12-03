@@ -1,25 +1,43 @@
-# Presenting the strategy to people
+# Overview and documents
 
-Write people-facing documents from the strategy record when the user asks for them. The record remains the source of truth. Add each document to the record's `sources` with `role: people-doc` so that later sessions can tell when it falls out of date.
+The record is for agents. People see the strategy through two things written from it: the **overview**, a living one-page view the user keeps open while working, and **documents** written for a particular audience on request. Neither is a source of truth, and both use the chat words, never record IDs or keys.
 
-## Default skeleton
+## The overview
 
-Put the chosen approach and its reasoning first. Cut sections that don't help the reader's decision and expand those that do. Mark anything that isn't yet decided as provisional.
+Create it at the first checkpoint and update it at every checkpoint after, so the user can glance at the whole strategy while the conversation is deep in one part of it, and can catch up in a minute after time away.
 
-1. **Goals:** the desired state, success evidence, horizon, and non-goals.
-2. **Diagnosis:** the current state in a few lines, the binding constraint, and the key assumptions, each marked as evidence, assumption, or unknown.
-3. **Options:** a few materially different routes, each with its mechanism and main risk.
-4. **Choice:** the guiding policy, the chosen route, why the alternatives lose, and what gets no effort.
-5. **Signals and responses:** observable conditions paired with what we would do.
+Where the harness can render or publish a page, such as an artifact, canvas, or shared doc, use that and give the user the link. Otherwise write a Markdown file next to the record, such as `.strategy/<slug>.overview.md`. Record its location in the record's `overview`.
+
+Include, in this order, leaving out sections that are still empty:
+
+1. **The story so far:** one short paragraph covering what the strategy is trying to achieve, where things stand now, what's really in the way, and the approach, marking anything not yet decided as provisional.
+2. **Waiting on you:** each open decision or question, with a sentence of context.
+3. **The map:** a diagram from where you are now through the milestones to the goals, with solutions as labelled arrows. Show chosen solutions as solid lines and considered ones as dashed, mark risks, and leave out rejected solutions. List unplaced ideas below it. Use a Mermaid flowchart where it renders, or an indented list otherwise. For example:
+
+   ```mermaid
+   flowchart LR
+     NOW[Where we are now] -->|Partner pilot| M1[Pilot agreed]
+     NOW -.->|Direct test| M1
+     M1 -->|Run the pilot| M2[Economics proven]
+     M2 --> G[Repeatable acquisition]
+     M1 -.- R[Risk: partner demands exclusivity]
+   ```
+
+4. **Progress:** the progress table from chat.
+5. **What we're betting on:** the critical assumptions, each with its status and the signal watching it.
+6. **Recent decisions:** the last few, each with its reason.
+
+## Documents for people
+
+Write people-facing documents from the record when the user asks for them. Add each to the record's `sources` with `role: people-doc` so later sessions can tell when it falls out of date.
+
+Put the chosen approach and its reasoning first. Cut sections that don't help the reader's decision and expand those that do. Mark anything not yet decided as provisional.
+
+1. **Goals:** what success looks like, the evidence for it, the horizon, and non-goals.
+2. **Diagnosis:** where you are now in a few lines, what's really in the way, and the key assumptions, each marked with how it's known (told, sourced, assumed, or unknown).
+3. **Solutions considered:** a few materially different ones, each with its mechanism and main risk.
+4. **Choice:** the approach, the plan, why the alternatives lose, and what gets no effort.
+5. **Signals and responses:** what will be watched, and what happens when it moves.
 6. **Next move:** the first actions, who decides, and any hand-off that's ready.
 
-A personal strategy may fit in a few paragraphs. A company strategy may need a durable brief with supporting evidence and a dependency map.
-
-## Representing routes
-
-Default to readable prose and a compact table, using the record's milestone IDs (MS-1a, MS-1b) and NOW for where you are now.
-
-| From | Action and why it should work | To, and evidence it was reached | Dependencies and uncertainty |
-| --- | --- | --- | --- |
-
-Add a Mermaid diagram when branching, convergence, or dependencies are easier to see than to read.
+A personal strategy may fit in a few paragraphs. A company strategy may need a longer document with supporting evidence and the map from the overview.

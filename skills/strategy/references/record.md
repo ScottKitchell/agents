@@ -1,6 +1,8 @@
 # Strategy record
 
-One record per strategy. It is the agent's working state, not a document for people, so optimise it for exact resumption rather than readability.
+One record per strategy. It is the agent's working state, not a document for people, so optimise it for exact resumption rather than readability. People see it through the overview.
+
+The record is a graph. **States** are the situations (now, milestones, goals, risks). **Solutions** are the edges between them. Assumptions, evidence, decisions, signals, and hand-offs attach to states and solutions by ID. A solution's progress from idea to chosen is a change to its `stage`, made by a decision, never a move to another list.
 
 ## Set up
 
@@ -14,29 +16,33 @@ One record per strategy. It is the agent's working state, not a document for peo
 ## Update rules
 
 - Re-read the record immediately before writing. Someone else may have changed it since you loaded it.
-- Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. Cross-reference by ID. Give each item a `name` of two to four words, which is how chat refers to it.
-- Don't delete history. Mark replaced items `superseded`, with `superseded_by`, and keep rejected routes with the reason they lost.
-- Set `status: decided` only after a decision owner's explicit choice, and add a matching entry under `decisions`. Everything else you write is `draft` or `proposed`, with `proposed_by` when a non-owner proposed it.
-- Record ideas in the user's words. When one shapes an item, mark it `used` with `used_in`; when it loses, mark it `dropped` with the reason.
+- Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. The current state is always `NOW`. Cross-reference by ID.
+- Give every item a `name` of two to four words and a `summary`: one plain sentence that tells someone who has forgotten everything what the item is and why it matters. Chat introduces items with these, so write them for the user, not for yourself.
+- Don't delete history. Mark replaced items `superseded`, with `superseded_by`. Keep rejected solutions with the reason they lost.
+- Change a solution's `stage` to `chosen` or `rejected`, or the `status` of a goal, the diagnosis, or the approach to `decided`, only after a decision owner's explicit choice, and add a matching entry under `decisions` that lists what it changed. Everything else you write is a draft or proposal, with `proposed_by` when a non-owner proposed it.
+- Record ideas in the user's words as solutions at stage `idea`, with `proposed_by` and whatever `from` and `to` they imply, possibly none.
+- Record what the stress test finds where it will be used: failure modes as risks, things that must hold as assumptions (marking those that would change the plan `critical`), and findings as evidence. Keep effort and lead time in the solution's `cost`.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
 - Recompute `health` and append one `log` entry per session.
-- If the record's `schema` is older than the one below, migrate it to the current IDs and fields before writing, and tell the user.
+- If the record's `schema` is older than the one below, migrate it before writing and tell the user. From `strategy-record/3`: goals become `goal` states and `current_state` becomes the conditions of `NOW`; milestones keep their IDs as `milestone` states; each route transition becomes a solution that keeps its route's status, with `candidate` as `considered`; parked ideas become `idea` solutions, used ones are dropped in favour of what they shaped, and dropped ones become `rejected`; `guiding_policy` becomes `approach`; `destination`, `pathways`, and `ideas` keys go.
 - Validate the YAML after writing.
 
 ## Schema
 
-Add fields when the strategy needs them. Leave empty sections out. Some keys predate the chat terms: `destination` holds the goals, `states` the milestones, and `pathways` the routes. NOW, as an ID, means the current state.
+Add fields when the strategy needs them. Leave empty sections out.
 
 ```yaml
-schema: strategy-record/3
+schema: strategy-record/4
 title: ""
 scope: ""                   # whose strategy, the decision it informs, the horizon
 owners: []                  # decision owners
 parent:                     # the strategy this one ladders up to, if any
   ref: ""                   # location of the parent record or document
-  serves: ""                # the parent item this refines, such as HAND-2 or ROUTE-1/NOW>MS-1a
+  serves: ""                # the parent item this refines, such as HAND-2 or SOL-4
   last_read: YYYY-MM-DD
 children: []                # locations of strategies that ladder up to this one
+overview: ""                # where the people-facing overview lives
+playbooks: ""               # location of the playbook library, if the user keeps one
 updated: YYYY-MM-DD
 
 sources:                    # documents the record draws on or that present it to people
@@ -47,74 +53,84 @@ sources:                    # documents the record draws on or that present it t
     query: ""               # for data: how to pull the latest numbers
     last_read: YYYY-MM-DD
 
-destination:
-  goals:                    # the checkable conditions of the desired state
-    - id: GOAL-1
-      name: ""
-      text: ""
-      kind: achieve         # achieve (make true) | maintain (must keep holding, such as a guardrail or a parent's constraint)
-      status: proposed      # draft | proposed | decided | superseded
-  horizon: ""
-  non_goals: []
-
-current_state:              # the conditions of the current state, NOW
-  - id: NOW-1
+states:                     # the situations, as checkable conditions
+  - id: NOW
+    kind: now               # now | milestone | goal | risk
     name: ""
-    text: ""
-    basis: told             # told (by a person) | sourced (documented or measured) | assumed | unknown
-    evidence: [EVID-1]
+    summary: ""
+    conditions:
+      - text: ""
+        basis: told         # told (by a person) | sourced (documented or measured) | assumed | unknown
+        evidence: [EVID-1]
+  - id: GOAL-1
+    kind: goal
+    name: ""
+    summary: ""
+    conditions: []
+    aim: achieve            # goals only: achieve (make true) | maintain (must keep holding, such as a guardrail or a parent's constraint)
+    status: proposed        # goals only: draft | proposed | decided | superseded
+    proposed_by: ""         # any item: set when a non-owner proposed it
+    superseded_by: ""       # any item: set when it was replaced
+  - id: MS-1
+    kind: milestone
+  - id: RISK-1
+    kind: risk              # a bad situation that could happen instead; model only when it changes what you'd do
+
+horizon: ""
+non_goals: []
 
 diagnosis:
-  challenge: ""
-  leverage: ""
-  status: proposed
+  text: ""                  # what's really in the way
+  leverage: ""              # where effort does the most
+  status: proposed          # draft | proposed | decided
+
+approach:                   # Rumelt's guiding policy
+  text: ""
+  not_doing: []
+  status: proposed          # draft | proposed | decided
+
+solutions:                  # ways to get from one state to another
+  - id: SOL-1
+    name: ""
+    summary: ""
+    from: [NOW]             # empty for an idea not yet placed
+    to: [MS-1]              # a milestone, goal, or both; empty for an unplaced idea
+    how: ""                 # the action
+    why: ""                 # the mechanism: why it should cause the change
+    cost: ""                # effort and lead time
+    stage: considered       # idea | considered | chosen | rejected | superseded
+    needs: [ASM-1]          # assumptions it depends on
+    with: []                # solutions that must also happen (AND); alternatives share a from and to (OR)
+    playbook: ""            # the playbook it came from, if any
+    reason: ""              # why chosen or rejected
 
 assumptions:
   - id: ASM-1
     name: ""
-    text: ""
-    basis: assumed
+    summary: ""
+    basis: assumed          # told | sourced | assumed | unknown, as for conditions
+    critical: true          # would the plan change if it failed
     if_false: ""            # what would change in the strategy
     test: ""                # how to check it, or the signal that watches it
-    status: proposed
-
-states:                     # milestones
-  - id: MS-1a
-    name: ""
-    conditions: []
-
-pathways:
-  - id: ROUTE-1
-    name: ""
-    summary: ""
-    mechanism: ""           # why it should work
-    transitions:
-      - { from: NOW, to: MS-1a, action: "", why: "" }   # the last transition ends at goals, such as to: [GOAL-1]
-    depends: ""             # AND / OR logic, shared prerequisites
-    risks: []
-    status: candidate       # candidate | chosen | rejected | superseded
-    reason: ""              # why chosen or rejected
-
-guiding_policy:
-  text: ""
-  not_doing: []
-  status: proposed
+    status: open            # open | holding | failed
 
 signals:
   - id: SIG-1
     name: ""
-    watch: ""
+    summary: ""
+    watches: [ASM-1]        # assumptions or states, usually milestones or risks
     threshold: ""
-    response: ""
+    response: ""            # continue | adapt | switch solution | stop | revisit the diagnosis or goals, with specifics
     watcher: ""
     review_by: YYYY-MM-DD
 
-handoffs:                   # near-term transitions packaged for someone else to own
+handoffs:                   # parts of the plan packaged for someone else to own
   - id: HAND-1
     name: ""
-    transition: ROUTE-1/NOW>MS-1a
+    summary: ""
+    covers: [SOL-1]
     owner: ""               # proposed until confirmed
-    brief: ""               # contents per refine-and-delegate.md
+    contents: ""            # per refine-and-delegate.md
     child: ""               # location of its own strategy record, once it has one
 
 decisions:
@@ -123,8 +139,8 @@ decisions:
     date: YYYY-MM-DD
     decided_by: ""
     choice: ""
+    changes: {SOL-1: chosen, SOL-2: rejected}
     reasons: ""
-    alternatives: []
     reopen_if: ""
     dissent:                # the agent's view when the owner decided against it
       view: ""
@@ -143,30 +159,20 @@ evidence:
 open_questions:
   - id: Q-1
     name: ""
-    text: ""
+    summary: ""
+    for: ""                 # who must answer, such as the user or the parent's owners
     risk: ""
     next_step: ""
 
-ideas:                      # parked until the component they might serve is worked on
-  - id: IDEA-1
-    name: ""
-    text: ""                # the user's words, lightly cleaned
-    raised_by: ""
-    date: YYYY-MM-DD
-    might_serve: []         # components or items, such as routes or GOAL-2
-    status: parked          # parked | used | dropped
-    used_in: ""             # the item it shaped, such as ROUTE-3
-    reason: ""              # why it was dropped
-
 health:
-  destination: stated       # absent | stated | challenged | evidenced | stale
+  goals: stated             # absent | stated | challenged | evidenced | stale
   diagnosis: stated
-  pathways: absent
+  solutions: absent
   stress_test: absent
   choice: absent
   signals: absent
   handoffs: absent
-  bad_strategy_marks: []    # fluff, goal-as-strategy, dodged challenge, no guiding policy
+  bad_strategy_marks: []    # fluff, goal-as-strategy, dodged challenge, no approach
   weakest_link: diagnosis
   why: ""
 
