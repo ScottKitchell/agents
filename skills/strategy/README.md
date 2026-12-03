@@ -29,6 +29,7 @@ It's a practical synthesis, not a validated framework:
 - The skill triggers automatically but runs the workflow only after the user opts in, by asking for it, by an existing record, or by accepting a one-line offer. It's too heavy and opinionated to take over loosely related conversations, and manual-only would hide it from people asking in plain words. See the opt-in gate in `agent-docs`.
 - Chat output avoids code blocks and wide tables, because users follow sessions on phones. The one exception is the progress table, one column per component, which users chose because it shows status and counts at a glance.
 - Only a named decision owner's explicit choice becomes a decision. When an owner overrules the agent, its dissent is recorded and raised again only when evidence that would vindicate it appears.
+- **An optional MCP server.** [`mcp/strategy/`](../../mcp/strategy/README.md) owns records through typed operations that validate every write, and shows an interactive map as an MCP app. The YAML file stays the storage format, so the skill works the same without it.
 
 ## Iterating
 

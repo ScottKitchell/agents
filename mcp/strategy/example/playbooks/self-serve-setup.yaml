@@ -1,0 +1,14 @@
+schema: strategy-playbook/1
+name: Self-serve setup wizard
+summary: Replace hands-on setup with a guided flow that validates as customers go.
+fits_when: Onboarding or setup is slow because it needs staff for each new customer.
+how: Find the step staff do most, then build a guided flow with live validation for the common case.
+why: Most setup failures are predictable, so checking them in the flow removes the need for a person.
+assumptions:
+  - text: Most failures come from a few predictable causes
+    test: Tag recent failures by cause
+track_record:
+  - strategy: example/onboarding.yaml
+    date: 2026-11-24
+    result: partly
+    lesson: Worked for imports; complex migrations still needed people.

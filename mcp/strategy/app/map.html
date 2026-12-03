@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy map</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6760; --line: #dcd8d0;
+    --now: #2f5d8a; --milestone: #5b6b7a; --goal: #1f7a4d; --risk: #b04a3a;
+    --chosen: #1f7a4d; --considered: #c08a1e; --idea: #8d8a84; --rejected: #b04a3a;
+    font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --panel: #1f1e1c; --ink: #ecebe7; --muted: #a29e96; --line: #3a3834;
+      --now: #7fb0e0; --milestone: #a5b3c0; --goal: #5fc792; --risk: #e58a7a;
+      --chosen: #5fc792; --considered: #e3b456; --idea: #8d8a84; --rejected: #e58a7a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); }
+  header { padding: 12px 16px 4px; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+  .progress { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: var(--panel); font-size: 12px; }
+  .chip b { display: block; font-size: 12px; }
+  .chip span { color: var(--muted); }
+  .chip.weakest { border-color: var(--considered); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 16px; color: var(--muted); font-size: 12px; }
+  .legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 4px; }
+  button { font: inherit; font-size: 12px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 0; min-height: 420px; }
+  @media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+  #canvas { overflow: auto; padding: 8px 16px 16px; }
+  svg text { fill: var(--ink); font-size: 12px; }
+  .node rect { fill: var(--panel); stroke-width: 1.5; rx: 8; cursor: pointer; }
+  .node.selected rect, .edge.selected path { filter: drop-shadow(0 0 3px var(--considered)); }
+  .node .kind { fill: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+  .edge path { fill: none; stroke-width: 2; cursor: pointer; }
+  .edge .hit { stroke: transparent; stroke-width: 12; }
+  .edge text { font-size: 11px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; cursor: pointer; }
+  #ideas { padding: 0 16px 16px; }
+  #ideas h2, aside h2 { font-size: 13px; margin: 8px 0; }
+  #ideas button { margin: 0 6px 6px 0; border-style: dashed; }
+  aside { border-left: 1px solid var(--line); background: var(--panel); padding: 12px 16px; overflow: auto; }
+  @media (max-width: 720px) { aside { border-left: 0; border-top: 1px solid var(--line); } }
+  aside .meta { color: var(--muted); font-size: 12px; }
+  aside ul { padding-left: 18px; margin: 4px 0 10px; }
+  aside h3 { font-size: 12px; margin: 12px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .pill { display: inline-block; border-radius: 999px; padding: 0 7px; font-size: 11px; border: 1px solid currentColor; }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<header><h1 id="title">Strategy map</h1><div class="progress" id="progress"></div></header>
+<div class="bar">
+  <span class="legend"><i style="border-color:var(--chosen)"></i>Chosen</span>
+  <span class="legend"><i style="border-color:var(--considered);border-top-style:dashed"></i>Considered</span>
+  <span class="legend"><i style="border-color:var(--rejected);border-top-style:dotted"></i>Rejected</span>
+  <label><input type="checkbox" id="showRejected"> Show rejected and replaced</label>
+  <button id="refresh" hidden>Refresh</button>
+</div>
+<main>
+  <div>
+    <div id="canvas"><p class="empty">Waiting for the strategy…</p></div>
+    <div id="ideas"></div>
+  </div>
+  <aside id="detail"><p class="empty">Click a situation or a solution to see what it is, what it assumes, and the evidence.</p></aside>
+</main>
+<script type="module">/*APP*/</script>
+</body>
+</html>
