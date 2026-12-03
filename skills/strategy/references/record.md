@@ -2,8 +2,6 @@
 
 One record per strategy. It is the agent's working state, not a document for people, so optimise it for exact resumption rather than readability. People see it through the overview.
 
-The record is a graph. **States** are the situations (now, milestones, goals, risks). **Solutions** are the edges between them. Assumptions, evidence, decisions, signals, and hand-offs attach to states and solutions by ID. A solution's progress from idea to chosen is a change to its `stage`, made by a decision, never a move to another list.
-
 ## Set up
 
 1. Ask the user where to keep it. Offer:
@@ -19,7 +17,7 @@ The record is a graph. **States** are the situations (now, milestones, goals, ri
 - Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. The current state is always `NOW`. Cross-reference by ID.
 - Give every item a `name` of two to four words and a `summary`: one plain sentence that tells someone who has forgotten everything what the item is and why it matters. Chat introduces items with these, so write them for the user, not for yourself.
 - Don't delete history. Mark replaced items `superseded`, with `superseded_by`. Keep rejected solutions with the reason they lost.
-- Change a solution's `stage` to `chosen` or `rejected`, or the `status` of a goal, the diagnosis, or the approach to `decided`, only after a decision owner's explicit choice, and add a matching entry under `decisions` that lists what it changed. Everything else you write is a draft or proposal, with `proposed_by` when a non-owner proposed it.
+- Change a solution's `stage` to `chosen` or `rejected`, or the `status` of a goal, the diagnosis, or the approach to `decided`, only after a decision owner's explicit choice, and add a matching entry under `decisions` that lists what it changed. A solution's progress is always a change to its `stage`, never a move to another list. Everything else you write is a draft or proposal, with `proposed_by` when a non-owner proposed it.
 - Record ideas in the user's words as solutions at stage `idea`, with `proposed_by` and whatever `from` and `to` they imply, possibly none.
 - Record what the stress test finds where it will be used: failure modes as risks, things that must hold as assumptions (marking those that would change the plan `critical`), and findings as evidence. Keep effort and lead time in the solution's `cost`.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
@@ -37,6 +35,7 @@ schema: strategy-record/4
 title: ""
 scope: ""                   # whose strategy, the decision it informs, the horizon
 owners: []                  # decision owners
+non_goals: []
 parent:                     # the strategy this one ladders up to, if any
   ref: ""                   # location of the parent record or document
   serves: ""                # the parent item this refines, such as HAND-2 or SOL-4
@@ -86,6 +85,8 @@ states:                     # the situations, as checkable conditions
     name: ""
     summary: ""
     conditions: []
+    horizon: ""             # goals only: when it should hold
+    owner: ""               # goals only: whose outcome it is
     aim: achieve            # goals only: achieve (make true) | maintain (must keep holding, such as a guardrail or a parent's constraint)
     status: proposed        # goals only: draft | proposed | decided | superseded
     proposed_by: ""         # any item: set when a non-owner proposed it
@@ -94,9 +95,6 @@ states:                     # the situations, as checkable conditions
     kind: milestone
   - id: RISK-1
     kind: risk              # a bad situation that could happen instead; model only when it changes what you'd do
-
-horizon: ""
-non_goals: []
 
 diagnosis:
   text: ""                  # what's really in the way

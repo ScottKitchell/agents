@@ -4,7 +4,7 @@ The record is for agents. People see the strategy through two things written fro
 
 ## The overview
 
-Create it at the first checkpoint and update it at every checkpoint after, so the user can see the whole strategy and how complete it is while the conversation is deep in one part of it, and can catch up in a minute after time away.
+Keep it current at every checkpoint, so the user can see the whole strategy and how complete it is while the conversation is deep in one part of it, and can catch up in a minute after time away.
 
 Where the harness can render or publish a page, such as an artifact, canvas, or shared doc, use that and give the user the link. Otherwise write a Markdown file next to the record, such as `.strategy/<slug>.overview.md`. Record its location in the record's `overview`.
 
@@ -12,7 +12,7 @@ Include, in this order, leaving out sections that are still empty:
 
 1. **The story so far:** one short paragraph covering what the strategy is trying to achieve, where things stand now, what's really in the way, and the approach, marking anything not yet decided as provisional.
 2. **Waiting on you:** each open decision or question as an unticked checkbox, with a sentence of context.
-3. **Checklist:** each component as a heading with its maturity in plain words (not started, rough draft, good enough to build on, or needs another look), then the parts of its "strong when" test from WORKFLOW.md as checkboxes, ticked when met. Add the bad-strategy marks still present. For example:
+3. **Checklist:** each component as a heading with its maturity in plain words (`absent` is not started, `stated` a rough draft, `challenged` tested, `evidenced` backed by evidence, and `stale` needs another look), then the parts of its "strong when" test from WORKFLOW.md as checkboxes, ticked when met. Add the bad-strategy marks still present. For example:
 
    **Goals**: good enough to build on
    - [x] Checkable, with a horizon and owner

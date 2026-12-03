@@ -58,7 +58,7 @@ The same strategy, a week later, when the stress test is done. It reads as conve
 
 ## An individual's strategy
 
-Fictional. It shows the method at the "quick exploration" depth, as a one-page summary, with no record, overview, or diagram.
+Fictional. It shows the one-off personal path: a one-page summary with no record or overview.
 
 **Goals:** Within a year, move from senior engineer to a role leading a small team, in work I find meaningful, without dropping below my current pay. Non-goal: moving cities.
 
