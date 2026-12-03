@@ -1,0 +1,164 @@
+schema: strategy-record/4
+title: Faster onboarding
+scope: Product team's plan to get new customers to first value faster, informing the H1 roadmap
+owners: [Priya]
+playbooks: playbooks
+updated: 2026-12-01
+states:
+  - id: NOW
+    kind: now
+    name: Slow, hands-on setup
+    summary: New customers take about three weeks to first value because setup needs our engineers.
+    conditions:
+      - text: Median time to first value is 19 days
+        basis: sourced
+        evidence: [EVID-1]
+      - text: Every setup needs an engineer for data import
+        basis: told
+  - id: GOAL-1
+    kind: goal
+    name: First value in a day
+    summary: New customers see their first useful report within 24 hours of signing up.
+    conditions:
+      - text: Median time to first value under 1 day for new signups
+    aim: achieve
+    status: decided
+  - id: GOAL-2
+    kind: goal
+    name: Keep data accuracy
+    summary: Faster setup must not make imported data less accurate.
+    conditions:
+      - text: Import error rate stays under 1%
+    aim: maintain
+    status: proposed
+  - id: MS-1
+    kind: milestone
+    name: Self-serve import
+    summary: Customers can import their own data without an engineer.
+    conditions:
+      - text: 80% of new customers import without help
+  - id: MS-2
+    kind: milestone
+    name: Templates cover most cases
+    summary: Ready-made report templates fit what most new customers want first.
+  - id: RISK-1
+    kind: risk
+    name: Bad imports erode trust
+    summary: Self-serve imports go wrong and customers stop trusting the numbers.
+horizon: End of June 2027
+non_goals: [Enterprise migrations]
+diagnosis:
+  text: Setup is slow because data import depends on scarce engineers, not because customers are slow to engage.
+  leverage: Removing engineers from the import path.
+  status: proposed
+approach:
+  text: Make import self-serve for the common case and leave complex migrations hands-on.
+  not_doing: [Custom connectors for one-off sources]
+  status: proposed
+solutions:
+  - id: SOL-1
+    name: Guided import wizard
+    summary: A step-by-step importer that checks data as customers upload it.
+    from: [NOW]
+    to: [MS-1]
+    how: Build a wizard with column mapping and live validation.
+    why: Most imports fail on mapping, which a guided flow can catch before it's saved.
+    cost: Six weeks, two engineers
+    stage: chosen
+    needs: [ASM-1]
+    reason: Removes the engineer bottleneck directly.
+  - id: SOL-2
+    name: Import concierge
+    summary: A support specialist runs imports instead of an engineer.
+    from: [NOW]
+    to: [MS-1]
+    how: Train support to run imports with internal tools.
+    why: Frees engineers, but still needs a person per customer.
+    stage: rejected
+    reason: Moves the bottleneck rather than removing it.
+  - id: SOL-3
+    name: Starter templates
+    summary: Ship report templates for the three most common use cases.
+    from: [MS-1]
+    to: [MS-2]
+    how: Build templates from the top three onboarding requests.
+    why: Customers reach value faster when the first report is ready-made.
+    stage: considered
+    needs: [ASM-2]
+  - id: SOL-4
+    name: Template to first report
+    summary: Customers pick a template and see a report from their imported data.
+    from: [MS-2]
+    to: [GOAL-1]
+    how: Auto-run the chosen template after import.
+    why: Removes the blank-page step between import and value.
+    stage: considered
+  - id: SOL-5
+    name: Onboarding video
+    summary: A short video walking through setup.
+    from: []
+    to: []
+    stage: idea
+    proposed_by: Sam
+assumptions:
+  - id: ASM-1
+    name: Mapping causes most failures
+    summary: Most import failures come from column mapping, not bad source data.
+    basis: assumed
+    critical: true
+    if_false: A wizard won't remove the need for engineers.
+    test: Tag the last 50 failed imports by cause.
+    status: open
+  - id: ASM-2
+    name: Three use cases dominate
+    summary: Three use cases cover most of what new customers want first.
+    basis: told
+    critical: false
+    status: open
+signals:
+  - id: SIG-1
+    name: Self-serve import rate
+    summary: Share of new customers who import without help.
+    watches: [ASM-1, MS-1]
+    threshold: Below 50% four weeks after launch
+    response: Revisit the diagnosis
+    watcher: Priya
+    review_by: 2027-03-01
+decisions:
+  - id: DEC-1
+    name: Day-one value goal
+    date: 2026-11-10
+    decided_by: Priya
+    choice: Aim for first value within a day
+    changes: {GOAL-1: decided}
+  - id: DEC-2
+    name: Build the wizard
+    date: 2026-11-24
+    decided_by: Priya
+    choice: Build the guided import wizard, not a concierge
+    changes: {SOL-1: chosen, SOL-2: rejected}
+    reasons: The concierge keeps a person in every setup.
+evidence:
+  - id: EVID-1
+    name: Onboarding audit
+    date: 2026-11-03
+    summary: Median time to first value was 19 days across the last 40 customers.
+    source: Q3 onboarding audit
+    kind: measured
+    supports: [NOW]
+health:
+  goals: challenged
+  diagnosis: stated
+  solutions: stated
+  stress_test: absent
+  choice: stated
+  signals: stated
+  handoffs: absent
+  weakest_link: diagnosis
+  why: The diagnosis rests on an untested assumption about why imports fail.
+log:
+  - date: 2026-11-24
+    with: Priya
+    focus: Solutions for self-serve import
+    changes: [SOL-1, SOL-2, DEC-2]
+    next: Test the mapping assumption

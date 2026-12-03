@@ -15,6 +15,7 @@ The record is a graph. **States** are the situations (now, milestones, goals, ri
 
 ## Update rules
 
+- If a strategy MCP server is connected (it has a `record_decision` tool), make every change through its tools. They apply these rules and refuse invalid writes, so fix what an error names instead of editing the YAML by hand.
 - Re-read the record immediately before writing. Someone else may have changed it since you loaded it.
 - Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. The current state is always `NOW`. Cross-reference by ID.
 - Give every item a `name` of two to four words and a `summary`: one plain sentence that tells someone who has forgotten everything what the item is and why it matters. Chat introduces items with these, so write them for the user, not for yourself.
