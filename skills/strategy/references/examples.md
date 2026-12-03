@@ -46,23 +46,19 @@ The contents of the partner pilot hand-off, as its owner would receive them.
 
 ### A decision turn in chat
 
-The same strategy, a week later, when the stress test is done. Every item is explained before it's relied on, and the question says what kind of answer is needed.
+The same strategy, a week later, when the stress test is done. It reads as conversation: each item is explained before it's relied on, the bookkeeping is a passing sentence, and it's clear a decision is wanted.
 
-> *Choice · deciding the plan*
+> That's both options properly tested, so we can choose how to get a first pilot running. **Partner pilot** is a two-week trial with the one interested partner, using their audience. **Direct test** is a small paid campaign to an audience you reach yourselves. Either gets you to **Pilot agreed**, the point where a measurable pilot is ready to run and you can finally learn what a customer costs.
 >
-> We've tested both ways to get a first pilot running. **Partner pilot** is a two-week trial with the one interested partner, using their audience. **Direct test** is a small paid campaign to an audience you reach yourselves. Both lead to **Pilot agreed**, the milestone where a measurable pilot is ready to run, so you can finally learn what a customer costs.
+> I'd start with the partner pilot, and switch to the direct test if there's no dated agreement in two weeks. It's cheaper, and the partner's audience matches your best customers. It does rest on one assumption, **Partner will prioritise us**: that they have a reason to put effort into a small pilot. If their first reply is lukewarm, I'd flip the order.
 >
-> **Recommendation:** start with the partner pilot, and switch to the direct test if there's no dated agreement in two weeks. It's cheaper, and the partner's audience matches your best customers. This rests on one assumption, **Partner will prioritise us**: they have a reason to put effort into a small pilot. If their first reply is lukewarm, I'd flip the order.
+> The case for the direct test is that you'd depend on no one. But it costs about twice as much, and you'd be building an ads capability you don't have yet.
 >
-> **Alternative:** run the direct test first. It avoids depending on the partner but costs about twice as much, and you'd be building an ads capability you don't have yet.
->
-> Saved: what the stress test found for both solutions, and the new assumption.
->
-> **Your call:** start with the partner pilot, or the direct test?
+> I've added that assumption to the overview's bets. This one's your call: start with the partner pilot, or the direct test?
 
 ## An individual's strategy
 
-Fictional. It shows the method at the "quick exploration" depth, as a one-page summary, with no record, table, or diagram.
+Fictional. It shows the method at the "quick exploration" depth, as a one-page summary, with no record, overview, or diagram.
 
 **Goals:** Within a year, move from senior engineer to a role leading a small team, in work I find meaningful, without dropping below my current pay. Non-goal: moving cities.
 

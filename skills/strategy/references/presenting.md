@@ -4,15 +4,22 @@ The record is for agents. People see the strategy through two things written fro
 
 ## The overview
 
-Create it at the first checkpoint and update it at every checkpoint after, so the user can glance at the whole strategy while the conversation is deep in one part of it, and can catch up in a minute after time away.
+Create it at the first checkpoint and update it at every checkpoint after, so the user can see the whole strategy and how complete it is while the conversation is deep in one part of it, and can catch up in a minute after time away.
 
 Where the harness can render or publish a page, such as an artifact, canvas, or shared doc, use that and give the user the link. Otherwise write a Markdown file next to the record, such as `.strategy/<slug>.overview.md`. Record its location in the record's `overview`.
 
 Include, in this order, leaving out sections that are still empty:
 
 1. **The story so far:** one short paragraph covering what the strategy is trying to achieve, where things stand now, what's really in the way, and the approach, marking anything not yet decided as provisional.
-2. **Waiting on you:** each open decision or question, with a sentence of context.
-3. **The map:** a diagram from where you are now through the milestones to the goals, with solutions as labelled arrows. Show chosen solutions as solid lines and considered ones as dashed, mark risks, and leave out rejected solutions. List unplaced ideas below it. Use a Mermaid flowchart where it renders, or an indented list otherwise. For example:
+2. **Waiting on you:** each open decision or question as an unticked checkbox, with a sentence of context.
+3. **Checklist:** each component as a heading with its maturity in plain words (not started, rough draft, good enough to build on, or needs another look), then the parts of its "strong when" test from WORKFLOW.md as checkboxes, ticked when met. Add the bad-strategy marks still present. For example:
+
+   **Goals**: good enough to build on
+   - [x] Checkable, with a horizon and owner
+   - [x] Non-goals stated
+   - [ ] Doesn't presuppose a solution ("a partner programme exists" still does)
+
+4. **The map:** a diagram from where you are now through the milestones to the goals, with solutions as labelled arrows. Show chosen solutions as solid lines and considered ones as dashed, mark risks, and leave out rejected solutions. List unplaced ideas below it. Use a Mermaid flowchart where it renders, or an indented list otherwise. For example:
 
    ```mermaid
    flowchart LR
@@ -23,7 +30,6 @@ Include, in this order, leaving out sections that are still empty:
      M1 -.- R[Risk: partner demands exclusivity]
    ```
 
-4. **Progress:** the progress table from chat.
 5. **What we're betting on:** the critical assumptions, each with its status and the signal watching it.
 6. **Recent decisions:** the last few, each with its reason.
 7. **Terms and background:** each agreed term with its definition and the words it replaces, then the background notes with their sources, so someone joining can read the rest correctly.
