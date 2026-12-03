@@ -45,9 +45,9 @@ The user needs to talk the talk in the conversation. Name each term the people i
 
 ## 5. Guide and branch
 
-Deliver one stop at a time, then end the response and wait. Every checkpoint is an exit: start it with one line on what the user can now do and how many stops remain.
+Deliver one stop at a time, then pause at a checkpoint. Every checkpoint is an exit: start it with one line on what the user can now do and how many stops remain.
 
-Then offer two to four short, lettered next moves, recommended move first and labelled "Recommended". Usually recommend the next stop; offer to go deeper on the specific areas where more knowledge would plausibly help them (a mechanism behind the crux, a term they may be asked about, a contested option); always include "Stop here". If the harness has a tool for asking the user a multiple-choice question, present the moves with it after writing out the stop's content; otherwise list them as text. Accept free-form direction. Keep a deeper dive to one stop's worth unless they ask for more, then connect back and resume the route. If they change the job, revise the remaining route and show it.
+Then ask where to go next the same way you asked the gauging questions: one question whose likely answers are two to four short next moves, recommended move first and labelled "Recommended". Usually recommend the next stop; offer to go deeper on the specific areas where more knowledge would plausibly help them (a mechanism behind the crux, a term they may be asked about, a contested option); always include "Stop here". Write out the stop's full content before asking, and wait for the answer before continuing. Accept free-form direction. Keep a deeper dive to one stop's worth unless they ask for more, then connect back and resume the route. If they change the job, revise the remaining route and show it.
 
 Where it would change what you teach next, occasionally ask a quick check instead of a quiz: "How would you explain the problem to someone else?" or "What would you ask the author?" Repair specific gaps the answer reveals. "Makes sense" is not evidence of understanding, but don't gate progress on checks the user wants to skip.
 
