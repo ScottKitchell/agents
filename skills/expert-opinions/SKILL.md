@@ -19,10 +19,10 @@ Widen when close sources leave an important question open or another field has s
 
 ## Find and judge the evidence
 
-Look for relevant studies, standards and firsthand accounts. Shortlist practitioners with high stakes, repeated experience and clear feedback. Find what they tried, why they chose it, what happened, and which conditions shaped the outcome. Prefer independent evidence and distinguish measured outcomes, practitioner reports and your own inference. For a consequential choice, look for cases where people abandoned the leading approach and seek the strongest case against your preferred option.
+Look for relevant studies, standards and firsthand accounts. Shortlist practitioners with high stakes, repeated experience and clear feedback. Find what they tried, why they chose it, what happened, and which conditions shaped the outcome. Read the original source, not a search snippet or aggregator, and treat hedged or forward-looking claims as speculation. On fast-moving topics, trust current sources over what you remember. Prefer independent evidence and distinguish measured outcomes, practitioner reports and your own inference. For a consequential choice, look for cases where people abandoned the leading approach and seek the strongest case against your preferred option. If you can delegate to a subagent, give it that counter-case without saying which option you favour, and ask for linked findings, inferences and gaps.
 
 ## Decide and continue
 
 Use the evidence to refine the decision, then choose the smallest approach that meets the goal. Check that any mechanism borrowed from another field holds in this setting. When a cheap, reversible experiment would teach more than another search, use it to test the key assumption if authorised. Ask the user only for missing context, preferences or authority that could change the decision.
 
-State the recommendation and explain which external findings shaped it and what uncertainty still matters. Link to the decisive sources. Continue mid-task when authorised.
+State the recommendation and explain which external findings shaped it and what uncertainty still matters. Link every finding that shaped the call, label anything unlinked as inference, and name what you looked for but found no reliable source on. Continue mid-task when authorised.
