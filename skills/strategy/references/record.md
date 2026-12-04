@@ -4,6 +4,8 @@ One record per strategy. It is the agent's working state, not a document for peo
 
 ## Set up
 
+You ask the user steps 1 to 3 and tell them step 5. The record keeper does step 4.
+
 1. Ask the user where to keep it. Offer:
    - a local file, such as `.strategy/<slug>.yaml` in a project or a dedicated strategy repo, which can be versioned
    - a shared store the user has connected, such as Notion or Google Drive, so that other people's sessions can reach it. Store the YAML as a file, or as one code block on its own page.
@@ -23,8 +25,8 @@ One record per strategy. It is the agent's working state, not a document for peo
 - Record what the stress test finds where it will be used: failure modes as risks, things that must hold as assumptions (marking those that would change the plan `critical`), and findings as evidence. Keep effort and lead time in the solution's `cost`.
 - Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
 - Add a glossary term as `agreed` only once a participant has confirmed its meaning; until then it's `proposed`. Write conditions, goals, and summaries in glossary terms, never their `aliases`. When a definition changes, supersede the old term rather than editing it, so earlier decisions keep the meaning they were made with.
-- Recompute `health` and append one `log` entry per session.
-- If the record's `schema` is older than the one below, migrate it before writing and tell the user. From `strategy-record/3`: goals become `goal` states and `current_state` becomes the conditions of `NOW`; milestones keep their IDs as `milestone` states; each route transition becomes a solution that keeps its route's status, with `candidate` as `considered`; parked ideas become `idea` solutions, used ones are dropped in favour of what they shaped, and dropped ones become `rejected`; `guiding_policy` becomes `approach`; `destination`, `pathways`, and `ideas` keys go.
+- Record `health` as the adviser judged it, and append one `log` entry per session.
+- If the record's `schema` is older than the one below, migrate it before writing and report it. From `strategy-record/3`: goals become `goal` states and `current_state` becomes the conditions of `NOW`; milestones keep their IDs as `milestone` states; each route transition becomes a solution that keeps its route's status, with `candidate` as `considered`; parked ideas become `idea` solutions, used ones are dropped in favour of what they shaped, and dropped ones become `rejected`; `guiding_policy` becomes `approach`; `destination`, `pathways`, and `ideas` keys go.
 - Validate the YAML after writing.
 
 ## Schema
@@ -43,6 +45,7 @@ parent:                     # the strategy this one ladders up to, if any
   last_read: YYYY-MM-DD
 children: []                # locations of strategies that ladder up to this one
 overview: ""                # where the people-facing overview lives
+synced: ""                  # ISO time of the last agent write to the record and overview
 playbooks: ""               # location of the playbook library, if the user keeps one
 updated: YYYY-MM-DD
 

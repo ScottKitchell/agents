@@ -58,7 +58,7 @@ A strategy often refines part of a parent strategy owned by other people. The re
 - Treat the parent's goals and approach as givens, and carry the relevant ones into the child as `maintain` goals. The child's `achieve` goals should deliver the parent item it serves.
 - When orienting, re-read that part of the parent. If it has changed since `last_read`, mark the affected components `stale`.
 - When the work shows the parent should change, record an open question for the parent's owners and raise it at wrap-up. Edit the parent only if the user owns it too.
-- When a hand-off grows into its own strategy, create a child record with `parent` set, and link it from the hand-off's `child` and the parent's `children` if the user can edit the parent.
+- When a hand-off grows into its own strategy, create a child record with `parent` set, and link it from the hand-off's `child` and the parent's `children` if the user owns the parent too.
 
 ## In conversation
 
@@ -69,7 +69,7 @@ Run the session as one continuous conversation about the user's situation, the w
 - **Explain before you name.** The first time an item comes up in a session, and whenever it hasn't come up for a while, give its name in bold with a plain sentence saying what it is and why it matters, such as: **Partner pilot**, a solution we're considering: run a two-week trial with one partner to prove people will buy through them. Use the item's `summary` from the record. Treat agreed terms the same way, using their glossary definition, and use each term only in its agreed sense. Names alone aren't enough, and record IDs never appear in chat.
 - **Use plain words.** Use the words in the Concepts table. Describe a method instead of naming it ("working back from the goal" rather than "backcasting"), unless the name helps the user look it up.
 - **Make the ask obvious.** End with one question, and make plain what kind of answer it needs: a decision, something only the user knows, or a reaction to a draft. When a decision is due, say what's being decided and why now, give your recommendation and the assumption that could reverse it, then the credible alternatives with their consequences.
-- **Keep the bookkeeping quiet.** Update the record and overview without narrating it. When something is settled or the strategy has moved, say so in a sentence, such as "That settles the goal, and the overview's updated. The big open question now is why onboarding stalls." When the user asks where things stand, answer in a few sentences and link the overview.
+- **Keep the bookkeeping quiet.** Checkpoint without narrating it. When something is settled or the strategy has moved, say so in a sentence, such as "That settles the goal, and the overview's updated. The big open question now is why onboarding stalls." When the user asks where things stand, answer in a few sentences and link the overview.
 - **Write for a phone.** Use short paragraphs. Use lists only where they carry structure: options, recommended first, each with its mechanism and main risk; or what must be true, as the item in bold with its conditions as bullets and **All of** or **Either … or** marking AND and OR. Keep code blocks and wide tables out of chat.
 
 ## Run a session
@@ -80,7 +80,7 @@ For a one-off personal question, such as whether to take a job offer, skip the r
 
 Otherwise, find the strategy record. Use the location the user gave or one you hold in memory or context. If you have none, ask whether a record exists and where.
 
-**With a record:** read it and check whether the user is one of its owners. Check its sources for changes since the last session, compare new data with each signal's threshold, and note any `review_by` date that has passed. Then catch the user up in a short paragraph, as a TV series does with "previously on": what the strategy is trying to achieve, what was settled and learned last time, what changed since, anything waiting on them, and any dissent that new evidence now supports. Link the overview, and end by suggesting where to pick up.
+**With a record:** get a briefing from the [record keeper](references/record-keeper.md). It reports whether the user is one of the owners, what changed in the record, the parent, and the sources since the last session, any signal past its threshold, and any `review_by` date that has passed. Rerun the data sources' queries it lists where you can, and compare the numbers with the signals' thresholds. Ask it for an item's detail whenever you need more than its summary. Then catch the user up in a short paragraph, as a TV series does with "previously on": what the strategy is trying to achieve, what was settled and learned last time, what changed since, anything waiting on them, and any dissent that new evidence now supports. Link the overview, and end by suggesting where to pick up.
 
 If the user hasn't taken part before (they're not in the log), also point them to the overview's terms, offer a short primer from the record's background, and ask whether any term reads differently to them.
 
@@ -111,13 +111,13 @@ Name biases when you see evidence of them, such as solution-first goals, sunk co
 
 ### 3. Checkpoint and break
 
-Checkpoint whenever a component reaches `challenged`, a decision is made, or the session is ending: update the record, recomputing `health` including the bad-strategy marks (fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no approach), then the overview. If there's no record yet, set one up with its overview at the first checkpoint. Read [strategy record](references/record.md) for setup, update rules, and the schema, and [overview and documents](references/presenting.md) for the overview.
+Checkpoint whenever a component reaches `challenged`, a decision is made, or the session is ending: send the record keeper every change since the last checkpoint, including your judgement of `health` with the bad-strategy marks (fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no approach) and, when the session is ending, a log entry. It updates the record and reworks the overview. Carry on the conversation while it works, but wait for its reply before saying the overview's updated, wrapping up, or giving a resume prompt. Raise anything it reports as skipped or in conflict with the user. If there's no record yet, ask the setup questions in [strategy record](references/record.md) at the first checkpoint, then have the record keeper set it up.
 
 A checkpoint after a component is a natural break. If the conversation has run long or the next component needs fresh research, recommend stopping here, since the record makes a new session lossless. Give the user a one-line prompt to resume, such as "Continue my strategy for faster onboarding, recorded at `.strategy/onboarding.yaml`". Where the harness can start or suggest a new session, offer that instead.
 
 ### 4. Wrap up
 
-End with what got stronger, in plain words, any bad-strategy marks that remain, what's waiting on the user, where you'd pick up next, and the overview link. Offer to save any solution whose result is now known as a playbook. If a material change makes any people-facing document out of date, list which ones, and update them only if the user asks.
+End with what got stronger, in plain words, any bad-strategy marks that remain, what's waiting on the user, where you'd pick up next, and the overview link. Offer to save any solution whose result is now known as a playbook. If a material change makes any [people-facing document](references/presenting.md#documents-for-people) out of date, list which ones, and update them only if the user asks.
 
 ## Shared language
 
