@@ -5,13 +5,12 @@
 - This repository contains reusable, agent-facing resources such as skills and instruction files.
 - Keep every resource agent- and harness-agnostic by default.
 - Update `README.md` in the same change whenever you add, remove, rename, or change the purpose of a resource, so it never goes stale.
+- Run `node scripts/check.mjs` before committing. It enforces the mechanical rules (frontmatter, manual-only adapters, README listing, links, no `CLAUDE.md` or vendor config directories), and CI runs it on every push. Enforce new mechanical rules there, not here.
 
 ## Portability
 
 - Prefer open or shared standards that work across agents.
 - Use standard formats such as `SKILL.md` when they can express the requirement.
-- Use `.agents/` for shared agent configuration instead of a vendor-specific directory such as `.codex/`, `.claude/`, or `.cursor/`.
-- Keep shared instructions in `AGENTS.md`. Don't maintain a separate `CLAUDE.md`.
 - Do not add vendor-specific metadata, invocation rules, tools, or directory layouts when portable instructions are sufficient.
 
 ## Agent-Specific Configuration

@@ -33,6 +33,7 @@ Each skill's `README.md` explains why it exists, the research behind it, and how
 - [concept-driven-design/](concept-driven-design/): the longer write-up of Concept-Driven Design, plus draft blog posts about it.
 - [subagents/search-engine/](subagents/search-engine/): a factual search subagent returning source-grounded answers, ranked evidence, and explicit gaps, with adaptive search depth and setup for Grok Build, Claude Code, and Codex.
 - [AGENTS.md](AGENTS.md): rules for agents working in this repo.
+- [scripts/check.mjs](scripts/check.mjs): checks the repo's mechanical rules (skill frontmatter, manual-only adapters, README listing, links, no vendor-specific config). Run it with `node scripts/check.mjs`; CI runs it on every push.
 
 ## Installing
 

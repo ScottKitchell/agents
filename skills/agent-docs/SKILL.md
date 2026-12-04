@@ -39,16 +39,22 @@ Read the matching reference before writing. Harness formats change every few mon
 
 ## Cut
 
-When reviewing or updating an agent doc, look for whole sections to delete before polishing sentences. Remove instructions the intended models reliably follow from the task, repo, and other loaded instructions. Revisit older workarounds when the model or harness changes.
+When reviewing or updating an agent doc, look for whole sections to delete before polishing sentences. Sort each instruction:
+
+- Restates the code, types, or config, or the intended models follow it anyway from the task, repo, and other loaded instructions: delete it.
+- A test, linter, type, hook, or script could enforce it: build the check, confirm it fails on a violation, then delete the line or replace it with a pointer to the check.
+- Needs judgement: keep it, as short as it can be.
+
+Revisit older workarounds when the model or harness changes.
 
 Check the doc against everything else that loads with it: global instructions, `AGENTS.md`, and installed skills. Remove contradictions and overlaps. Overlapping skills trigger unpredictably.
 
 ## Update an existing doc
 
-Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. Grow docs from observed failures: start with the few lines that prevent a real mistake, and when the agent hits a mistake that could recur, add the gotcha or fix the general instruction. Don't add a rule for a mistake that won't recur.
+Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. Grow docs from observed failures: start with the few lines that prevent a real mistake. When the agent hits a mistake that could recur, first make it fail a check (test, linter, type, hook). Add a gotcha or fix the general instruction only when no check can catch it. Don't add a rule for a mistake that won't recur.
 
 ## Verify
 
 1. Run the format checks in the reference for the doc type.
 2. Read the doc as its reader would: a fresh agent with no conversation context, seeing only the description or pointer first. Confirm it would know when to load the doc and what to do next.
-3. For docs that matter, run a real task in a fresh session with and without the doc, and run prompts that should and shouldn't trigger it. Give that session a realistic request and the doc, never the expected answer, the suspected bug, or your conclusions, and keep its output out of the working tree. Judge the outcome, not whether its wording matches yours. Keep the doc only where it changes the outcome. For a repeatable suite, use the `agent-evals` skill.
+3. For docs that matter, run a real task in a fresh session with and without the doc, and run prompts that should and shouldn't trigger it. Give that session a realistic request and the doc, never the expected answer, the suspected bug, or your conclusions, and keep its output out of the working tree. Judge the outcome, not whether its wording matches yours. Check which referenced files the session actually opened: one never opened has a vague pointer or isn't needed. Keep the doc only where it changes the outcome. For a repeatable suite, use the `agent-evals` skill.
