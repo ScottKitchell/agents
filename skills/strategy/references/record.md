@@ -8,15 +8,24 @@ You ask the user steps 1 to 3 and tell them step 5. The record keeper does step 
 
 1. Ask the user where to keep it. Offer:
    - a local file, such as `.strategy/<slug>.yaml` in a project or a dedicated strategy repo, which can be versioned
-   - a shared store the user has connected, such as Notion or Google Drive, so that other people's sessions can reach it. Store the YAML as a file, or as one code block on its own page.
+   - a shared store the user has connected, such as Notion, Confluence, or Google Drive, so that other people's sessions can reach it. Store the YAML as a file where the store holds files, or in a doc store as described under [In a doc store](#in-a-doc-store).
 2. In the same question, ask where to keep the overview, as described in [overview and documents](presenting.md).
 3. Ask who the decision owners are.
 4. Create the record from the schema below, seeded from existing documents and the user's account, with each component marked `stated` or `absent`. Then create the overview from it.
 5. Tell the user both locations, and suggest they note the record's location somewhere future sessions will find it, such as the agent's memory or the project's instructions.
 
+## In a doc store
+
+A doc store, such as Notion or Confluence, keeps the record as a page that people can also open and edit.
+
+- Put the record on a page of its own, as one `yaml` code block and nothing else. Doc stores reformat lists and headings when they save them, but leave a code block's text as written.
+- Change it one item at a time with a targeted search-and-replace, whose old text is the item's current lines, rather than rewriting the whole block. An edit then applies only where the old text still matches, so it can't overwrite a change someone else made to the same lines. If the store reports that an edit didn't match, fetch the record again, report what changed and who changed it, and redo the edit on the current text only if the user agrees.
+- Before writing, check for edits by others since your last write through the store's version history, if it has one, instead of re-reading the whole record. Re-read only if someone else has edited it.
+- Write YAML the store won't alter: two-space indentation, no tabs, and quoted strings wherever a value contains `: `, `#`, or a leading special character.
+
 ## Update rules
 
-- Re-read the record immediately before writing. Someone else may have changed it since you loaded it.
+- Re-read the record immediately before writing, or in a doc store, check its version history as above. Someone else may have changed it since you loaded it.
 - Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. The current state is always `NOW`. Cross-reference by ID.
 - Give every item a `name` of two to four words and a `summary`: one plain sentence that tells someone who has forgotten everything what the item is and why it matters. Chat introduces items with these, so write them for the user, not for yourself.
 - Don't delete history. Mark replaced items `superseded`, with `superseded_by`. Keep rejected solutions with the reason they lost.
