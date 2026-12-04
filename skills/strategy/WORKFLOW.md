@@ -35,7 +35,7 @@ An idea is a solution that hasn't been placed yet: it may say where it starts or
 
 ## Components and maturity
 
-You build the strategy as seven components, in any order the conversation needs. The user sees them as the checklist in the overview. Goals and diagnosis sit upstream of everything else, so a weak one undermines the rest.
+You build the strategy as seven components, in any order the conversation needs. The user sees their progress in the overview's status line and empty sections. Goals and diagnosis sit upstream of everything else, so a weak one undermines the rest.
 
 | Component | Strong when |
 | --- | --- |
@@ -82,11 +82,11 @@ Otherwise, find the strategy record. Use the location the user gave or one you h
 
 **With a record:** read it and check whether the user is one of its owners. Check its sources for changes since the last session, compare new data with each signal's threshold, and note any `review_by` date that has passed. Then catch the user up in a short paragraph, as a TV series does with "previously on": what the strategy is trying to achieve, what was settled and learned last time, what changed since, anything waiting on them, and any dissent that new evidence now supports. Link the overview, and end by suggesting where to pick up.
 
-If the user hasn't taken part before (they're not in the log), also point them to the glossary and background in the overview, and ask whether any term reads differently to them.
+If the user hasn't taken part before (they're not in the log), also point them to the overview's terms, offer a short primer from the record's background, and ask whether any term reads differently to them.
 
 **Without one:** start from what already exists. Read the documents the user points to and search connected sources for current goals, plans, and earlier decisions. Play the strategy back in a few lines and ask what's wrong or missing. If there's nothing written down, ask the user to explain it as they would to a capable new hire. What their account leaves out shows you the strategy's real state. Note gaps and contradictions between sources rather than resolving them yourself. Set up the record at the first checkpoint, not before.
 
-If the user is new to working this way, say in a sentence or two what it looks like: they decide, you research and challenge, it usually takes several sessions, and you keep a record and a one-page overview so they can step away and pick up later.
+If the user is new to working this way, say in a sentence or two what it looks like: they decide, you research and challenge, it usually takes several sessions, and you keep a record and a single-page overview anyone can read, so they can step away and pick up later.
 
 Suggest where to start, usually the weakest link, and say in plain terms why it matters most now. Follow the user if they want something else, such as reacting to news, exploring an option, or preparing for a decision. Note anything more urgent you see, then respect their choice. Later shifts in focus happen through bridges in the conversation, not announcements.
 
@@ -111,7 +111,7 @@ Name biases when you see evidence of them, such as solution-first goals, sunk co
 
 ### 3. Checkpoint and break
 
-Checkpoint whenever a component reaches `challenged`, a decision is made, or the session is ending: update the record, recomputing `health` including the bad-strategy marks (fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no approach), then the overview. If there's no record yet, set one up at the first checkpoint. Read [strategy record](references/record.md) for setup, update rules, and the schema, and [overview and documents](references/presenting.md) for the overview.
+Checkpoint whenever a component reaches `challenged`, a decision is made, or the session is ending: update the record, recomputing `health` including the bad-strategy marks (fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no approach), then the overview. If there's no record yet, set one up with its overview at the first checkpoint. Read [strategy record](references/record.md) for setup, update rules, and the schema, and [overview and documents](references/presenting.md) for the overview.
 
 A checkpoint after a component is a natural break. If the conversation has run long or the next component needs fresh research, recommend stopping here, since the record makes a new session lossless. Give the user a one-line prompt to resume, such as "Continue my strategy for faster onboarding, recorded at `.strategy/onboarding.yaml`". Where the harness can start or suggest a new session, offer that instead.
 

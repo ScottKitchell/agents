@@ -7,9 +7,10 @@ One record per strategy. It is the agent's working state, not a document for peo
 1. Ask the user where to keep it. Offer:
    - a local file, such as `.strategy/<slug>.yaml` in a project or a dedicated strategy repo, which can be versioned
    - a shared store the user has connected, such as Notion or Google Drive, so that other people's sessions can reach it. Store the YAML as a file, or as one code block on its own page.
-2. Ask who the decision owners are.
-3. Create the record from the schema below, seeded from existing documents and the user's account, with each component marked `stated` or `absent`.
-4. Tell the user the location, and suggest they keep it somewhere future sessions will find it, such as the agent's memory or the project's instructions.
+2. In the same question, ask where to keep the overview, as described in [overview and documents](presenting.md).
+3. Ask who the decision owners are.
+4. Create the record from the schema below, seeded from existing documents and the user's account, with each component marked `stated` or `absent`. Then create the overview from it.
+5. Tell the user both locations, and suggest they note the record's location somewhere future sessions will find it, such as the agent's memory or the project's instructions.
 
 ## Update rules
 
