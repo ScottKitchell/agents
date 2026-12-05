@@ -67,6 +67,15 @@ for (const skill of readdirSync(join(root, "skills"))) {
   if (fm.name !== skill) fail(skillFile, `name "${fm.name}" doesn't match folder "${skill}"`);
   if (!fm.description) fail(skillFile, "missing description");
   if (!fm.metadata?.author) fail(skillFile, "missing metadata.author");
+  if ((fm.description ?? "").length > 1024) fail(skillFile, "description over 1,024 characters (the Agent Skills limit)");
+
+  // Claude Code-only substitutions reach other harnesses as literal text.
+  for (const entry of ["SKILL.md", "WORKFLOW.md"].map((f) => join(dir, f)).filter(existsSync)) {
+    const prose = readFileSync(entry, "utf8").replace(/```(?!!)[\s\S]*?```/g, "");
+    const shell = /(^|\s)!`/m.test(prose);
+    if (shell || /\$ARGUMENTS|\$\{CLAUDE_/.test(prose.replace(/`[^`\n]*`/g, "")))
+      fail(entry, "uses a Claude Code-only placeholder ($ARGUMENTS, ${CLAUDE_*}, or !`cmd`); write it portably");
+  }
 
   const flag = fm["disable-model-invocation"] === "true";
   const yamlFile = join(dir, "agents", "openai.yaml");

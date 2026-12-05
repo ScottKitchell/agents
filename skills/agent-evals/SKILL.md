@@ -85,7 +85,7 @@ For artifact-specific setup, read the one reference that matches:
 
 Estimate before the first full run: cases × trials × arms (target plus baseline) × typical tokens and time per run, plus judge calls. Show the estimate when it exceeds a few minutes or a trivial spend, and agree a budget. To cut cost, first drop cases that never fail and checks that never disagree with each other, then reduce trials, and only then reduce coverage of severe modes.
 
-Run each trial in a fresh, isolated context with nothing carried over from earlier trials or from this conversation. Give it the realistic input and nothing else: no expected answer, no hints about what's being checked. Give every arm the same environment the artifact's typical user has, without the author's personal instructions or other copies of the artifact unless they're part of what's being tested. Capture every output the run produces, including files it writes, which may be the real deliverable rather than its reply. Record pass or fail per check with evidence, plus tokens, time, and cost per run. Prompt caching can skew cost between arms; compare tokens or warm-cache runs.
+Run each trial in a fresh, isolated context with nothing carried over from earlier trials or from this conversation. Give it the realistic input and nothing else: no expected answer, no hints about what's being checked. Keep anything the run can see from saying it's an eval: no "eval", "test case", "judge", or "expected" in prompts, folder names, or fixture names, since models act differently when they notice a test. Give every arm the same environment the artifact's typical user has, without the author's personal instructions or other copies of the artifact unless they're part of what's being tested. Capture every output the run produces, including files it writes, which may be the real deliverable rather than its reply. Record pass or fail per check with evidence, plus tokens, time, and cost per run. At Standard tier and above, run the baseline twice as two separate arms (an **A/A check**). The gap between them is the noise floor: a target gain no bigger than it isn't a win, and a gap beyond noise means the eval itself is unstable. Find out why before trusting any result. Prompt caching can skew cost between arms; compare tokens or warm-cache runs.
 
 Never run against live systems, real accounts, or real people (messages, payments, writes) without the user's explicit approval for that run.
 
@@ -93,8 +93,8 @@ Never run against live systems, real accounts, or real people (messages, payment
 
 Write the report from [references/suite.md](references/suite.md). It must let someone who wasn't here decide and act:
 
-- A one-line verdict against the baseline, saying "can't tell" when the difference is within noise.
-- Pass rates with intervals. Small suites detect only large differences: roughly 25 points at 20 cases, 15 at 50, and 10 at 100.
+- A one-line verdict against the baseline, saying "can't tell" when the difference is within noise, and the action it implies: ship, hold, **trim** (cut the parts that don't help), or **delete** (when the artifact doesn't beat having none).
+- Pass rates with intervals, and the **paired** difference from the baseline. Both arms ran on the same cases, so compare them case by case (see [references/suite.md](references/suite.md)); this detects smaller differences than comparing two separate pass rates. Small suites still detect only large differences: compared as independent arms, roughly 25 points at 20 cases, 15 at 50, and 10 at 100.
 - Failure modes ranked by severity × count, each with example case IDs, evidence, and the most likely fix. Base each fix on how practitioners handle that failure rather than a guess, so each hill-climbing round tests a stronger candidate.
 - Cost and time per run, and the change since the last report.
 - Eval health: checks that never fail or always agree with the baseline, cases with mixed results across trials (flaky), judge agreement, and anything not covered.
@@ -105,6 +105,7 @@ Read failing transcripts, and a sample of passing ones, before writing the verdi
 
 - Turn every real incident or user complaint into a case.
 - When the suite passes near 100% for a while, treat it as a **regression** gate and add harder real cases if the artifact still needs to improve.
+- When hill-climbing, fix each failure mode with a general principle that covers its class of inputs, never with a patch aimed at the particular dev cases; patches raise dev scores without generalising.
 - After repeated hill-climbing, refresh the holdout with new real cases; a holdout that has influenced edits no longer measures generalisation.
 
 Before finishing, check the suite is still the smallest one that changes the decision, and that every case, check, and judge traces to a failure mode the owner cares about.

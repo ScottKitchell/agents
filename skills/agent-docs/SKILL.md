@@ -1,6 +1,6 @@
 ---
 name: agent-docs
-description: Write and maintain documents that coding agents read, including skills, AGENTS.md and CLAUDE.md, rules, subagents, commands, and plugins. Use when creating, editing, reviewing, or trimming any of them.
+description: Writes and maintains documents that coding agents read, including skills, AGENTS.md and CLAUDE.md, rules, subagents, commands, and plugins. Use when creating, editing, reviewing, or trimming any of them.
 metadata:
   author: ScottKitchell
 ---

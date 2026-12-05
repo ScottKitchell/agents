@@ -5,7 +5,7 @@
 - This repository contains reusable, agent-facing resources such as skills and instruction files.
 - Keep every resource agent- and harness-agnostic by default.
 - Update `README.md` in the same change whenever you add, remove, rename, or change the purpose of a resource, so it never goes stale.
-- Run `node scripts/check.mjs` before committing. It enforces the mechanical rules (frontmatter, manual-only adapters, README listing, links, no `CLAUDE.md` or vendor config directories), and CI runs it on every push. Enforce new mechanical rules there, not here.
+- Run `node scripts/check.mjs` before committing. It enforces the mechanical rules (frontmatter, manual-only adapters, portable placeholders, README listing, links, no `CLAUDE.md` or vendor config directories), and CI runs it on every push. Enforce new mechanical rules there, not here.
 
 ## Portability
 

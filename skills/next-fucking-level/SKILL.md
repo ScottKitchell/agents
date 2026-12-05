@@ -2,6 +2,7 @@
 name: next-fucking-level
 description: Creates writing or speech that makes the audience feel deeply seen, understood, wanted, cared for, and excited through research, empathy, and ruthless editing. Use only when the user explicitly invokes this skill.
 disable-model-invocation: true
+argument-hint: '[what to create and for whom]'
 metadata:
   author: ScottKitchell
 ---

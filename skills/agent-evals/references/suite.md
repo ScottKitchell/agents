@@ -70,6 +70,8 @@ A case passes a trial only if every check passes. Pass rate is the share of case
 | Target | 22/30 | 56-86% | 0.60 | 18k | 40s | $0.09 |
 | Baseline | 14/30 | 30-64% | 0.33 | 12k | 30s | $0.06 |
 
+Paired difference: <target − baseline, 95% interval; cases only target passes / only baseline passes>. A/A gap: <baseline vs baseline, if run>.
+
 Holdout: <pass rate, reported separately; omit if none>.
 
 ## Gaps, worst first
@@ -80,7 +82,8 @@ Holdout: <pass rate, reported separately; omit if none>.
 
 - Never fail, or always agree with baseline: <checks or cases>.
 - Flaky (mixed results across trials): <cases>.
-- Judge agreement: <mode: catch rate, pass agreement, n>.
+- Judge agreement: <mode: catch rate, pass agreement, n>; cross-family disagreements, if two judges ran.
+- A/A gap: <within noise, or what made the baseline disagree with itself>.
 - Not covered: <known gaps in the suite>.
 
 ## Change since last report
@@ -88,4 +91,9 @@ Holdout: <pass rate, reported separately; omit if none>.
 <What moved, and whether it's beyond noise.>
 ```
 
-Use the Wilson score interval for pass-rate intervals. When the target's and baseline's intervals overlap substantially, the verdict is "can't tell"; recommend more cases or a narrower question rather than declaring a winner.
+Use the Wilson score interval for each arm's pass rate. Don't judge the difference by whether the two intervals overlap: overlapping intervals can still hide a real difference. Compare the arms on the same cases instead:
+
+- With one trial per case, count the cases only the target passes and the cases only the baseline passes. Cases both pass or both fail carry no information. Test the split with an exact sign (McNemar) test.
+- With several trials per case, take each case's target pass rate minus its baseline pass rate, and report the mean difference with a 95% t-interval over cases.
+
+When the paired interval includes zero, or the gain is no bigger than the A/A gap, the verdict is "can't tell"; recommend more cases or a narrower question rather than declaring a winner.

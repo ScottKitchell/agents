@@ -1,8 +1,8 @@
 # Skills
 
-Checked against harness docs in November 2026. Re-check the links at the end if this is more than a few months old.
+Checked in December 2026 against Claude Code's docs, and against the Codex and Grok Build source code and the docs bundled with it. Re-check the links at the end if this is more than a few months old.
 
-Claude Code, Codex, and Grok Build all read the open [Agent Skills format](https://agentskills.io/specification). Write to it.
+Claude Code, Codex, Grok Build, and Gemini CLI all read the open [Agent Skills format](https://agentskills.io/specification). Write to it. Every harness ignores frontmatter keys it doesn't know, so a harness-only field is safe to add as long as the skill still works without it.
 
 ## Layout
 
@@ -40,12 +40,37 @@ metadata:
 - `metadata.author`: the person or organisation that owns the skill. Use the repository owner or git user name; ask once if neither is clear. Keep it under `metadata`, because some uploaders reject unknown top-level keys.
 - Invocation: decide it explicitly for every skill (see below).
 
-Add other fields only when they change behaviour:
+Add other fields only when they change behaviour. Support differs by harness (CC = Claude Code; Gemini CLI documents only `name` and `description`):
 
-- `paths`: glob patterns that limit automatic activation to matching files (Claude Code, Grok Build).
-- `compatibility`: real environment requirements such as required CLIs or network access.
-- `allowed-tools`: experimental and inconsistently supported. Use it only to pre-approve narrow commands.
-- Harness-only fields such as Claude Code's `context: fork`, `model`, or `argument-hint` are ignored elsewhere. Use one only when the behaviour can't be portable, and make sure the skill still works without it.
+| Field | CC | Codex | Grok Build | Use it when |
+| --- | --- | --- | --- | --- |
+| `compatibility` | Ignored | Ignored | Read | The skill needs a CLI, network access, or an OS. It's in the spec, so keep it accurate. |
+| `paths` | Yes | No | Yes | An automatic skill only matters for some files. Elsewhere it activates by description alone, so keep the description specific too. |
+| `argument-hint` | Yes | No | Yes | A manual-only skill takes input. It only adds autocomplete text, so it's always safe. |
+| `allowed-tools` | Yes | No | Yes | Pre-approving narrow commands, such as `Bash(git status *)`. The spec marks it experimental. |
+| `model`, `effort` | Yes | No | Yes | The skill truly needs a different model or effort. Other harnesses run it with the session's settings. |
+| `user-invocable: false` | Yes | No | Yes | Background knowledge that shouldn't appear in the `/` menu. |
+| `when_to_use` | Yes | No | Yes (also `when-to-use`) | Never. Codex and Gemini drop it, so put trigger words in `description`. |
+| `arguments` (named) | Yes | No | No | Never in a portable skill (see [Arguments](#arguments-and-substitutions)). |
+| `context: fork`, `agent`, `background` | Yes | No | No | Never in a portable skill. Use a subagent file instead (see [subagents.md](subagents.md)). |
+| `hooks`, `shell` | Yes | No | No | Only for a Claude-only skill. Prefer a repo hook or a script step. |
+
+Codex reads only `name`, `description`, and `metadata.short-description` from the frontmatter. Its other settings live in `agents/openai.yaml`.
+
+### Arguments and substitutions
+
+How a user runs a skill by name, and what happens to text typed after the name:
+
+| Harness | Explicit run | Substitution |
+| --- | --- | --- |
+| Claude Code | `/skill-name args` | `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, named `$arg`, `${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_SESSION_ID}`. With no placeholder, it appends `ARGUMENTS: <input>`. |
+| Grok Build | `/skill-name args` | `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, `${SKILL_DIR}`, `${CLAUDE_SKILL_DIR}`. With no placeholder, it appends `**ARGUMENTS:** <input>`. |
+| Codex | Mention `$skill-name` in a message | None. Placeholders reach the model as literal text. |
+| Gemini CLI | None (the model activates it, after the user consents) | None. |
+
+- Refer to the input as "the user's request" instead of using `$ARGUMENTS`. Claude Code and Grok Build append the input anyway, and the other harnesses already have it in the conversation.
+- Reference bundled files by paths relative to the skill root. Every harness resolves them from the `SKILL.md` directory, so `${CLAUDE_SKILL_DIR}` is rarely needed.
+- `` !`command` `` (and the fenced ` ```! ` form) runs a shell command before the skill loads, in Claude Code only. Other harnesses show the literal text, and in Claude Code a failing command aborts the whole skill. Write a step that runs the command instead.
 
 ## Invocation
 
@@ -86,6 +111,10 @@ Set all three of these, because each harness honours a different one:
 
 3. A description that ends with "Use only when the user explicitly invokes this skill." (for harnesses that support neither).
 
+Gemini CLI has no manual-only mode: `/skills disable <name>` turns a skill off entirely. It does ask the user before activating any skill, so the description suffix is enough there.
+
+If the skill takes input, also add `argument-hint` so the `/` menu shows what to type.
+
 Uploads to claude.ai and the Claude Skills API reject `disable-model-invocation`. Remove it from copies sent there.
 
 ## Description
@@ -95,7 +124,8 @@ The description is the trigger. Harnesses load every skill's description into ev
 - Lead with what the skill is or does, in plain words, then "Use when …" with the situations and words a user would actually use.
 - Add "Not for …" only to separate it from a neighbouring skill that would otherwise compete.
 - Leave out the process, steps, principles, and output format. The body holds those.
-- Keep it to one to three sentences, ideally under 300 characters.
+- Write it in the third person ("Turns …", not "I can help …" or "Use this to …"). It's inserted into the system prompt, where a shifting point of view hurts selection.
+- Keep it to one to three sentences, ideally under 300 characters. 1,024 characters is a hard limit: the spec and claude.ai reject longer descriptions, and Grok Build truncates them. When the skills list gets long, harnesses shorten it further. Claude Code truncates each `description` plus `when_to_use` at 1,536 characters. Codex gives the whole list about 2% of the context window, then trims descriptions and drops skills.
 
 Weak: `Uses a three-pass method to analyse PR feedback, cluster themes, then rank them by impact.`
 Strong: `Turns PR review comments into a ranked list of changes to make. Use when asked to triage, summarise, or act on review feedback.`
@@ -106,7 +136,11 @@ The body loads only after the skill triggers, so it starts with the work.
 
 - Skip introductions, "Overview", "When to use this skill", and any statement about what the skill is. The description already did that.
 - Prescribe as much as the task needs. Give ordered steps when there's a known best sequence, order matters, or results must be consistent across runs, and use a script where a step must be exact. Where the right approach depends on the situation, state the outcome and the criteria for choosing instead. Either way, include a verification step and the point where the agent should ask the user.
-- Write instructions meant to persist across later turns as standing rules, since the body isn't re-read each turn.
+- Harnesses keep a skill in context differently, so put the rules that matter most near the top and don't rely on the body staying loaded for a long task:
+  - Claude Code keeps the body in the conversation across turns without re-reading it, so write rules that should last the whole task as standing rules. After compaction, it re-attaches the first 5,000 tokens of each recently used skill, with a 25,000-token budget shared across skills. Older skills can drop out.
+  - Codex tells the model to use a skill for the current turn and not to carry it into later turns unless the user mentions it again, and an [open issue](https://github.com/openai/codex/issues/32169) reports that skills are lost after compaction.
+  - Grok Build inlines at most the first 25,000 tokens of the body. Gemini CLI adds the body to the conversation history. Neither documents what happens to skills on compaction.
+  - For a multi-turn workflow, keep its state in a file the skill reads at each step, so it can resume after compaction or a new turn.
 - Write for the class of task, not the run that inspired the skill: strip one-off file names, repos, and examples that won't generalise.
 
 ## Config and saved data
@@ -118,7 +152,8 @@ Installers replace the skill folder on update, so the skill must never write ins
 
 ## Check
 
-- Frontmatter parses, and `name` matches the folder.
+- Frontmatter parses, `name` matches the folder, and `description` is at most 1,024 characters.
+- A portable skill has no `$ARGUMENTS`-style placeholders or `` !`command` `` lines, and every harness-only field passes the table in [Frontmatter](#frontmatter).
 - The skill writes nothing inside its own folder while running.
 - `metadata.author` is set, and the invocation decision is reflected in all three manual-only adapters (or none).
 - If `skills-ref` is installed, `skills-ref validate <skill-dir>` passes.
@@ -130,4 +165,6 @@ Installers replace the skill folder on update, so the skill must never write ins
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills)
-- [Grok Build skills](https://cursor.com/docs/skills)
+- [Grok Build skills](https://cursor.com/docs/skills) and its [bundled user guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md)
+- [Codex source](https://github.com/openai/codex/tree/main/codex-rs/skills) (frontmatter parser and `agents/openai.yaml`) and its [skills-list prompt](https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/catalog_prompt.rs)
+- [Gemini CLI skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md)

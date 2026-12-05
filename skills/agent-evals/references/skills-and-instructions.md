@@ -14,12 +14,13 @@ Test this when the artifact loads from its description, before testing its outpu
 
 ## Skill output quality
 
-- **Baseline:** no skill, unless you're testing a change, in which case a snapshot of the previous version. Run both arms on the same cases in the same round. If the author's personal instructions duplicate the skill, leave them out of both arms, or the skill's effect for other users is hidden. Most harnesses have a headless mode that skips user config; use it, and give the target arm the skill directly (for example, as an appended system prompt with read access to its references).
+- **Baseline:** no skill, unless you're testing a change, in which case a snapshot of the previous version. Run both arms on the same cases in the same round. If the author's personal instructions duplicate the skill, leave them out of both arms, or the skill's effect for other users is hidden. Most harnesses have a headless mode that skips user config; use it, and give the target arm the skill directly (for example, as an appended system prompt with read access to its references). Load it the way the harness would, with its references and the tools it needs; a run that sees only the `SKILL.md` body tests a different artifact.
 - Give each run a realistic request in a fresh session. Never pass the expected answer, the failure being tested, or the author's context; the author's context hides gaps a real user would hit.
 - Check the outcome (files produced, answer given, state changed). Read transcripts too: a run can follow the skill's steps superficially and still miss the point, and that's a fail.
 - A check the baseline also passes every time measures the model, not the skill. Keep it only if it guards against a regression the skill could cause.
 - Run on each model the skill will be used with, when that's more than one.
 - A large gain on a few cases that's also visible in tokens or time is worth more than a small average gain; report both.
+- At High tier, or when trimming, ablate the skill's sections: remove one, rerun, and cut sections whose removal changes nothing. If the no-skill arm ties the skill, recommend deleting it.
 
 ## Always-on instructions (`AGENTS.md`, global instructions, rules)
 
