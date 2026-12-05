@@ -4,7 +4,7 @@ Skills and instructions I use to work with AI agents in a way that makes me more
 
 By default, AI produces slop. If you're not careful, it turns your thinking to slop too. This repo is my attempt to prevent that for myself and anyone else who finds it useful. Each resource pushes the agent to think clearly, explain its reasoning, and leave you understanding more than when you started.
 
-Everything here is agent-agnostic. It should work in Claude Code, Codex, Grok Build, Gemini, or any harness that reads `SKILL.md` and `AGENTS.md`.
+Everything here is agent-agnostic. It should work in Claude Code, Codex, Grok Build (previously Cursor), Google Antigravity, or any harness that reads `SKILL.md` and `AGENTS.md`.
 
 ## Skills
 
@@ -45,4 +45,4 @@ npx skills add ScottKitchell/agents -g
 
 Add `--skill <skill-name>` to install a single skill, and run `npx skills update` to pull in later changes.
 
-To use the global instructions, symlink `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, and `~/.gemini/GEMINI.md` to `AGENTS.global.md`. Grok Build keeps global rules in its settings, so copy them there by hand.
+To use the global instructions, symlink `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/GEMINI.md` (Antigravity) to `AGENTS.global.md`. Grok Build keeps global rules in its settings, so copy them there by hand.

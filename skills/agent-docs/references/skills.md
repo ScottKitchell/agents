@@ -1,8 +1,8 @@
 # Skills
 
-Checked in December 2026 against Claude Code's docs, and against the Codex and Grok Build source code and the docs bundled with it. Re-check the links at the end if this is more than a few months old.
+Checked in December 2026 against Claude Code's docs and the Codex and Grok Build source code and bundled docs. Antigravity's docs were unreachable, so the "Unverified" entries need checking. Re-check the links at the end if this is more than a few months old.
 
-Claude Code, Codex, Grok Build, and Gemini CLI all read the open [Agent Skills format](https://agentskills.io/specification). Write to it. Every harness ignores frontmatter keys it doesn't know, so a harness-only field is safe to add as long as the skill still works without it.
+Claude Code, Codex, Grok Build (previously Cursor), and Antigravity all read the open [Agent Skills format](https://agentskills.io/specification). Write to it. Every harness ignores frontmatter keys it doesn't know, so a harness-only field is safe to add as long as the skill still works without it.
 
 ## Layout
 
@@ -40,7 +40,7 @@ metadata:
 - `metadata.author`: the person or organisation that owns the skill. Use the repository owner or git user name; ask once if neither is clear. Keep it under `metadata`, because some uploaders reject unknown top-level keys.
 - Invocation: decide it explicitly for every skill (see below).
 
-Add other fields only when they change behaviour. Support differs by harness (CC = Claude Code; Gemini CLI documents only `name` and `description`):
+Add other fields only when they change behaviour. Support differs by harness (CC = Claude Code; Antigravity's support for these fields is unverified, so treat it as reading only `name` and `description`):
 
 | Field | CC | Codex | Grok Build | Use it when |
 | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Add other fields only when they change behaviour. Support differs by harness (CC
 | `allowed-tools` | Yes | No | Yes | Pre-approving narrow commands, such as `Bash(git status *)`. The spec marks it experimental. |
 | `model`, `effort` | Yes | No | Yes | The skill truly needs a different model or effort. Other harnesses run it with the session's settings. |
 | `user-invocable: false` | Yes | No | Yes | Background knowledge that shouldn't appear in the `/` menu. |
-| `when_to_use` | Yes | No | Yes (also `when-to-use`) | Never. Codex and Gemini drop it, so put trigger words in `description`. |
+| `when_to_use` | Yes | No | Yes (also `when-to-use`) | Never. Codex drops it, so put trigger words in `description`. |
 | `arguments` (named) | Yes | No | No | Never in a portable skill (see [Arguments](#arguments-and-substitutions)). |
 | `context: fork`, `agent`, `background` | Yes | No | No | Never in a portable skill. Use a subagent file instead (see [subagents.md](subagents.md)). |
 | `hooks`, `shell` | Yes | No | No | Only for a Claude-only skill. Prefer a repo hook or a script step. |
@@ -66,7 +66,7 @@ How a user runs a skill by name, and what happens to text typed after the name:
 | Claude Code | `/skill-name args` | `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, named `$arg`, `${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_SESSION_ID}`. With no placeholder, it appends `ARGUMENTS: <input>`. |
 | Grok Build | `/skill-name args` | `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, `${SKILL_DIR}`, `${CLAUDE_SKILL_DIR}`. With no placeholder, it appends `**ARGUMENTS:** <input>`. |
 | Codex | Mention `$skill-name` in a message | None. Placeholders reach the model as literal text. |
-| Gemini CLI | None (the model activates it, after the user consents) | None. |
+| Antigravity | Unverified | Unverified. Assume none. |
 
 - Refer to the input as "the user's request" instead of using `$ARGUMENTS`. Claude Code and Grok Build append the input anyway, and the other harnesses already have it in the conversation.
 - Reference bundled files by paths relative to the skill root. Every harness resolves them from the `SKILL.md` directory, so `${CLAUDE_SKILL_DIR}` is rarely needed.
@@ -111,7 +111,7 @@ Set all three of these, because each harness honours a different one:
 
 3. A description that ends with "Use only when the user explicitly invokes this skill." (for harnesses that support neither).
 
-Gemini CLI has no manual-only mode: `/skills disable <name>` turns a skill off entirely. It does ask the user before activating any skill, so the description suffix is enough there.
+Whether Antigravity honours `disable-model-invocation` is unverified; the description suffix covers it either way.
 
 If the skill takes input, also add `argument-hint` so the `/` menu shows what to type.
 
@@ -139,7 +139,7 @@ The body loads only after the skill triggers, so it starts with the work.
 - Harnesses keep a skill in context differently, so put the rules that matter most near the top and don't rely on the body staying loaded for a long task:
   - Claude Code keeps the body in the conversation across turns without re-reading it, so write rules that should last the whole task as standing rules. After compaction, it re-attaches the first 5,000 tokens of each recently used skill, with a 25,000-token budget shared across skills. Older skills can drop out.
   - Codex tells the model to use a skill for the current turn and not to carry it into later turns unless the user mentions it again, and an [open issue](https://github.com/openai/codex/issues/32169) reports that skills are lost after compaction.
-  - Grok Build inlines at most the first 25,000 tokens of the body. Gemini CLI adds the body to the conversation history. Neither documents what happens to skills on compaction.
+  - Grok Build inlines at most the first 25,000 tokens of the body and doesn't document what happens to skills on compaction. Antigravity's behaviour is unverified.
   - For a multi-turn workflow, keep its state in a file the skill reads at each step, so it can resume after compaction or a new turn.
 - Write for the class of task, not the run that inspired the skill: strip one-off file names, repos, and examples that won't generalise.
 
@@ -167,4 +167,4 @@ Installers replace the skill folder on update, so the skill must never write ins
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills)
 - [Grok Build skills](https://cursor.com/docs/skills) and its [bundled user guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md)
 - [Codex source](https://github.com/openai/codex/tree/main/codex-rs/skills) (frontmatter parser and `agents/openai.yaml`) and its [skills-list prompt](https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/catalog_prompt.rs)
-- [Gemini CLI skills](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md)
+- [Antigravity skills](https://antigravity.google/docs/skills/) and [customization discovery](https://antigravity.google/docs/customization-discovery/)

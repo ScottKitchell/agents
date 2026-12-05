@@ -17,7 +17,7 @@
 
 - Add agent-specific configuration only when a necessary behavior cannot be expressed portably.
 - Keep the portable resource canonical and make platform-specific files thin adapters.
-- When agent-specific configuration is necessary, support Codex, Grok Build, and Claude at minimum.
+- When agent-specific configuration is necessary, support Codex, Grok Build (previously Cursor), and Claude at minimum.
 - Document the equivalent behavior for each supported agent and why the adapters are needed.
 
 ## Creating and Installing Skills
@@ -31,4 +31,4 @@
 ## Global Instructions
 
 - `AGENTS.global.md` is the canonical copy of the user's global agent instructions.
-- Install it by symlinking each agent's global instructions file to it: `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, and `~/.gemini/GEMINI.md`. Grok Build keeps global rules in its settings, so copy changes there by hand.
+- Install it by symlinking each agent's global instructions file to it: `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/GEMINI.md` (Antigravity). Grok Build keeps global rules in its settings, so copy changes there by hand.
