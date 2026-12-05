@@ -2,6 +2,7 @@
 name: what-would-scott-do
 description: Questions whatever you're working on as Scott would, then recommends what to change. Use only when the user explicitly invokes this skill.
 disable-model-invocation: true
+argument-hint: '[plan, design, PR, or message to pressure-test]'
 metadata:
   author: ScottKitchell
 ---

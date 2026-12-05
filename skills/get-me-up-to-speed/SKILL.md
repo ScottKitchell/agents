@@ -2,6 +2,7 @@
 name: get-me-up-to-speed
 description: Gets the user up to speed on an unfamiliar topic, problem, or piece of work, from a single issue to a whole field, from wherever they are now to enough understanding to discuss it, give feedback, or tackle it. Use only when the user explicitly invokes this skill.
 disable-model-invocation: true
+argument-hint: '[topic, problem, or work to learn]'
 metadata:
   author: ScottKitchell
 ---

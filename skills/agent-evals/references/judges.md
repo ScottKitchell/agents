@@ -42,7 +42,7 @@ Quote the part of the output that decides this, explain in two or three sentence
 - Pin the exact model version, and record it with every result.
 - Start with a strong model; once agreement is measured, try a cheaper one and keep it only if agreement holds.
 - Use the most deterministic settings available (temperature 0 where supported, a fixed reasoning effort). If verdicts still vary between runs, take the majority of three.
-- Don't let the model being tested judge its own outputs if a different strong model is available.
+- Use a judge from a different model family than the model under test when a strong one is available; models tend to rate their own family's outputs higher. At High tier, run judges from two families on every output, and treat cases where they disagree as rubric problems to fix before trusting either.
 
 ## Validate
 
