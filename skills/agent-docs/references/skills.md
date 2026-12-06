@@ -22,6 +22,7 @@ skill-name/
 - Keep `SKILL.md` well under 500 lines. Most good skills are under 100.
 - Move content that only one branch of the task needs into `references/`, one level deep, with a pointer that says when to read it.
 - Add a script when a step must be exact or repeatable, or when the agent would otherwise rewrite the same boilerplate every run. Small helper functions the agent can import and combine let it write its own scripts for the task. Reference scripts by path relative to the skill root.
+- Make every script optional. Chat apps run skills only with code execution on, and often without network access: Claude Cowork and claude.ai need code execution enabled, Team and Enterprise plans start with network access off, and the Claude API has none. Next to each script call, say in a line what the script does, so the agent can do the step by hand or tell the user what's missing. List required CLIs, packages, and network access in `compatibility`.
 - Put everything about the skill, as opposed to instructions for the agent, in `README.md`: what the skill is, the problem it solves, and how to iterate on it (scripts, evals, how to test a change). Keep it short. `SKILL.md` never points to it, and nothing the agent needs lives only there. Use no other meta files (no `SPEC.md`, changelog, or sources file); fold them into the README.
 - Install locations differ by harness. Codex, Grok Build, and Antigravity read `.agents/skills/` in the project. Claude Code reads `.claude/skills/`. Personal skills live in `~/.agents/skills/` (Codex, Grok Build), `~/.claude/skills/` (Claude Code), and `~/.gemini/config/skills/` (Antigravity). Follow the host repo's install convention rather than copying folders by hand.
 
@@ -151,6 +152,7 @@ Installers replace the skill folder on update, so the skill must never write ins
 
 - Keep per-user settings, such as account names, channels, and IDs, in a config file outside the skill folder, usually `~/.config/<skill-name>/`. Name the path in `SKILL.md`. If the file is missing or incomplete, ask the user, save the answers, and continue. Never guess a value.
 - Keep anything a later run needs, such as run history or last results, outside the skill folder too, usually in an append-only log or JSON file under `~/.local/state/<skill-name>/`. Say when to read it and when to write it.
+- Those paths only last on the user's own machine. In a cloud sandbox, such as Claude Cowork's cloud tasks or ChatGPT, the home folder is reset between sessions. Tell the agent to use them only when it can write somewhere that persists. Otherwise it asks the user where to keep the settings or record (a connected folder, project instructions, or memory), records that choice, and doesn't ask again in that session.
 
 ## Check
 
