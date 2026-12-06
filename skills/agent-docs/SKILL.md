@@ -16,7 +16,7 @@ Every line of an agent doc costs context each time it loads and competes for the
 | Facts every session in a repo needs | `AGENTS.md` | [instructions.md](references/instructions.md) |
 | Rules for one directory or file type | Nested `AGENTS.md`, or a skill scoped with `paths` | [instructions.md](references/instructions.md) |
 | A procedure or knowledge needed for some tasks only | Skill | [skills.md](references/skills.md) |
-| A workflow the user triggers by name (a command) | Manual-only skill | [skills.md](references/skills.md) |
+| A workflow the user triggers by name (a command) | Manual-only skill | [skills.md](references/skills.md), then [skill-invocation.md](references/skill-invocation.md) |
 | Work done in its own context window, returning a result | Subagent | [subagents.md](references/subagents.md) |
 | Distribution of skills, subagents, hooks, or MCP servers as one install | Plugin | [plugins.md](references/plugins.md) |
 | A rule that must always hold | A test, linter, hook, or permission, not prose | |
