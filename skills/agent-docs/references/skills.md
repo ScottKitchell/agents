@@ -56,7 +56,7 @@ The description is the trigger: it loads in every session, the agent picks the s
 - Add "Not for …" only to separate it from a neighbouring skill.
 - Leave out the process, steps, and output format.
 - Write in the third person ("Turns …", not "I can help …").
-- Keep it to one to three sentences, under 300 characters. Never exceed 1,024.
+- Keep it to one to three sentences, under 300 characters. If it won't fit, the description is describing the process or the skill does too much.
 
 Weak: `Uses a three-pass method to analyse PR feedback, cluster themes, then rank them by impact.`
 Strong: `Turns PR review comments into a ranked list of changes to make. Use when asked to triage, summarise, or act on review feedback.`
