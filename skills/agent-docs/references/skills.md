@@ -1,8 +1,10 @@
 # Skills
 
-Checked in December 2026 against Claude Code's docs and the Codex and Grok Build source code and bundled docs. Antigravity's docs were unreachable, so the "Unverified" entries need checking. Re-check the links at the end if this is more than a few months old.
+Checked in December 2026 against each harness's docs, plus the Codex and Grok Build source code. Re-check the links at the end if this is more than a few months old.
 
-Claude Code, Codex, Grok Build (previously Cursor), and Antigravity all read the open [Agent Skills format](https://agentskills.io/specification). Write to it. Every harness ignores frontmatter keys it doesn't know, so a harness-only field is safe to add as long as the skill still works without it.
+Claude Code, Codex, Grok Build (previously Cursor), and Google Antigravity all read the open [Agent Skills format](https://agentskills.io/specification). Write to it. Every harness ignores frontmatter keys it doesn't know, so a harness-only field is safe to add as long as the skill still works without it.
+
+Grok Build has two surfaces that differ in places: the Agents Window (the former Cursor app) and the Terminal UI (`grok`). The tables below name the surface where they differ.
 
 ## Layout
 
@@ -21,7 +23,7 @@ skill-name/
 - Move content that only one branch of the task needs into `references/`, one level deep, with a pointer that says when to read it.
 - Add a script when a step must be exact or repeatable, or when the agent would otherwise rewrite the same boilerplate every run. Small helper functions the agent can import and combine let it write its own scripts for the task. Reference scripts by path relative to the skill root.
 - Put everything about the skill, as opposed to instructions for the agent, in `README.md`: what the skill is, the problem it solves, and how to iterate on it (scripts, evals, how to test a change). Keep it short. `SKILL.md` never points to it, and nothing the agent needs lives only there. Use no other meta files (no `SPEC.md`, changelog, or sources file); fold them into the README.
-- Install locations differ by harness (Codex and Grok Build read `.agents/skills/`; Claude Code reads `.claude/skills/`). Follow the host repo's install convention rather than copying folders by hand.
+- Install locations differ by harness. Codex, Grok Build, and Antigravity read `.agents/skills/` in the project. Claude Code reads `.claude/skills/`. Personal skills live in `~/.agents/skills/` (Codex, Grok Build), `~/.claude/skills/` (Claude Code), and `~/.gemini/config/skills/` (Antigravity). Follow the host repo's install convention rather than copying folders by hand.
 
 ## Frontmatter
 
@@ -40,22 +42,23 @@ metadata:
 - `metadata.author`: the person or organisation that owns the skill. Use the repository owner or git user name; ask once if neither is clear. Keep it under `metadata`, because some uploaders reject unknown top-level keys.
 - Invocation: decide it explicitly for every skill (see below).
 
-Add other fields only when they change behaviour. Support differs by harness (CC = Claude Code; Antigravity's support for these fields is unverified, so treat it as reading only `name` and `description`):
+Add other fields only when they change behaviour. Support differs by harness:
 
-| Field | CC | Codex | Grok Build | Use it when |
-| --- | --- | --- | --- | --- |
-| `compatibility` | Ignored | Ignored | Read | The skill needs a CLI, network access, or an OS. It's in the spec, so keep it accurate. |
-| `paths` | Yes | No | Yes | An automatic skill only matters for some files. Elsewhere it activates by description alone, so keep the description specific too. |
-| `argument-hint` | Yes | No | Yes | A manual-only skill takes input. It only adds autocomplete text, so it's always safe. |
-| `allowed-tools` | Yes | No | Yes | Pre-approving narrow commands, such as `Bash(git status *)`. The spec marks it experimental. |
-| `model`, `effort` | Yes | No | Yes | The skill truly needs a different model or effort. Other harnesses run it with the session's settings. |
-| `user-invocable: false` | Yes | No | Yes | Background knowledge that shouldn't appear in the `/` menu. |
-| `when_to_use` | Yes | No | Yes (also `when-to-use`) | Never. Codex drops it, so put trigger words in `description`. |
-| `arguments` (named) | Yes | No | No | Never in a portable skill (see [Arguments](#arguments-and-substitutions)). |
-| `context: fork`, `agent`, `background` | Yes | No | No | Never in a portable skill. Use a subagent file instead (see [subagents.md](subagents.md)). |
-| `hooks`, `shell` | Yes | No | No | Only for a Claude-only skill. Prefer a repo hook or a script step. |
+| Field | Claude Code | Codex | Grok Build | Antigravity | Use it when |
+| --- | --- | --- | --- | --- | --- |
+| `disable-model-invocation` | Yes | No (use `agents/openai.yaml`) | Yes | Yes | The skill is manual-only (see [Manual-only](#manual-only)). |
+| `paths` | Yes | No | Yes | No | An automatic skill only matters for some files. Elsewhere it activates by description alone, so keep the description specific too. |
+| `compatibility` | Ignored | Ignored | Terminal UI | Yes | The skill needs a CLI, network access, or an OS. It's in the spec, so keep it accurate. |
+| `argument-hint` | Yes | No | Terminal UI | No | A manual-only skill takes input. It only adds autocomplete text, so it's always safe. |
+| `allowed-tools` | Yes | No | Terminal UI | No | Pre-approving narrow commands, such as `Bash(git status *)`. The spec marks it experimental. |
+| `model`, `effort` | Yes | No | Terminal UI | No | The skill truly needs a different model or effort. Other harnesses run it with the session's settings. |
+| `user-invocable: false` | Yes | No | Terminal UI | No | Background knowledge that shouldn't appear in the `/` menu. |
+| `when_to_use` | Yes | No | Terminal UI (also `when-to-use`) | No | Never. Most harnesses drop it, so put trigger words in `description`. |
+| `arguments` (named) | Yes | No | No | No | Never in a portable skill (see [Arguments](#arguments-and-substitutions)). |
+| `context: fork`, `agent`, `background` | Yes | No | No | No | Never in a portable skill. Use a subagent file instead (see [subagents.md](subagents.md)). |
+| `hooks`, `shell` | Yes | No | No | No | Only for a Claude-only skill. Prefer a repo hook or a script step. |
 
-Codex reads only `name`, `description`, and `metadata.short-description` from the frontmatter. Its other settings live in `agents/openai.yaml`.
+Codex reads only `name`, `description`, and `metadata.short-description` from the frontmatter. Its other settings live in `agents/openai.yaml`. Grok Build's Agents Window documents only `name`, `description`, `paths`, `disable-model-invocation`, `metadata`, and its own `icon` and `color`.
 
 ### Arguments and substitutions
 
@@ -64,11 +67,11 @@ How a user runs a skill by name, and what happens to text typed after the name:
 | Harness | Explicit run | Substitution |
 | --- | --- | --- |
 | Claude Code | `/skill-name args` | `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, named `$arg`, `${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_SESSION_ID}`. With no placeholder, it appends `ARGUMENTS: <input>`. |
-| Grok Build | `/skill-name args` | `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, `${SKILL_DIR}`, `${CLAUDE_SKILL_DIR}`. With no placeholder, it appends `**ARGUMENTS:** <input>`. |
-| Codex | Mention `$skill-name` in a message | None. Placeholders reach the model as literal text. |
-| Antigravity | Unverified | Unverified. Assume none. |
+| Grok Build | `/skill-name args` | Terminal UI: `$ARGUMENTS`, `$ARGUMENTS[N]`, `$N`, `${SKILL_DIR}`, `${CLAUDE_SKILL_DIR}`, and with no placeholder it appends `**ARGUMENTS:** <input>`. Agents Window: none documented. |
+| Codex | `/skills`, or mention `$skill-name` in a message | None. Placeholders reach the model as literal text. |
+| Antigravity | `/skill-name`, or name the skill in a message | None. Its Claude Code import rewrites `$ARGUMENTS` and `$1` into plain instructions. |
 
-- Refer to the input as "the user's request" instead of using `$ARGUMENTS`. Claude Code and Grok Build append the input anyway, and the other harnesses already have it in the conversation.
+- Refer to the input as "the user's request" instead of using `$ARGUMENTS`. Claude Code and Grok Build's Terminal UI append the input anyway, and the other harnesses already have it in the conversation.
 - Reference bundled files by paths relative to the skill root. Every harness resolves them from the `SKILL.md` directory, so `${CLAUDE_SKILL_DIR}` is rarely needed.
 - `` !`command` `` (and the fenced ` ```! ` form) runs a shell command before the skill loads, in Claude Code only. Other harnesses show the literal text, and in Claude Code a failing command aborts the whole skill. Write a step that runs the command instead.
 
@@ -101,7 +104,7 @@ Keep the description an ordinary automatic trigger. The gate, not the descriptio
 
 Set all three of these, because each harness honours a different one:
 
-1. `disable-model-invocation: true` in the frontmatter (Claude Code, Grok Build).
+1. `disable-model-invocation: true` in the frontmatter (Claude Code, Grok Build, Antigravity).
 2. `agents/openai.yaml` (Codex ignores the frontmatter flag):
 
    ```yaml
@@ -110,8 +113,6 @@ Set all three of these, because each harness honours a different one:
    ```
 
 3. A description that ends with "Use only when the user explicitly invokes this skill." (for harnesses that support neither).
-
-Whether Antigravity honours `disable-model-invocation` is unverified; the description suffix covers it either way.
 
 If the skill takes input, also add `argument-hint` so the `/` menu shows what to type.
 
@@ -125,7 +126,7 @@ The description is the trigger. Harnesses load every skill's description into ev
 - Add "Not for …" only to separate it from a neighbouring skill that would otherwise compete.
 - Leave out the process, steps, principles, and output format. The body holds those.
 - Write it in the third person ("Turns …", not "I can help …" or "Use this to …"). It's inserted into the system prompt, where a shifting point of view hurts selection.
-- Keep it to one to three sentences, ideally under 300 characters. 1,024 characters is a hard limit: the spec and claude.ai reject longer descriptions, and Grok Build truncates them. When the skills list gets long, harnesses shorten it further. Claude Code truncates each `description` plus `when_to_use` at 1,536 characters. Codex gives the whole list about 2% of the context window, then trims descriptions and drops skills.
+- Keep it to one to three sentences, ideally under 300 characters. 1,024 characters is a hard limit: the spec, claude.ai, and Antigravity's plugin validator reject longer descriptions, and Grok Build truncates them. When the skills list gets long, harnesses shorten it further. Claude Code truncates each `description` plus `when_to_use` at 1,536 characters. Codex gives the whole list about 2% of the context window, then trims descriptions and drops skills. Antigravity shares a 20,000-token budget across skills, subagents, workflows, and MCP tools, and strips the descriptions of the largest entries first.
 
 Weak: `Uses a three-pass method to analyse PR feedback, cluster themes, then rank them by impact.`
 Strong: `Turns PR review comments into a ranked list of changes to make. Use when asked to triage, summarise, or act on review feedback.`
@@ -138,8 +139,9 @@ The body loads only after the skill triggers, so it starts with the work.
 - Prescribe as much as the task needs. Give ordered steps when there's a known best sequence, order matters, or results must be consistent across runs, and use a script where a step must be exact. Where the right approach depends on the situation, state the outcome and the criteria for choosing instead. Either way, include a verification step and the point where the agent should ask the user.
 - Harnesses keep a skill in context differently, so put the rules that matter most near the top and don't rely on the body staying loaded for a long task:
   - Claude Code keeps the body in the conversation across turns without re-reading it, so write rules that should last the whole task as standing rules. After compaction, it re-attaches the first 5,000 tokens of each recently used skill, with a 25,000-token budget shared across skills. Older skills can drop out.
-  - Codex tells the model to use a skill for the current turn and not to carry it into later turns unless the user mentions it again, and an [open issue](https://github.com/openai/codex/issues/32169) reports that skills are lost after compaction.
-  - Grok Build inlines at most the first 25,000 tokens of the body and doesn't document what happens to skills on compaction. Antigravity's behaviour is unverified.
+  - Codex tells the model to use a skill for the current turn and not to carry it into later turns unless the user mentions it again. After compaction it re-sends the skills list but not skill bodies; an [open issue](https://github.com/openai/codex/issues/32169) reports explicitly chosen skills being lost.
+  - Grok Build's Terminal UI inlines at most the first 25,000 tokens of the body, and after compaction re-lists available skills without their bodies. The Agents Window keeps a skill loaded for the whole session only when it's used as a Custom Mode.
+  - Antigravity reads files 800 lines or 45 KiB at a time, and truncates preloaded bodies after 24,000 bytes. It keeps loaded skills active through compaction.
   - For a multi-turn workflow, keep its state in a file the skill reads at each step, so it can resume after compaction or a new turn.
 - Write for the class of task, not the run that inspired the skill: strip one-off file names, repos, and examples that won't generalise.
 
@@ -164,7 +166,6 @@ Installers replace the skill folder on update, so the skill must never write ins
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
-- [Codex skills](https://learn.chatgpt.com/docs/build-skills)
-- [Grok Build skills](https://cursor.com/docs/skills) and its [bundled user guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md)
-- [Codex source](https://github.com/openai/codex/tree/main/codex-rs/skills) (frontmatter parser and `agents/openai.yaml`) and its [skills-list prompt](https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/catalog_prompt.rs)
-- [Antigravity skills](https://antigravity.google/docs/skills/) and [customization discovery](https://antigravity.google/docs/customization-discovery/)
+- [Codex and ChatGPT skills](https://developers.openai.com/codex/skills), plus the [Codex source](https://github.com/openai/codex/tree/main/codex-rs/skills) (frontmatter parser, `agents/openai.yaml`, and [skills-list prompt](https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/catalog_prompt.rs))
+- [Grok Build skills](https://docs.grok.com/build/agents-window/skills) (Agents Window) and the [Terminal UI guide](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md)
+- [Antigravity skills](https://antigravity.google/docs/skills), [plugin skills](https://antigravity.google/docs/build-plugins), and [compaction](https://antigravity.google/docs/commands/compact)

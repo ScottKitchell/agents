@@ -31,4 +31,4 @@
 ## Global Instructions
 
 - `AGENTS.global.md` is the canonical copy of the user's global agent instructions.
-- Install it by symlinking each agent's global instructions file to it: `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/GEMINI.md` (Antigravity). Grok Build keeps global rules in its settings, so copy changes there by hand.
+- Install it by symlinking each agent's global instructions file to it: `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/AGENTS.md` (Antigravity). Grok Build's Terminal UI reads `~/.claude/CLAUDE.md` by default; its Agents Window keeps User Rules in its settings, so copy changes there by hand.

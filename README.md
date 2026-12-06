@@ -10,7 +10,7 @@ Everything here is agent-agnostic. It should work in Claude Code, Codex, Grok Bu
 
 | Skill | What it does |
 | --- | --- |
-| [agent-docs](skills/agent-docs/SKILL.md) | Writes and maintains skills, `AGENTS.md`, subagents, commands, and plugins so they stay lean, focused, and work across Claude Code, Codex, and Grok Build. |
+| [agent-docs](skills/agent-docs/SKILL.md) | Writes and maintains skills, `AGENTS.md`, subagents, commands, and plugins so they stay lean, focused, and work across Claude Code, Codex, Grok Build, and Antigravity. |
 | [agent-evals](skills/agent-evals/SKILL.md) | Designs, runs, and maintains evals for skills, instruction files, prompts, and agentic workflows, sized to the risk: builds cases from real outputs you label, prefers code checks, validates any LLM judge against your labels, and reports gaps with cost so the next fix is obvious. Pairs with `agent-docs`. |
 | [concept-driven-design](skills/concept-driven-design/SKILL.md) | Keeps planning, code, architecture, and product UI organised around a small set of named concepts, so product, code, tests, and vocabulary tell one story. |
 | [create-demo](skills/create-demo/SKILL.md) | Plans and creates internal demos: a focused story and the slides, docs, or posts to present it. |
@@ -25,7 +25,7 @@ Everything here is agent-agnostic. It should work in Claude Code, Codex, Grok Bu
 
 Each skill's `README.md` explains why it exists, the research behind it, and how to test changes. Agents never load it.
 
-`get-me-up-to-speed`, `next-fucking-level`, and `what-would-scott-do` are manual-only. Their descriptions say so for any agent, but a description is only a hint, so each also carries thin adapters that switch off automatic selection: `disable-model-invocation: true` in the `SKILL.md` frontmatter (Claude Code and Grok Build) and `agents/openai.yaml` with `allow_implicit_invocation: false` (Codex).
+`get-me-up-to-speed`, `next-fucking-level`, and `what-would-scott-do` are manual-only. Their descriptions say so for any agent, but a description is only a hint, so each also carries thin adapters that switch off automatic selection: `disable-model-invocation: true` in the `SKILL.md` frontmatter (Claude Code, Grok Build, and Antigravity) and `agents/openai.yaml` with `allow_implicit_invocation: false` (Codex).
 
 ## Other resources
 
@@ -45,4 +45,4 @@ npx skills add ScottKitchell/agents -g
 
 Add `--skill <skill-name>` to install a single skill, and run `npx skills update` to pull in later changes.
 
-To use the global instructions, symlink `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/GEMINI.md` (Antigravity) to `AGENTS.global.md`. Grok Build keeps global rules in its settings, so copy them there by hand.
+To use the global instructions, symlink `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/AGENTS.md` (Antigravity) to `AGENTS.global.md`. Grok Build's Terminal UI reads `~/.claude/CLAUDE.md` by default; its Agents Window keeps User Rules in its settings, so copy them there by hand.
