@@ -1,6 +1,6 @@
 # agent-docs
 
-One skill for writing and maintaining anything a coding agent reads: skills, `AGENTS.md`, rules, subagents, commands, and plugins. `SKILL.md` holds the rules shared by every doc type; `references/` holds the format details for each type and each harness (Claude Code, Codex, Grok Build).
+One skill for writing and maintaining anything a coding agent reads: skills, `AGENTS.md`, rules, subagents, commands, and plugins. `SKILL.md` holds the rules shared by every doc type; `references/` holds the format details for each type, written to work in Claude Code, Codex, Grok Build, Antigravity, Claude Cowork, and ChatGPT.
 
 ## Why it exists
 
@@ -15,6 +15,7 @@ Design choices, from research in November 2026:
 - Manual-only skills need three adapters, because Codex ignores `disable-model-invocation`.
 - Invocation follows whose call it is to run the skill, not whether it has side effects. Anthropic recommends manual-only for side-effecting skills. OpenAI's skill-creator keeps them discoverable and confirms before the change, because a hidden skill gets improvised around. This takes the middle ground.
 - Heavy, opinionated workflows get a third option, an opt-in gate: the skill stays automatic so plain requests find it, but its `SKILL.md` only decides whether to run the workflow and asks the user first. Manual-only hid these skills from the people who needed them, and plain automatic let them take over loosely related conversations.
+- Skill guidance is opinionated rather than tabulated per harness: one set of rules that works everywhere (portable frontmatter only, "the user's request" instead of `$ARGUMENTS`, key rules near the top, state in a file for long workflows), with harness specifics only where a behaviour can't be expressed portably, such as the manual-only adapters. Prompted by reviewing [sorrycc/skills](https://github.com/sorrycc/skills) `create-skill` (December 2026), which copies Claude Code's field list, and checked against each harness's docs and the Codex and Grok Build source. Codex reads only `name`, `description`, and `metadata.short-description`, substitutes no arguments, and drops a skill after the turn it was used in; only Claude Code runs `` !`cmd` ``. Branch-only guidance (invocation setup, scripts and saved data) sits in its own reference so creating or editing an ordinary skill loads only `skills.md`.
 - Turn enforceable rules and recurring mistakes into checks, then delete the prose, and confirm in with/without runs which references the agent actually opens. From a widely shared December 2026 prompt for auditing agent-facing text; its small-sample ablation design was left to `agent-evals`, whose intervals handle noise better.
 
 ## Iterating
