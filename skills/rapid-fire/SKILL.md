@@ -79,10 +79,24 @@ Record settled decisions succinctly with their rationale and any condition that 
 
 Defer means unresolved, not rejected. Keep deferred items visible in the final recap with any stated condition for revisiting them. Avoid reopening settled choices without new evidence or a user request.
 
+## Hand settled work to background workers
+
+When a settled decision leaves authorised work, hand that work to a background worker, such as a subagent, background task, or separate session, and move straight to the next decision. Don't wait for it to finish.
+
+A rapid-fire request authorises inspection and discussion. Settling a decision also authorises the local, reversible work the answer plainly approves, such as editing code or drafting a reply. Sending messages, posting review replies, merging, publishing, and fixing filtered-out items still need authority from the wider task or an explicit request. Don't re-request permission already given.
+
+- Dispatch only work that no unsettled decision could change. Hold dependent work until its prerequisites settle, then dispatch it as one task.
+- Write each brief for a worker that sees none of this conversation: the decision and its rationale, any conditions, source links, the files it owns, what done looks like, and how to verify it.
+- Give each set of files one worker. Send later work on the same files to that worker, or wait for it to finish.
+- Have workers return blockers and new choices as their result instead of asking the user.
+- At the next break between decisions, report each finished worker in one line, and queue any blocker or new choice it returned. Don't interrupt a discussion in progress.
+
+If background work isn't available, record the work as a next action and do it once the queue is finished.
+
 ## Finish and hand off
 
 If no human decisions remain after filtering, say so without manufacturing a question.
 
-When the queue is exhausted, ask once whether anything they're unsure about wasn't covered, and queue what that surfaces. When nothing remains or the user stops, recap the decisions made, any deferred items, and the resulting next actions. Keep the recap proportionate to the session.
+When the queue is exhausted, ask once whether anything they're unsure about wasn't covered, and queue what that surfaces. When nothing remains or the user stops, wait for running workers and check their results. Recap the decisions made, any deferred items, what each worker completed with its evidence, and what remains. Keep the recap proportionate to the session.
 
-Distinguish agreement on a direction from authority to execute it. A rapid-fire request authorises inspection and discussion; it does not by itself authorise sending messages, posting review replies, changing code (including filtered-out fixes), merging, or publishing. Continue execution when it is already authorised by the wider task, and otherwise leave a concrete hand-off. Do not re-request permission already given.
+Leave a concrete hand-off for any agreed work that wasn't authorised or didn't finish.
