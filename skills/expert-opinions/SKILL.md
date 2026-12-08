@@ -1,6 +1,7 @@
 ---
 name: expert-opinions
 description: Finds external evidence and practitioner experience that can change a decision. Use proactively when outside context could clarify a choice, surface a better option, or challenge a key assumption, including mid-task. For open-ended brainstorming, use creative-problem-solve.
+argument-hint: '[design, decision or assumption to check]'
 metadata:
   author: ScottKitchell
 ---

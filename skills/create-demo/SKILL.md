@@ -1,6 +1,7 @@
 ---
 name: create-demo
 description: Plan and create internal demos of work for colleagues, teams, or company audiences. Use for show-and-tells, project demos, recorded walkthroughs, and demo slides, documents, or posts. Gives a focused demo story and the collateral to present it. Not for sales pitches or status updates without a demonstration.
+argument-hint: '[work to demo and audience]'
 metadata:
   author: ScottKitchell
 ---

@@ -27,4 +27,4 @@ Set all three, because each harness honours a different one:
 
 3. A description ending "Use only when the user explicitly invokes this skill." for everything else.
 
-If the skill takes input, add `argument-hint` (such as `argument-hint: "[topic]"`) so the `/` menu shows what to type. Remove `disable-model-invocation` from copies uploaded to claude.ai or the Claude API, which reject it.
+Remove `disable-model-invocation` from copies uploaded to claude.ai or the Claude API, which reject it.

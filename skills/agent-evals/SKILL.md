@@ -1,6 +1,7 @@
 ---
 name: agent-evals
 description: Designs, runs, and maintains right-sized evals for agent skills, instruction files, prompts, subagents, and agentic workflows. Use when asked to eval, test, benchmark, or measure agent or LLM output, compare versions or models, build a grader or LLM judge, or check whether an agent or prompt change helps.
+argument-hint: '[skill, prompt, or agent change to evaluate]'
 metadata:
   author: ScottKitchell
 ---

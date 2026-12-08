@@ -1,6 +1,7 @@
 ---
 name: creative-problem-solve
 description: Find fresh, non-obvious solutions to any kind of problem. Use when someone is stuck, obvious solutions keep failing, or they ask to brainstorm, "think outside the box", "think differently", or "get creative". Not for routine execution or questions with a known answer.
+argument-hint: '[problem to solve]'
 metadata:
   author: ScottKitchell
 ---

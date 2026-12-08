@@ -34,6 +34,7 @@ metadata:
 - `name`: lowercase letters, digits, and single hyphens, at most 64 characters, matching the folder name.
 - `metadata.author`: the person or organisation that owns the skill, from the repository owner or git user name. Ask once if neither is clear.
 - `compatibility`: add it when the skill needs a CLI, package, network access, or OS.
+- `argument-hint`: add it when a user could invoke the skill by name with input, as a short bracketed placeholder for what to type, such as `argument-hint: '[topic or question]'`.
 - Add no other fields, except the invocation adapters below and `paths` to narrow an automatic skill to some files. Other harness-only fields (`model`, `allowed-tools`, `context`, `hooks`, `when_to_use`, named `arguments`) work in one or two harnesses and silently do nothing elsewhere.
 
 ## Invocation
@@ -82,4 +83,4 @@ The body loads only after the skill triggers, so start with the work. Skip intro
 ## Current docs
 
 - [Agent Skills specification](https://agentskills.io/specification)
-- [Claude Code](https://code.claude.com/docs/en/skills), [Codex and ChatGPT](https://developers.openai.com/codex/skills), [Grok Build](https://docs.grok.com/build/agents-window/skills), and [Antigravity](https://antigravity.google/docs/skills) skills
+- [Claude Code](https://code.claude.com/docs/en/skills), [Codex and ChatGPT](https://developers.openai.com/codex/skills), [Grok Build](https://docs.grok.com/build/agents-window/skills), [Antigravity](https://antigravity.google/docs/skills), and [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) skills

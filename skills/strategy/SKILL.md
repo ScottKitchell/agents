@@ -1,6 +1,7 @@
 ---
 name: strategy
 description: Develops and strengthens a company, team, or personal strategy with the user over many sessions, keeping a persistent record. Use for "how do we win", go-to-market, roadmaps, prioritisation, OKRs, career direction, or updating a strategy. Not for executing a chosen plan.
+argument-hint: '[company, team, or personal strategy question]'
 metadata:
   author: ScottKitchell
 ---

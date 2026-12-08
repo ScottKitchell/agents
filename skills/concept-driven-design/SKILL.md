@@ -1,6 +1,7 @@
 ---
 name: concept-driven-design
 description: Concept-Driven Design (CDD) keeps software organised around a small set of named concepts whose meaning holds, so product, code, tests, and vocabulary tell one story. Use whenever planning, designing, writing, refactoring, or reviewing code, architecture, data models, APIs, or product UI, including small changes and bug fixes.
+argument-hint: '[feature, change, or code to design or review]'
 metadata:
   author: ScottKitchell
 ---

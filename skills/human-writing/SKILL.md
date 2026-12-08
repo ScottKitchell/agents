@@ -1,6 +1,7 @@
 ---
 name: human-writing
 description: Make writing for people purposeful, clear, and natural. Use when drafting or revising messages, emails, docs, PR descriptions, tickets, summaries, review comments, product or marketing copy, or other human-facing writing. Not for code-only work, analysis without a writing deliverable, or verbatim transcription.
+argument-hint: '[text to write or revise]'
 metadata:
   author: ScottKitchell
 ---
