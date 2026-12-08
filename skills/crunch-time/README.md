@@ -1,6 +1,6 @@
-# rapid-fire
+# crunch-time
 
-Turns PR reviews, feedback, notes and threads into a short queue of decisions with recommendations, plus a set of actions. It asks for one batch approval for the actions and runs them in the background while the user works through the decisions.
+Clears tickets, tasks, PR reviews, feedback, notes and threads fast. It runs the clear actions in the background, after one batch approval, while the user works through only the decisions that need their judgement, each with a recommendation. Manual-only, so it runs only when invoked.
 
 ## Why it exists
 

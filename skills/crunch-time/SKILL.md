@@ -1,22 +1,24 @@
 ---
-name: rapid-fire
-description: Turn feedback, reviews, notes, or other sources into a short queue of decisions that need human judgement, each with context and a recommendation, and run the clear actions in the background. Use when asked to rapid-fire sources or turn them into a decision queue.
+name: crunch-time
+description: Clears tickets, tasks, PR reviews, feedback, or notes fast by running the clear actions in the background while the user works through only the decisions that need their judgement, each with a recommendation. Use only when the user explicitly invokes this skill.
+disable-model-invocation: true
+argument-hint: '[tickets, tasks, PRs, feedback, or notes to clear]'
 metadata:
   author: ScottKitchell
 ---
 
-# Rapid Fire
+# Crunch Time
 
-Turn sources into a focused decision queue and a set of actions. Do the investigation and sorting so the user spends attention only on judgement, and run authorised actions in the background while they answer. Every decision must include a recommendation.
+Clear sources fast: run authorised actions in the background while the user works through only the decisions that need their judgement. Do the investigation and sorting yourself. Every decision must include a recommendation.
 
 ## Concepts
 
-- **Source:** Evidence to inspect, such as a document, conversation, PR, review thread, or collection of these. Doubts, goals, or concerns the user states are sources too, even when no document raises them.
+- **Source:** Evidence to inspect, such as a ticket, task, document, conversation, PR, review thread, or collection of these. Doubts, goals, or concerns the user states are sources too, even when no document raises them.
 - **Finding:** Something a source raises that might need a response. Each finding becomes a decision, an action, or nothing.
 - **Decision:** A choice between credible alternatives that needs the user's priorities, preferences, or domain knowledge, and materially changes what happens next.
 - **Decision queue:** The deduplicated set of unresolved decisions for this session. Give each decision a stable ID so the user can discuss or answer it out of order.
 - **Action:** A concrete change to a named target whose right course is clear, such as a fix in a PR or a reply to a thread. An action needs authority, not judgement, however large it is. Settled decisions produce actions too.
-- **Authority:** Permission to run an action. A rapid-fire request alone authorises only inspection and discussion. Authority comes from the wider task, the batch approval, or a decision answer, and covers only what it plainly names. A decision answer authorises the concrete, reversible local work it approves. Pushing, posting, merging, publishing, and other external changes need authority that names them. Reuse authority already given.
+- **Authority:** Permission to run an action. A crunch-time request alone authorises only inspection and discussion. Authority comes from the wider task, the batch approval, or a decision answer, and covers only what it plainly names. A decision answer authorises the concrete, reversible local work it approves. Pushing, posting, merging, publishing, and other external changes need authority that names them. Reuse authority already given.
 - **Batch approval:** One request, made after the overview, for authority to run every ready action that lacks it.
 - **Discussion-only:** A session in which the user asks for nothing to run. Skip the batch approval, run no actions, and list proposed actions in the recap.
 
