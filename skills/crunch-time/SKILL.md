@@ -92,7 +92,7 @@ Defer means unresolved, not rejected. Keep deferred decisions visible in the fin
 
 ## Run actions
 
-Run each action in a background worker as soon as it is approved, and move on to the next decision without waiting for it.
+The user waits on everything you do between decisions, so hand every approved action to a background worker as soon as it is approved, however small: a one-line edit, a merge from base, a push, or a reply. Start the workers, then present the next decision in the same turn. Between decisions, only start or message workers and briefly check the results they return. This overrides general guidance to do small tasks yourself.
 
 - Hold an action that an unsettled decision could change. Group dependent actions once their prerequisites settle.
 - Write each brief for a worker with no conversation history: the action, the rationale and conditions that affect it, source links, the files it owns, and how to verify the result.

@@ -19,6 +19,7 @@ Design choices:
 ## Iterating
 
 - Try several PRs with clear fixes and genuine review decisions. Check that the batch approval is D1, uses the standard decision card, lists each action and target, accepts a subset, and that approved actions run while the next decision is presented. Repeat with only actions, with prior approval, and in discussion-only mode.
+- Approve small actions (a one-line edit, a merge from base, a push) alongside large ones, and answer a decision that settles a small change. Check that each goes to a worker and the next decision appears in the same turn, with no inline work in between. Harness guidance to do small tasks yourself pulls the other way, which is why the skill says the user is waiting.
 - Include a clear but external action, such as merging, and check it lands in the batch approval by name rather than as a decision card.
 - Mention a doubt that no source raises (for example, "I'm unsure the approach is right") and check that it reaches the queue.
 - Finish normally and check the recap cites verification evidence. Have a worker return a finding that needs judgement and check it reaches the queue at the next break. Repeat and cancel while a worker is running, then check that no new actions start and the recap reports partial changes.
