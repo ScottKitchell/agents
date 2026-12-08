@@ -9,7 +9,7 @@ metadata:
 
 # Crunch Time
 
-Clear sources fast: run authorised actions in the background while the user works through only the decisions that need their judgement. Do the investigation and sorting yourself. Every decision must include a recommendation.
+Clear sources fast: run approved actions in the background while the user works through only the decisions that need their judgement. Do the investigation and sorting yourself. Every decision must include a recommendation.
 
 ## Concepts
 
@@ -17,10 +17,10 @@ Clear sources fast: run authorised actions in the background while the user work
 - **Finding:** Something a source raises that might need a response. Each finding becomes a decision, an action, or nothing.
 - **Decision:** A choice between credible alternatives that needs the user's priorities, preferences, or domain knowledge, and materially changes what happens next.
 - **Decision queue:** The deduplicated set of unresolved decisions for this session. Give each decision a stable ID so the user can discuss or answer it out of order.
-- **Action:** A concrete change to a named target whose right course is clear, such as a fix in a PR or a reply to a thread. An action needs authority, not judgement, however large it is. Settled decisions produce actions too.
-- **Authority:** Permission to run an action. A crunch-time request alone authorises only inspection and discussion. Authority comes from the wider task, the batch approval, or a decision answer, and covers only what it plainly names. A decision answer authorises the concrete, reversible local work it approves. Pushing, posting, merging, publishing, and other external changes need authority that names them. Reuse authority already given.
-- **Batch approval:** One request, made after the overview, for authority to run every ready action that lacks it.
-- **Discussion-only:** A session in which the user asks for nothing to run. Skip the batch approval, run no actions, and list proposed actions in the recap.
+- **Action:** A concrete change to a named target whose right course is clear, such as a fix in a PR or a reply to a thread. An action needs approval, not judgement, however large it is. Settled decisions produce actions too.
+- **Approval:** Permission to run an action. A crunch-time request alone approves only inspection and discussion. Approval comes from the wider task, a batch approval, or a decision answer, and covers only what it plainly names. A decision answer approves the concrete, reversible local work it settles. Pushing, posting, merging, publishing, and other external changes need approval that names them. Reuse approval already given.
+- **Batch approval:** One decision covering every ready action that lacks approval at that point.
+- **Discussion-only:** A session in which the user asks for nothing to run. Skip batch approvals, run no actions, and list proposed actions in the recap.
 
 ## Inspect and classify
 
@@ -48,11 +48,11 @@ If useful, give one short sentence describing what was dropped.
 
 ## Present the queue
 
-Default to an overview followed by one decision at a time. If the user requests all questions at once, show the batch approval and all decision cards together with the same context and recommendations.
+Default to an overview followed by one decision at a time. If the user requests all questions at once, show all decision cards together with the same context and recommendations.
 
 Start with the decision count and a compact numbered overview using stable IDs and descriptive titles. For a large queue, group related titles for scanning without expanding every card.
 
-Immediately after the overview, make the batch approval if any ready action lacks authority. List each action with its target, such as the PR and the fix, and name any external change. Recommend approving the batch, and let the user approve all, a subset, or none. If there are no decisions, present the batch approval on its own.
+If any ready action lacks approval, make a batch approval the first decision, D1. Its context covers, for each action, the target, the change, why the course is clear, and whether it reaches outside the local workspace.
 
 Present decisions directly in chat, in ordinary prose and Markdown, so context, discussion, and follow-up questions stay together. Use a structured question interface only when the user prefers it and it keeps that context and room for discussion.
 
@@ -92,16 +92,16 @@ Defer means unresolved, not rejected. Keep deferred decisions visible in the fin
 
 ## Run actions
 
-Run each action in a background worker as soon as it has authority, and move on to the next decision without waiting for it.
+Run each action in a background worker as soon as it is approved, and move on to the next decision without waiting for it.
 
 - Hold an action that an unsettled decision could change. Group dependent actions once their prerequisites settle.
 - Write each brief for a worker with no conversation history: the action, the rationale and conditions that affect it, source links, the files it owns, and how to verify the result.
 - Give each set of files one worker. Send later actions on the same files to that worker, or wait for it to finish.
 - Have workers return their changes, verification evidence, and any new findings.
 
-Classify findings that surface later, from workers or from discussion, the same way as during inspection. At the next break between decisions, report completed actions briefly and add new decisions to the queue; do not interrupt a discussion in progress. Run new actions that already have authority, and list the rest in the recap.
+Classify findings that surface later, from workers or from discussion, the same way as during inspection. At the next break between decisions, report completed actions briefly and add new decisions to the queue; do not interrupt a discussion in progress. Run new actions that are already approved, and queue a batch approval for the rest.
 
-If background workers aren't available, run authorised actions at normal finish.
+If background workers aren't available, run approved actions at normal finish.
 
 ## Finish and hand off
 
