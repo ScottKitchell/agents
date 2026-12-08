@@ -1,24 +1,25 @@
 # rapid-fire
 
-Turns sources (PR reviews, feedback, notes, threads) into a short queue of decisions that genuinely need human judgement, each with context and a recommendation, then works through them with the user one at a time.
+Turns PR reviews, feedback, notes and threads into a short queue of decisions with recommendations, plus a set of actions. It asks for one batch approval for the actions and runs them in the background while the user works through the decisions.
 
 ## Why it exists
 
-Agents either ask the user about everything or decide everything themselves. Reviews and feedback mix routine fixes, settled questions, and duplicates with a few real trade-offs. This skill does the investigation and filtering so the user spends attention only on judgement calls, and never gets a question without a recommendation.
+Agents either ask the user about everything or decide everything themselves. Reviews and feedback mix clear fixes, settled questions, and duplicates with a few real trade-offs. This skill does the investigation and sorting so the user spends attention only on decisions, never gets a question without a recommendation, and doesn't wait for the work between questions.
 
 Design choices:
 
-- **Filter hard.** Anything with a clear fix, a policy answer, or a resolution already in the source stays out of the queue.
+- **Decisions and actions are separate concepts.** Every finding becomes a decision (credible alternatives, needs judgement), an action (clear course, needs only authority), or nothing. Separating judgement from authority means a large but obvious change, such as a merge, never masquerades as a decision.
 - **Stable IDs**, so the user can answer out of order or in bundles.
-- **Overview, then one decision at a time**, with an all-at-once view on request. One-at-a-time keeps discussion attached to each decision. Practitioner advice favours batching similar routine choices to cut switching cost; the overview groups related titles for that reason. No controlled evidence favours either, so this is a preference to revisit from real use.
-- **The user's head is a source.** Doubts they state, constraints revealed in their answers, and one closing "anything not covered?" can all add decisions. This borrows the elicitation strength of Matt Pocock's `grill-me` without its exhaustive interview.
+- **Overview, then one decision at a time**, with an all-at-once view on request. One-at-a-time keeps discussion attached to each decision. Practitioner advice favours batching similar routine choices to cut switching cost, which is why actions share one batch approval and the overview groups related titles. No controlled evidence favours either presentation, so this is a preference to revisit from real use.
+- **The user's head is a source.** Doubts they state, constraints revealed in their answers, and one closing "anything missed?" can all add decisions. The closing question is asked even when inspection found no decisions, since the user's doubts may then be the only ones. This borrows the elicitation strength of Matt Pocock's `grill-me` without its exhaustive interview.
 - **Approvable recommendations.** Modelled on the **completed staff work** doctrine: each recommendation should be specific enough to approve as written.
-- **Answers become background work.** Once a decision settles, its local work goes to a background worker so the next question comes straight away. Cognition's [Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) shows parallel workers clash when they lack upstream decisions, and Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) finds parallelism suits independent work, not heavily dependent work. So briefs carry the decision and rationale, dependent work waits for its prerequisites, and each set of files has one owner (the partitioning advice in Claude Code's [agent docs](https://code.claude.com/docs/en/agents)). Workers report blockers as queue items between decisions rather than interrupting.
-- **Local work only.** Answering a decision authorises reversible local work such as edits and drafts. Posting replies, merging, or publishing still needs explicit authority.
+- **Actions run in background workers.** Cognition's [Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) shows parallel workers clash when they lack upstream decisions, and Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) finds parallelism suits independent work, not heavily dependent work. So briefs carry the rationale and conditions, an action waits while an unsettled decision could change it, and each set of files has one worker (the partitioning advice in Claude Code's [agent docs](https://code.claude.com/docs/en/agents)). Workers return new findings, which are classified like any other, so nothing interrupts a discussion.
+- **Authority is explicit.** It comes from the wider task, the batch approval, or a decision answer, and covers only what it names. External changes such as pushing, posting, or merging must be named. Discussion-only sessions run nothing and list proposed actions in the recap.
 
 ## Iterating
 
-- Test on a real PR with a mix of trivial and genuine review comments. Check the trivial ones are filtered out and each queued card stands on its own without opening the source.
+- Try several PRs with clear fixes and genuine review decisions. Check that the batch approval after the overview lists each action and target, accepts a subset, and that approved actions run while the next decision is presented. Repeat with only actions, with prior authority, and in discussion-only mode.
+- Include a clear but external action, such as merging, and check it lands in the batch approval by name rather than as a decision card.
 - Mention a doubt that no source raises (for example, "I'm unsure the approach is right") and check that it reaches the queue.
-- Settle a decision that needs a code change and check the next question arrives before that change finishes, the worker doesn't touch files another worker owns, and the final recap reports its result.
-- Check that a source with no real decisions gets "nothing needs you" rather than a manufactured question.
+- Finish normally and check the recap cites verification evidence. Have a worker return a finding that needs judgement and check it reaches the queue at the next break. Repeat and cancel while a worker is running, then check that no new actions start and the recap reports partial changes.
+- Check that a source with neither decisions nor actions gets a short summary and the "anything missed?" question, not a manufactured decision.
