@@ -14,6 +14,8 @@ Test feasibility against where you are now. If the goals have to change, explain
 
 Gather the conditions of where you are now that matter: assets and advantages, capabilities and weaknesses, commitments, resources, limits, incentives, and external conditions. Skip exhaustive inventories and generic SWOT.
 
+Name the job the people you serve are trying to get done, and the alternatives they could hire for it instead: direct rivals, substitutes, workarounds, and doing nothing. Doing nothing is often the strongest, because it is free and habit and fear of change favour it. Record the alternatives that matter as conditions of where you are now.
+
 Write the diagnosis: what blocks progress, and which constraint or opportunity offers the most leverage. Mark each decision-critical condition as told, sourced, assumed, or unknown, give sources or reasons, and turn those that would change the plan if false into assumptions. Don't wait for complete information.
 
 ## Solutions
@@ -21,6 +23,8 @@ Write the diagnosis: what blocks progress, and which constraint or opportunity o
 Work back from each goal. Ask what would need to be true immediately before it, and keep working back towards where you are now, naming the solutions that could create each situation and why they should work. Add a milestone only where it makes the remaining challenge more tractable. The same goal at a smaller number doesn't.
 
 Gather candidates from the ideas for this goal, the playbook library, and your own research, then add materially different solutions, including different ways to remove the central constraint or exploit an advantage. Stop when new options no longer change the choice. Don't present the options as exhaustive.
+
+Against competing alternatives, aim your strengths at the weaknesses they would find hardest to fix. Every strength casts a shadow weakness: a large rival's scale brings slowness and one-size-fits-all products, and doing nothing's ease brings the growing cost of the problem. A shadow weakness is the most durable target, because fixing it means giving up the strength (counter-positioning).
 
 Make dependencies explicit. Solutions that must all happen are linked with `with`, possibly running in parallel. Solutions between the same two situations are alternatives. Don't force a sequence onto parallel work. Expose shared prerequisites, competition for resources, and solutions that close off others.
 
@@ -30,7 +34,7 @@ Start from actual capabilities and resources. For each material solution, test t
 
 Separate what we control (solutions) from what we don't (outcomes and external events). Add a risk only when it changes what we would do.
 
-When outcomes depend on other actors, consider their objectives, incentives, alternatives, and ability to act, their plausible responses to our move, and our response to theirs. Look for cooperation as well as conflict. Test several plausible behaviours rather than predicting one.
+When outcomes depend on other actors, consider their objectives, incentives, alternatives, and ability to act, their plausible responses to our move, and our response to theirs. Look for cooperation as well as conflict. Test several plausible behaviours rather than predicting one. For a solution aimed at an alternative's weakness, ask whether they could fix it without giving up something they value. If they could, treat the advantage as temporary. Find the shadows of your own strengths too, since that's where others will aim.
 
 For critical uncertainty, choose between researching, asking, running a bounded experiment, keeping an option open, or accepting the risk. Prefer evidence that discriminates between solutions and arrives before the decision becomes irreversible. An unsupported probability or weighted score adds no rigour.
 

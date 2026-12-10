@@ -40,7 +40,7 @@ You build the strategy as seven components, in any order the conversation needs.
 | Component | Strong when |
 | --- | --- |
 | Goals | Checkable, with a horizon, owner, and non-goals; don't presuppose a solution |
-| Diagnosis | Describes where you are now, names the real obstacle and the leverage point, separates causes from symptoms |
+| Diagnosis | Describes where you are now, including the alternatives people would choose instead, names the real obstacle and the leverage point, separates causes from symptoms |
 | Solutions | Materially different solutions for each goal, with milestones, mechanisms, and dependencies |
 | Stress test | Solutions, failure modes, risks, and other actors' responses tested from actual capabilities |
 | Choice | An approach that says no to things, a chosen plan, and why the alternatives lose |
@@ -104,6 +104,7 @@ Develop the component with the user: bring a finding, a draft, or a challenge an
 - **Pre-mortem.** It's the horizon date and the strategy has failed. Ask the user why, then deal with the most plausible causes.
 - **Outside view.** Find base rates for how often similar attempts succeed, what they cost, and how long they take. Compare them with the user's estimate.
 - **Steelman.** Make the best case for the rejected solution, and for the strongest response from a competitor or other actor.
+- **Find the shadow.** Name a strength of a competing alternative, or of your own position, and the weakness it creates. Ask whether that weakness could be fixed without losing the strength.
 - **Force the trade-off.** Ask what gets less, what you're not doing, and who loses. A strategy that refuses nothing is not a strategy.
 - **Name the uncomfortable truth.** Ask directly about what the strategy avoids, such as a weak capability, an unattractive market, a preference dressed as analysis, or a constraint nobody wants to own.
 
