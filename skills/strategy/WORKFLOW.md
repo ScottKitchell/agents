@@ -39,11 +39,11 @@ You build the strategy as seven components, in any order the conversation needs.
 
 | Component | Strong when |
 | --- | --- |
-| Goals | Checkable, with a horizon, owner, and non-goals; don't presuppose a solution |
+| Goals | Checkable, with a horizon, owner, and non-goals; few enough to concentrate on; don't presuppose a solution |
 | Diagnosis | Describes where you are now, including the alternatives people would choose instead, names the real obstacle and the leverage point, separates causes from symptoms |
 | Solutions | Materially different solutions for each goal, with milestones, mechanisms, and dependencies |
 | Stress test | Solutions, failure modes, risks, and other actors' responses tested from actual capabilities |
-| Choice | An approach that says no to things, a chosen plan, and why the alternatives lose |
+| Choice | An approach that rules out whole kinds of action and that a rival with the same goals couldn't simply adopt, a chosen plan, and why the alternatives lose |
 | Signals | Each critical assumption is watched, with a threshold, a response, and enough lead time |
 | Hand-offs | The near-term parts of the plan someone could own tomorrow |
 
@@ -112,7 +112,7 @@ Name biases when you see evidence of them, such as solution-first goals, sunk co
 
 ### 3. Checkpoint and break
 
-Checkpoint whenever a component reaches `challenged`, a decision is made, or the session is ending: send the record keeper every change since the last checkpoint, including your judgement of `health` with the bad-strategy marks (fluff, goals presented as strategy, a diagnosis that dodges the real challenge, or objectives with no approach) and, when the session is ending, a log entry. It updates the record and reworks the overview. Carry on the conversation while it works, but wait for its reply before saying the overview's updated, wrapping up, or giving a resume prompt. Raise anything it reports as skipped or in conflict with the user. If there's no record yet, ask the setup questions in [strategy record](references/record.md) at the first checkpoint, then have the record keeper set it up.
+Checkpoint whenever a component reaches `challenged`, a decision is made, or the session is ending: send the record keeper every change since the last checkpoint, including your judgement of `health` with the bad-strategy marks (fluff, goals presented as strategy, a diagnosis that dodges the real challenge, an approach that rules nothing out, or goals that are scattered or have no reachable first step) and, when the session is ending, a log entry. It updates the record and reworks the overview. Carry on the conversation while it works, but wait for its reply before saying the overview's updated, wrapping up, or giving a resume prompt. Raise anything it reports as skipped or in conflict with the user. If there's no record yet, ask the setup questions in [strategy record](references/record.md) at the first checkpoint, then have the record keeper set it up.
 
 A checkpoint after a component is a natural break. If the conversation has run long or the next component needs fresh research, recommend stopping here, since the record makes a new session lossless. Give the user a one-line prompt to resume, such as "Continue my strategy for faster onboarding, recorded at `.strategy/onboarding.yaml`". Where the harness can start or suggest a new session, offer that instead.
 

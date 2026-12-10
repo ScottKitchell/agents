@@ -10,6 +10,8 @@ Challenge goals that presuppose a solution. "A partner programme exists" may rea
 
 Test feasibility against where you are now. If the goals have to change, explain why and record the decision. Don't quietly lower the bar.
 
+Concentrate. A long list of goals spreads effort until none gets enough, so keep the `achieve` goals to the few the plan can fund, and name the rest as non-goals.
+
 ## Diagnosis
 
 Gather the conditions of where you are now that matter: assets and advantages, capabilities and weaknesses, commitments, resources, limits, incentives, and external conditions. Skip exhaustive inventories and generic SWOT.
@@ -20,9 +22,11 @@ Write the diagnosis: what blocks progress, and which constraint or opportunity o
 
 ## Solutions
 
-Work back from each goal. Ask what would need to be true immediately before it, and keep working back towards where you are now, naming the solutions that could create each situation and why they should work. Add a milestone only where it makes the remaining challenge more tractable. The same goal at a smaller number doesn't.
+Work back from each goal. Ask what would need to be true immediately before it, and keep working back towards where you are now, naming the solutions that could create each situation and why they should work. Add a milestone only where it makes the remaining challenge more tractable. The same goal at a smaller number doesn't. Make the first milestone close enough to reach soon, with an owner and a way to tell it's done. A goal with no reachable first step is blue-sky, so keep working back until it has one.
 
 Gather candidates from the ideas for this goal, the playbook library, and your own research, then add materially different solutions, including different ways to remove the central constraint or exploit an advantage. Stop when new options no longer change the choice. Don't present the options as exhaustive.
+
+Look for leverage: a pivot point where concentrated effort makes the rest easier, or a change in technology, regulation, or customer behaviour that others haven't yet acted on.
 
 Against competing alternatives, aim your strengths at the weaknesses they would find hardest to fix. Every strength casts a shadow weakness: a large rival's scale brings slowness and one-size-fits-all products, and doing nothing's ease brings the growing cost of the problem. A shadow weakness is the most durable target, because fixing it means giving up the strength (counter-positioning).
 
@@ -36,11 +40,11 @@ Separate what we control (solutions) from what we don't (outcomes and external e
 
 When outcomes depend on other actors, consider their objectives, incentives, alternatives, and ability to act, their plausible responses to our move, and our response to theirs. Look for cooperation as well as conflict. Test several plausible behaviours rather than predicting one. For a solution aimed at an alternative's weakness, ask whether they could fix it without giving up something they value. If they could, treat the advantage as temporary. Find the shadows of your own strengths too, since that's where others will aim.
 
-For critical uncertainty, choose between researching, asking, running a bounded experiment, keeping an option open, or accepting the risk. Prefer evidence that discriminates between solutions and arrives before the decision becomes irreversible. An unsupported probability or weighted score adds no rigour.
+For critical uncertainty, choose between researching, asking, running a bounded experiment, keeping an option open, or accepting the risk. Prefer evidence that discriminates between solutions and arrives before the decision becomes irreversible. An unsupported probability or weighted score adds no rigour. Weigh evidence by what people did over what they said: a payment, regular use, or a commitment of time or reputation counts for far more than praise, a signup, or "I'd use that".
 
 ## Choice
 
-Propose an approach and the plan that fits it. Compare candidate solutions on leverage against the diagnosed constraint, reversibility, cost of delay, learning value, and fit with capacity. Explain why credible alternatives lose under the actual conditions, which trade-offs are accepted, and what will get no effort. Keeping options open is not the same as committing to every option.
+Propose an approach and the plan that fits it. Test the approach: it should rule out whole kinds of action, and a rival with the same goals should be unable or unwilling to adopt it unchanged. If either fails it's a platitude, so keep adding what you won't do until it bites. Compare candidate solutions on leverage against the diagnosed constraint, reversibility, cost of delay, learning value, and fit with capacity. Explain why credible alternatives lose under the actual conditions, which trade-offs are accepted, and what will get no effort. Keeping options open is not the same as committing to every option.
 
 Check that the plan joins up from where you are now to every `achieve` goal, that its solutions reinforce one another, and that they don't spend the same person's time or budget twice. A new capability can be part of the plan, but don't assume it already exists.
 

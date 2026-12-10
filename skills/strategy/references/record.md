@@ -202,7 +202,7 @@ health:
   choice: absent
   signals: absent
   handoffs: absent
-  bad_strategy_marks: []    # fluff, goal-as-strategy, dodged challenge, no approach
+  bad_strategy_marks: []    # fluff, goal-as-strategy, dodged challenge, no approach (or one that rules nothing out), scattered goals (or no reachable first step)
   weakest_link: diagnosis
   why: ""
 

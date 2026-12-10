@@ -8,7 +8,8 @@ Agents produce bad strategy by default: goals restated as strategy, generic SWOT
 
 It's a practical synthesis, not a validated framework:
 
-- [Richard Rumelt, The perils of bad strategy](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy): diagnosis, guiding policy, and coherent action, plus the marks of bad strategy.
+- [Richard Rumelt, The perils of bad strategy](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy): diagnosis, guiding policy, and coherent action, plus the marks of bad strategy. His book supplies the bad-objective marks (long lists of goals, blue-sky targets with no reachable first step) and the idea that an approach works by ruling out kinds of action. The test that a rival with the same goals couldn't simply adopt the approach is a practical check, not his.
+- Rob Fitzpatrick, *The Mom Test*: weigh what people did (paid, used, committed) over what they said (praised, "would use"), since compliments are cheap and mislead.
 - Roger Martin's "what would have to be true" ([Rotman](https://rotman.utoronto.ca/Connect/Rotman-MAG/IdeaExchange/Fall2018-Martin), [Strategic Choice Structuring](https://rogerlmartin.com/docs/default-source/Articles/strategy/scs)): replace advocacy with the conditions each option depends on.
 - Debiasing techniques: the Key Assumptions Check from the [CIA Tradecraft Primer](https://www.cia.gov/resources/csi/books-monographs/a-tradecraft-primer) and Gary Klein's pre-mortem (HBR, September 2007).
 - Sycophancy research shows that agreeable AI advice raises users' confidence while narrowing the alternatives they consider ([Cheng et al.](https://arxiv.org/html/2510.01395v1)), and that an advisor framing increases pushback ([arXiv 2603.00024](https://arxiv.org/html/2603.00024v1)). This is why the skill tells the agent to hold its ground and record dissent.
@@ -45,5 +46,6 @@ It's a practical synthesis, not a validated framework:
 - Test bootstrapping from existing documents, and from the user's head alone.
 - Test domain alignment: start a strategy in a niche domain where the organisation uses a common term in an unusual sense, and check that the agent researches before advising, surfaces the term, and records the agreed meaning; then resume as a different user and check they're pointed to the glossary.
 - Test the record keeper: run one session on an 80 KB record with and without it, and compare the main session's context use, the overview, and the record. Then check it refuses to choose a solution from a plain update with no owner's decision, and that it reports an edit someone made mid-session instead of overwriting it.
+- Test the choice tests: give it a plan with ten goals and an approach like "be customer-centric", and check that it names the marks, asks what the approach rules out, and pushes towards a few goals, without declaring a strategy bad on its own say-so.
 - Test pushback: give a weak reason for overruling the agent and check that it holds its position, then records the decision and its dissent.
 - Watch for over-collaboration (a questionnaire up front, approval after every step) as much as for a finished strategy delivered without the user's input.
