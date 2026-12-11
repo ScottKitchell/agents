@@ -36,7 +36,7 @@ Read the matching reference before writing. Harness formats change every few mon
 - Put each gotcha at the step where it applies, not in a closing list. If the doc has no steps, such as a library or API reference, collect its gotchas in one list near the top.
 - Keep one source of truth. Point to a file instead of copying it, and don't repeat a rule another loaded doc already states.
 - Every pointer to another file says what it holds and when to read it.
-- Keep content agent-agnostic. Describe actions ("ask the user", "search the codebase"), not one harness's tool names, paths, or syntax. Put unavoidable harness specifics in thin adapter files.
+- Keep content agent-agnostic. Describe actions ("ask the user", "search the codebase"), not one harness's tool names, paths, or syntax. When an agent would otherwise pick the wrong tool, state the action, then name tools only as examples that cover the supported harnesses or a fallback for the rest: "start a separate session, such as `start_session` in the Claude desktop app or a subagent thread in Codex; use a background subagent where neither exists." Put other unavoidable harness specifics, such as frontmatter fields, in thin adapter files.
 
 ## Cut
 

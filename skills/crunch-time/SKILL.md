@@ -92,7 +92,9 @@ Defer means unresolved, not rejected. Keep deferred decisions visible in the fin
 
 ## Run actions
 
-The user waits on everything you do between decisions, so hand every approved action to a background worker as soon as it is ready, however small: a one-line edit, a merge from base, a push, or a reply. Start the workers and move on without waiting for them. Between decisions, only start or message workers and briefly check the results they return. This overrides general guidance to do small tasks yourself. Prefer workers the user can open and steer, such as separate sessions or visible threads, and fall back to subagents.
+The user waits on everything you do between decisions, so hand every approved action to a background worker as soon as it is ready, however small: a one-line edit, a merge from base, a push, or a reply. Start the workers and move on without waiting for them. Between decisions, only start or message workers and briefly check the results they return. This overrides general guidance to do small tasks yourself.
+
+Invoking this skill is the user's request for each worker to run as its own session or thread they can open and steer. Start workers with a tool that opens one, such as `start_session` in the Claude desktop app or a subagent thread in Codex. These tools are often not loaded until you search for them, so search before starting the first worker. Use background subagents only when no such tool exists, and say so once in the batch approval.
 
 - Hold an action that an unsettled decision could change. Run actions in parallel only when their prerequisites are met and their changes are independent.
 - Assign workers by the targets they change. For code, default to one worker and one worktree per PR. Send later actions on a target to its worker, or wait for that worker to finish before reassigning the target.
