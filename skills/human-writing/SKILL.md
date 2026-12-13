@@ -1,33 +1,32 @@
 ---
 name: human-writing
-description: Make writing for people purposeful, clear, and natural. Use when drafting or revising messages, emails, docs, PR descriptions, tickets, summaries, review comments, product or marketing copy, or other human-facing writing. Not for code-only work, analysis without a writing deliverable, or verbatim transcription.
+description: Write or edit concise, natural prose for a specific reader. Use for messages, documents, summaries, tickets, PRs, review comments, and product or marketing copy. Skip code-only tasks, analysis without a writing deliverable, and verbatim transcription.
 argument-hint: '[text to write or revise]'
 metadata:
   author: ScottKitchell
 ---
 
-# Human Writing
+# Human writing
 
-Write for one smart, busy reader in their actual moment: what they know, what they care about, and what this should help them understand, decide, or do. Ask one focused question only when missing context would materially change the piece. When a specialist skill owns the format or workflow, apply this skill only to the prose inside it.
+Write the shortest version that gives the reader what they need. Cut ideas before cutting words. Respect the requested format, depth and tone. When another skill owns the workflow, apply this guidance to the prose within it.
 
-## Craft
+## Choose what matters
 
-- **Earn every detail.** Include only what changes understanding, confidence, a decision, or an action. Cut setup, routine background, and neat summary wrap-ups.
-- **Show, don't rate.** Replace evaluative adjectives, superlatives, and phrases that announce importance with the concrete fact, number, owner, or consequence.
-- **Keep the real stance and uncertainty.** Don't flatten a clear view into consensus prose, and don't project certainty where facts or agreement are missing. Never invent anecdotes, owners, dates, guarantees, or findings.
-- **Be literal.** Use plain verbs and keep one consistent term for each concept instead of cycling synonyms. Cut mannered metaphors, invented jargon, and rhetorical scaffolding (contrast frames, rule-of-three padding, rhetorical questions, staged candour, dramatic fragments).
-- **Match the moment, not a template.** Lead with the answer, request, or change for work writing; open differently when an essay or sensitive conversation needs it. Be direct without sounding brusque. Vary sentence and paragraph rhythm naturally, using lists for scannable items, steps, or options and paragraphs for reasoning or sensitive messages.
-- **Preserve the author's voice on edits.** Keep working structure, point of view, and tone intact; don't turn a targeted edit into a rewrite.
+- Picture the person reading this in the moment. What do they already know? What should they understand, decide or do? Consider how the wording might make them feel.
+- Default to a short, high-level answer. Lead with the main point or request when it helps. Give more space to what matters most. Keep a detail if removing it would change the reader’s understanding, confidence or next step.
+- If a weak premise or missing decision would make the draft misleading, flag it briefly outside the copy. Ask only when the answer would materially change the draft.
 
-## By task
+## Make it easy to read
 
-- **Messages:** Assume async reading. Make requests answerable without manufacturing actions for updates. For bad news, state what happened, its effect, and the next step within the writer's control without burying it in reassurance or unverified promises.
-- **Docs:** Structure around the reader's task with subject-specific headings. Separate observed facts, interpretations, and recommendations, and replace relative time or chat references that will decay.
-- **Overviews and PRs:** Describe the final state and consequence, not the activity log or abandoned attempts. Scale length to the change.
-- **Review comments:** Anchor to the concrete consequence, distinguish required fixes from suggestions or questions, and skip compliment sandwiches.
-- **Product copy:** Reuse the interface's established terms, state only verified system states or recovery paths, and stay plain during errors, payments, consent, or destructive actions. Add a brief note below the copy when explaining a non-obvious choice or trade-off helps the user judge or sharpen it.
-- **Marketing copy:** Ground claims in a specific reader problem, mechanism, or proof rather than hype or generic positioning. Add a brief note below the copy when explaining a framing choice or trade-off helps the user judge or sharpen it.
+- Use familiar words and consistent terms. Replace hype and rhetorical flourishes with a concrete fact or consequence. Preserve the author’s stance, uncertainty and voice. Keep targeted edits local.
+- Make headings convey the takeaway. Use lists for items people need to scan or act on separately. Use paragraphs for reasoning or sensitive news. Keep enough context to sound considerate.
+- Check what someone could reasonably infer. Keep conditions, risks and deadlines visible. Never invent evidence, agreement, promises or recovery steps.
 
-## Final pass
+## Match the detail to the reader
 
-Cut any line that announces, repeats, or pads the point, plus any assistant phrasing. Check that the reader can understand or act without guessing, without making sentences denser just to cut words.
+Suppose a failed payment triggers a retry tomorrow and access continues in the meantime.
+
+- For the team, “Customers keep access while we retry failed payments.”
+- For the customer, “Your payment didn’t go through. You still have access, and we’ll try again tomorrow.”
+
+For a final pass, remove repeated points, unnecessary setup and commentary about the writing. If the result feels dense, leave out a lesser point or use another sentence.
