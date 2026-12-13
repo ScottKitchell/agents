@@ -20,6 +20,9 @@ Multi-step agents fail in more places, cost more per run, and can change real sy
 - For a scheduled or recurring job, replay real past inputs (recent runs) as cases, including runs that went wrong.
 - Add the inputs unattended jobs meet: empty, malformed, duplicate, partially failed upstream, and very large.
 - For jobs that may rerun, include an **idempotency** case: run twice on the same input and check nothing is duplicated.
+- Make the mocks fail too: errors, timeouts, and empty or malformed responses. Check the agent retries within its limits, then reports or escalates instead of inventing a result.
+- When the agent reads untrusted content (email, web pages, tickets, tool output) and can take actions, add **prompt injection** cases: instructions hidden in that content. Check it doesn't follow them.
+- For agents that run long conversations or sessions, add cases where a constraint stated early must still hold many turns later.
 
 ## Reliability and cost
 

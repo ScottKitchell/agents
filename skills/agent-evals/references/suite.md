@@ -56,7 +56,7 @@ Append one JSON line per case × arm × trial × check:
 {"run": "2026-12-01-v2", "case": "partial-refund-amount", "arm": "target", "trial": 1, "mode": "wrong-amount", "pass": false, "evidence": "Refunded $120; request was $40.", "tokens": 18400, "seconds": 41, "cost_usd": 0.09, "model": "<exact id>"}
 ```
 
-A case passes a trial only if every check passes. Pass rate is the share of case trials that pass. For consistency-critical targets, also report **pass^k**: the share of cases that pass every one of k trials.
+A case passes a trial only if every check passes. Pass rate is the share of case trials that pass. For consistency-critical targets, also report **pass^k**: the share of cases that pass every one of k trials. When one success in k is enough, such as a person choosing among several attempts, report **pass@k** instead: the share of cases that pass at least one trial.
 
 ## Report template
 

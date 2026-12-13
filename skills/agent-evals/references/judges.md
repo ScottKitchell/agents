@@ -13,7 +13,7 @@ Split the labels: a few for the judge's examples, about half for iterating on th
 
 - **One failure mode, binary verdict.** PASS, FAIL, or UNKNOWN. Treat UNKNOWN as a fail and route it to a human.
 - **Same context the human had:** the input, the output, and any reference material or tool results the owner used to judge. A judge without the source facts can't check accuracy.
-- **Precise definitions:** what counts as a fail, what doesn't, and how to treat the borderline cases the owner has already ruled on.
+- **Precise definitions:** what counts as a fail, what doesn't, and how to treat the borderline cases the owner has already ruled on. Judges favour long, confident outputs, so state that length and tone aren't evidence, and include a long, confident fail among the examples when the owner has one.
 - **Labelled examples** from the owner's critiques, including at least one borderline pass and one borderline fail.
 - **Evidence first:** require the judge to quote the relevant part of the output, then reason, then give the verdict.
 - **Blind:** the judge never sees which arm or version produced the output. For pairwise comparison, run both orders and count only verdicts that agree.
