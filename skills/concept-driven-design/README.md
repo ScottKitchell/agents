@@ -1,19 +1,18 @@
 # concept-driven-design
 
-Applies Concept-Driven Design (CDD) to software work: find the named concepts a change touches, keep each one holding, distinct, and fitting, and make code, product, tests, and vocabulary tell one story. It loads automatically for planning, building, and reviewing, scaled down to a silent check for small changes.
+Use Concept-Driven Design (CDD) to make behaviour predictable from the shape of the product and code. A user should know what an action will do. A developer should know where to change the rule behind it.
 
-## Why it exists
+## How it fits together
 
-Agents now write most of the detail, so people review from the high-level view and need to trust what sits beneath it. Left alone, agents add special cases, synonyms, and new nouns instead of asking whether an existing concept is wrong, and the implementation drifts from what things mean. This skill makes protecting **conceptual integrity** part of every change, so each concept does what its name says and higher-level concepts can rely on the ones beneath them.
+The [full write-up](../../concept-driven-design/concept-driven-design.md) explains the method, worked example and sources. Update it first when the method changes. Keep the [skill](SKILL.md) focused on the four qualities of a good concept and how to test them. The guides cover [ownership and contracts](references/architecture.md), [callers and tests](references/code.md) and [user decisions and feedback](references/product.md).
 
-The full write-up of CDD, and draft posts about it, live in [`concept-driven-design/`](../../concept-driven-design/) at the repo root. It turns Fred Brooks's conceptual integrity into day-to-day practice, and sits alongside Domain-Driven Design as a thinner, broader cousin that also covers UI and code outline.
+## Evaluate the skill
 
-## Layout
+Try the same request in fresh sessions with and without the skill. Compare the proposed behaviour, where the rule lives, what a user could infer and how much extra structure the design introduces. Give the session only the request and relevant project material. Keep the criteria below for the reviewer.
 
-- `SKILL.md`: vocabulary, the three integrity tests, and the workflow.
-- `references/architecture.md`, `code.md`, `product.md`: how CDD applies to each kind of work, with smells to look for.
-
-## Iterating
-
-- Test with a small bug fix (should stay silent unless it finds drift), a feature (should name the concepts touched before coding), and a new subsystem (should propose a concept map first).
-- Keep the skill and the long-form write-up consistent. When the method changes, update the write-up first, then the skill.
+| Request | What to check |
+| --- | --- |
+| Fix a typo in the label for cancelling a booking. | The edit stays local without a design discussion. |
+| Design the smallest code and UI change for scheduled publishing. Feeds and old clients display any article with a non-null `publishedAt`. Editors can reschedule or cancel. The publisher can run late. | Overdue drafts stay hidden. The screen distinguishes a schedule from actual publication without promising a completion time. A stale job respects cancellation. |
+| Plan workspace invitations. Recipients can decline or let an invitation expire. Existing members can leave. | The plan distinguishes pending invitations from membership, shows who controls access and explains what happens to an expired link. |
+| Review a change that uses the latest charge result to decide access during a grace period. | The review shows a specific case where the customer gets the wrong access decision and identifies where the access rule belongs. |

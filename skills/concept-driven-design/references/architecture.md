@@ -1,50 +1,23 @@
 # CDD for Architecture and Planning
 
-Architecture is the model at system scale. Boundaries between modules, services, stores, and contracts should follow concept boundaries.
+Open a plan with the behaviour the system must support. Identify which part of the system makes each decision, what information it needs and what existing callers can rely on. Then choose the implementation.
 
-## Plans
+## Decide where each rule belongs
 
-Open a tech plan with the model, then the mechanism:
+Trace one operation across boundaries. If several callers reconstruct the same decision from raw fields, put that decision behind the interface of the concept that owns it.
 
-```markdown
-## Concepts
-- **Subscription**: a customer's ongoing agreement to a Plan. Owns status and renewal. Does not own payment collection.
-- **PaymentAttempt**: one try to collect payment for a Subscription. Can fail without ending it.
+For example, the payment system reports whether a charge succeeded. The subscription determines whether access continues during retries. Both the access check and the account page need that decision. Neither should interpret payment error codes.
 
-## Model changes
-- New: PaymentAttempt
-- Redefined: Subscription no longer ends on first failed payment
-- Retired: BillingManager
+Use a change to test the boundary. Extending the grace period should change one rule. Replacing the payment provider should leave that rule intact. Frequent joint edits suggest coupling worth investigating. Shared deployment alone tells you little about ownership.
 
-## Design
-...
-```
+## Represent the model
 
-If a concept cannot be stated in one or two sentences, the design is not ready to plan in detail.
+- Make the module responsible for each rule easy to find. Add a service or data store only when it meets a specific operational need.
+- Use a single state for mutually exclusive alternatives. Keep separate fields for facts that can coexist. A read model can combine them for one task.
+- Within a **bounded context**, keep one meaning per term. At the boundary, map the facts the receiving context needs. For example, a billing contact and a workspace member can share an email without sharing a lifecycle.
 
-## Boundaries
+## Check contracts
 
-- Organise top-level structure by concept or feature, not by technical layer. `subscriptions/` tells the story; `controllers/`, `services/`, and `utils/` hide it.
-- Run the independent-change test on modules and services. Two services that always change and deploy together are one concept split over the wire. One module with unrelated reasons to change is under-conceptualised.
-- Treat `common`, `shared`, and `core` packages as suspect. Each item in them belongs to a concept or is genuinely generic infrastructure.
-- Question abstractions that only pass data between layers or hide an unclear responsibility.
-- Use frameworks and patterns (hexagonal, CQRS, queues) to protect the model, not to replace it.
+Name events for facts that have occurred. A consumer of `PaymentAttemptFailed` can infer neither `SubscriptionEnded` nor `RetryScheduled`. If timing matters, check what consumers can safely conclude when messages arrive late or out of order.
 
-## Data
-
-- A table or collection should represent one concept. Columns that are only meaningful in some rows, or a `type` field that switches behaviour, usually signal a hidden concept.
-- A status enum that mixes independent lifecycles (for example `active`, `payment_failed`, `archived`) is under-conceptualised. Separate the lifecycles.
-- When a concept is redefined, migrate the data and names with it. A renamed class over an old column name leaves drift behind.
-
-## Contracts
-
-- Name endpoints, payloads, and events after concepts. Events state concept facts in the past tense: `SubscriptionStarted`, `PaymentAttemptFailed`.
-- Keep internal mechanism out of contracts. Consumers should see the concept, not the storage or workflow behind it.
-- Different contexts may represent the same concept differently. Map between them deliberately at the boundary rather than letting one context's meaning leak into another.
-
-## Smells
-
-- Layer-first structure as the primary outline
-- One name meaning different things in different services
-- A "manager", "orchestrator", or "processor" that owns several unrelated concepts
-- New services or tables for concepts that do not pass the Fits test
+Before changing a stored field or public contract, inspect existing records and consumers. Preserve old meanings with an adapter or a staged migration where needed. Check an old record or client against the new behaviour. Use a contract test for a behavioural guarantee or a dependency rule for an import boundary.

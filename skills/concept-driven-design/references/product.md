@@ -1,34 +1,23 @@
 # CDD for Product and UX
 
-Users meet the model through labels, screens, flows, and actions. They should understand what something is, what they can do with it, and where it belongs, from the interface's outline as well as its words.
+## Start with the user's decision
 
-## User-facing concepts
+Walk through the task in the user's words. What do they know on arrival, what are they trying to change and what do they expect to remain true? Use familiar patterns unless they imply the wrong behaviour.
 
-- Design the user's model first: the few concepts the product is about from their point of view.
-- User-facing names may differ from internal ones, but the correspondence must be deliberate. Keep an explicit mapping when they differ (for example, internal `Enrollment` is "Your programme" in the UI).
-- Do not expose technical concepts users do not need.
-- Use one name per idea across screens, notifications, emails, help content, and support. Do not call the same thing a "plan", "programme", and "course".
+Place the action where someone would first look for it. Before adding a screen or navigation item, try the existing flow. Group the facts needed for one decision even when different systems own them. Keep internal distinctions out of the interface until they affect what someone can do or expect.
 
-## Outline
+## Make consequences visible
 
-- Visual hierarchy should mirror concept hierarchy. The primary concept and its main action dominate; supporting detail recedes.
-- Each screen or area should be clearly about one concept or one job. Navigation should reflect the model, not the org chart or the database.
-- Group related controls and information together. Separate things that change independently.
+Use hierarchy, proximity and labels to show what the action affects. Show the cost, timing or loss of access beside the action when it affects the decision. After the action, show the resulting state and the next useful action. Keep the language consistent when they return through another route or receive a notification.
 
-## Actions
+Suppose cancelling stops renewal and access continues until 30 June.
 
-- Phrase actions as verbs on concepts: "Pause subscription", "Change plan". Generic actions such as "Manage" or "Settings" often hide unclear concepts.
-- Show state in the concept's own terms: "Payment failed, retrying in 3 days" rather than a raw status code.
+- Beside the renewal date, offer **Turn off auto-renewal**.
+- Before confirmation, show when access ends and whether another charge is due.
+- After confirmation, replace the renewal date with **Access until 30 June**. Offer **Turn on auto-renewal** only if supported.
 
-## Adding features
+If the same product also allows immediate termination, make the different outcomes clear before anyone acts. A single **Cancel** label cannot distinguish them.
 
-- Before adding a screen, tab, or noun, ask where the feature belongs in the existing model. Most features extend an existing concept.
-- Apply the integrity tests. A near-duplicate feature is over-conceptualised. A settings page that collects unrelated options is under-conceptualised.
-- Modes or toggles that change what a screen means usually hide a second concept.
+## Check delays, failures and reversals
 
-## Smells
-
-- Contradictions between what the UI says and what the system does
-- Several labels for one thing, or one label for several things
-- Junk-drawer screens such as "More" or "Settings" holding unrelated concepts
-- Primary actions buried under secondary ones
+Skim the screen without explanatory copy. Can someone locate the action and tell what it applies to? Then read the copy and predict the result. Trace a delay, failure or reversal that could invalidate that prediction. Distinguish a request being received from its effect taking place. Show only dates, outcomes and recovery actions the system can support.

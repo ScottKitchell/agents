@@ -1,44 +1,27 @@
 # CDD for Code
 
-Code expresses the model through names, types, and outline. A reader should find the primary concept quickly and predict its behaviour without reconstructing meaning from scattered details.
+## Start at the call site
 
-## Names
+Read the call before opening the implementation. What would someone expect from the name, inputs, result and visible effects? Follow a real caller to see whether it can use the answer directly.
 
-- Name what something means, not the mechanism. `Helper`, `Manager`, `Utils`, `data`, `info`, `handle`, and `process` are warning signs.
-- Use one name per idea across types, functions, files, tests, logs, and analytics. Reuse the name the model already has before inventing a synonym.
-- When a concept is redefined or renamed, change it everywhere: types, files, tests, fixtures, and corresponding UI copy.
+Consider this check for access to a programme.
 
-## Outline
+```ts
+if (latestAttempt.failed && !withinGracePeriod(subscription, now)) denyAccess()
+```
 
-- **File or type**: put the primary concept first (main type, class, or exported function), supporting parts below. Order members by the concept's story, such as its lifecycle, rather than alphabetically or by access modifier.
-- **Function**: group related statements and separate meaningful steps with blank lines so the body reads as the concept's story. Extract a step when it has a meaningful name, not merely to shorten the function.
-- **Module**: keep a concept's parts together. A concept may span several files, and several small related concepts may share one.
+This caller combines payment and grace period rules but misses other reasons access can end. Put the complete rule with the subscription and let callers ask `subscription.grantsAccessAt(now)`. Check the case where the last payment succeeded but access has since expired. Renaming the partial check alone would still let that customer in.
 
-Follow the repo's conventions where they conflict. CDD does not prescribe a style, paradigm, or one-concept-per-file rule.
+## Shape the implementation
 
-## Types
+- Make the main operation easy to spot. Within it, group related statements in the order the reader needs them. Follow local language and file conventions.
+- Extract a step when its name lets the reader skip a detail safely. Inline wrappers that force readers to jump elsewhere to discover the only meaningful line.
+- Keep ordinary branches for genuine variations of one rule. Split a flag-driven operation when callers must understand two different contracts to use it.
+- Where practical, design types that rule out invalid combinations. Use a union for exclusive alternatives and separate fields for independent facts.
+- Reuse domain names in tests and callers. Keep translations to legacy or external names at the edge. Limit refactoring to the change at hand.
 
-- Encode concepts in types. Prefer discriminated unions or separate types over flag combinations that allow invalid states.
-- A boolean parameter or optional field that changes behaviour often hides a second concept.
-- Do not let a type keep last year's meaning. If its fields or invariants changed, revisit its name and boundary.
+## Test and review
 
-## Changes
+Choose a case that would pass under one interpretation and fail under another. For a grace period ending at noon, check access just before noon and at noon against the agreed rule. Exercise the public behaviour so the test survives moving the implementation.
 
-- When a change needs a special-case `if`, ask whether the concept is wrong before adding it. Prefer redesigning or splitting a weak concept over accumulating exceptions.
-- Keep refactors proportional. Fix drift in what you touch; note larger drift rather than expanding scope without agreement.
-- Add no abstractions for concepts that do not exist yet.
-
-## Tests
-
-- Name tests after concept behaviour: "subscription stays active during the payment retry period".
-- Group tests by concept so the suite's outline matches the model.
-
-## Review
-
-Flag:
-
-- Drift between a name and what the code now does
-- Synonyms for one idea, or one name used for several
-- Mechanical structure that buries the primary concept
-- Exceptions added around a boundary that should have been redesigned
-- Silent changes to an existing concept's meaning
+In review, follow the affected path from caller to outcome. Investigate vague names and conditionals before reporting them as problems. Report the mistaken prediction, duplicated decision or invalid state it actually causes.

@@ -1,63 +1,53 @@
 ---
 name: concept-driven-design
-description: Concept-Driven Design (CDD) keeps software organised around a small set of named concepts whose meaning holds, so product, code, tests, and vocabulary tell one story. Use whenever planning, designing, writing, refactoring, or reviewing code, architecture, data models, APIs, or product UI, including small changes and bug fixes.
-argument-hint: '[feature, change, or code to design or review]'
+description: Makes software behaviour predictable from the shape of the product and code. Use when planning, designing, writing, refactoring or reviewing code, architecture, data models, APIs or product UI, including small fixes.
 metadata:
   author: ScottKitchell
 ---
 
 # Concept-Driven Design
 
-Design around meaning before mechanism. A system feels light when its concepts hold and heavy when people must remember exceptions. On every change, protect and improve **conceptual integrity**.
+Design for **conceptual integrity**. A user should be able to predict what an action will do. A developer should be able to predict where the rule lives and what changing it will affect.
 
-## Vocabulary
+## Find the existing model
 
-- **Concept**: a named unit of meaning with an identity, boundary, responsibilities, and relationships, such as `Plan`, `Subscription`, or `PaymentAttempt`. Not every noun is a concept, and a concept need not be its own class, file, or table.
-- **Model**: the set of concepts and how they relate.
-- **Implementation**: the code, data, or UI that represents a concept.
-- **Outline**: what a skim reveals: names, grouping, ordering, and hierarchy. Squint at it; the main structure left should be the concept.
-- **Conceptual integrity**: every concept holds, is distinct, fits, and ladders up, and the implementation and outline match the model.
-- **Drift**: an implementation gradually diverging from its concept's meaning.
-- **Over-conceptualised**: concepts that do not earn their place; merge them. **Under-conceptualised**: one name hiding independent meanings; split it.
+Start with a concrete task. Trace it through the relevant UI, code, contracts and tests. Compare what people expect with what actually happens. For new work, use the requested behaviour and familiar conventions. State assumptions that affect the design.
 
-## Integrity tests
+A **concept** is a named idea with a **purpose** (why it exists), a **promise** (what people can rely on) and a **boundary** (where its responsibility ends). The **model** is the set of concepts and their relationships. Look for actions, rules and relationships as well as entities. Reuse familiar names within each context and translate deliberately between contexts.
 
-Apply these to each concept you touch or introduce.
+Read the guides for the decisions you face.
 
-1. **Holds**: Can you state it in one or two sentences that match its name, with no "except when"?
-2. **Distinct**: Could it change without its neighbour? If yes, keep them separate. No synonyms for one idea, no single name for two.
-3. **Fits**: Does it make the whole model clearer (fewer exceptions, less overlap), or only add a nicer local noun?
-4. **Ladders**: Does it keep its promise using only what its parts promise, without reaching into their details or working around them? If not, fix the part or move the boundary.
+- [Architecture and planning](references/architecture.md) covers ownership, data, contracts and migrations.
+- [Code](references/code.md) covers implementation, refactoring, tests and code review.
+- [Product and UX](references/product.md) covers navigation, screens, interaction, state and copy.
 
-Prefer the smallest set of concepts that pass all four. Integrity first, parsimony second.
+## Choose the smallest model that works
 
-## Workflow
+Try the existing concepts first. When two designs seem plausible, find a case where they predict different outcomes. Test each concept you introduce or change.
 
-Scale the depth to the change:
+1. **Faithful.** Does the behaviour match the promise? State the promise in one sentence, including any conditions, and check a case where it might break.
+2. **Distinct.** Where does this concept’s responsibility end and another’s begin? Separate facts that can coexist when combining them would hide a valid case.
+3. **Necessary.** What becomes harder to explain, predict or change if you remove this concept? If nothing does, leave it out. Separate meanings can share a file, table or screen.
+4. **Composable.** Can other parts rely on this promise without knowing how it works? If every part keeps its promise and the whole can still fail, identify the missing guarantee and who should provide it.
 
-- **Small change inside one concept**: run Find and Check silently. Speak up only if you find drift or a name that no longer fits.
-- **Feature or refactor**: name the concepts it touches and how, in a sentence or two, before coding.
-- **New subsystem, architecture, or product area**: write a short concept map (meaning, owns, must not do, relationships, what would force it to change) and agree it before building.
+A payment can fail while a subscription stays active. Represent those facts separately and show them together. Neither tells you when the next retry will happen. Show a retry date only when the payment system confirms one.
 
-Steps:
+## Make the model visible
 
-1. **Find** the existing model in the code, UI, docs, and the user's language. Which concepts does this change touch? Which names are already overloaded or duplicated?
-2. **Decide** how the change relates to each concept:
-   - **Align** with it when it still describes the problem accurately.
-   - **Redefine or split** it when the meaning has genuinely changed, and update it everywhere that meaning appears.
-   - **Document the divergence** when realignment is impractical now.
-   Never silently change what a concept means. Prefer redesigning a weak concept over adding special cases.
-3. **Shape** the outline so the primary concept is visible first, supporting parts follow, and related things sit together. Choose the simplest implementation that preserves the meaning. Add no concepts for futures that do not exist yet.
-4. **Check** before finishing: the integrity tests pass, names predict behaviour, product, code, tests, and docs share one vocabulary, no new exceptions or silent redefinitions, and the result is lighter to work with.
+The **shape** is what a reader or user sees at a glance. Use names, grouping, order and hierarchy to make the main task and the rule behind it easy to find.
 
-## Application guides
+When a concept changes meaning, update affected callers, tests, screens and documentation within scope. Preserve external contracts or explain how consumers will migrate. Flag any remaining mismatch and its consequences.
 
-Read the guide that matches the work:
+## Check the result
 
-- [Architecture and planning](references/architecture.md): tech plans, modules, services, data models, APIs, events.
-- [Code](references/code.md): writing, refactoring, and reviewing code and tests.
-- [Product and UX](references/product.md): screens, flows, navigation, labels, and copy.
+Skim the interface. Predict what changes, what stays true and where the decision is made. Verify those predictions with a focused test, a walkthrough or a trace through the code. Protect important rules with types or executable checks where practical. In review, show the specific case that breaks the promise and the smallest correction.
 
-## Share the model
+## Share what matters
 
-Name concepts in **bold** when introducing or clarifying them, then reuse those exact names. When the user describes something that already has a concept name or a standard industry term, give them that name. When structure changes, explain what each concept now owns and how the pieces relate.
+- For a small fix, check the four qualities silently unless you find a mismatch.
+- For a feature or refactor, explain the central rule and its owner in a sentence or two before editing.
+- For a new area, sketch a short concept map showing each concept’s promise, boundary and relationships.
+
+Ask before proceeding when unresolved alternatives would materially change product behaviour, compatibility or scope. Honour decisions the user has already made.
+
+Introduce important concepts in **bold** using the team's names. Give the established term when the user describes it indirectly. When structure changes, explain what moved and how the pieces relate.
