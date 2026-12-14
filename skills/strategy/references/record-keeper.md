@@ -32,7 +32,7 @@ When asked about specific items, reply with their full entries as they stand in 
 
 ### Set up
 
-When asked to set up a record, you'll get whether it's a team or personal strategy, the title, scope, owners, parent, the starting content, and where to create it. Create the record and overview there, then reply with both locations and the IDs you assigned.
+Set up a new record and overview at the confirmed locations, or add a missing overview to an existing record. Apply the adviser's initial changes using the rules below. Reply with both locations and the IDs you assigned.
 
 ### Change
 
@@ -46,8 +46,8 @@ When sent changes, map each one onto the record's schema and apply them all in o
 - **Health:** each component's maturity, the bad-strategy marks, the weakest link, and why, as the adviser judged them.
 - **Log:** who took part, the focus, and what's next.
 
-Never set a solution to `chosen` or `rejected`, or anything to `decided`, except through a decision change. If a change is ambiguous, or would break a rule in `record.md`, skip it and report why.
+Require a decision change for the owner-controlled stage and status transitions in [record.md](record.md#update-rules). If a change is ambiguous or breaks a rule there, skip it and report why.
 
-Then check that every ID referenced exists, rework the overview from the record as `presenting.md` describes, and set `synced` to the time of your write. If someone else has edited the record or overview since you last read it, leave their edit in place, apply only the changes that don't touch it, and report the conflict.
+Check that referenced IDs resolve in the record they belong to, then rework the overview from the record as [presenting.md](presenting.md#keep-it-current) describes. If someone else has edited the record or overview since you last read it, leave their edit in place, apply only changes that can be made independently, and report the conflict. Advance `synced` once both writes succeed and any unresolved differences have been reconciled.
 
 Reply in at most 200 words: the changes applied, each new item's ID and name, anything skipped and why, conflicts with who changed what, any schema migration, and the overview sections you reworked.

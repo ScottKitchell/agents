@@ -13,7 +13,7 @@ The overview is a single page, written for a capable reader who wasn't in any se
 
 ### Set up
 
-Create the overview with the record at the first checkpoint, or at the next checkpoint if a record has none. Ask the user where to keep it in the same question as the record's location, recommending the same place:
+Set up the overview as part of [record setup](record.md#set-up). Recommend keeping it alongside the record:
 
 - Notion or another connected doc store, as a page
 - a Markdown file next to the record, such as `.strategy/<slug>.overview.md`
@@ -31,7 +31,7 @@ Write every section from the start, in this order. Where a section has nothing y
 3. **Goals** (about 250 words): each in bold with what shows it's met, its horizon, and its status, in priority order. Then the conditions that must keep holding, such as a parent's constraint, and the non-goals.
 4. **What's in the way** (about 300 words): where things stand now, as far as it explains the diagnosis, then what's really in the way, with the evidence that shows it, and where effort pays most.
 5. **Approach** (about 250 words): the rule that concentrates effort, and what gets no effort.
-6. **The plan** (about 500 words): the chosen solutions grouped by the goal they serve, each in bold with how it works, why it should, and who owns it if it's been handed off. Then how they fit together: what comes first and why, what depends on what, and what each one unlocks. Solutions still being considered come next, marked as such, then rejected ones in a line each with the reason. Link any solution that has its own child strategy.
+6. **The plan** (about 500 words): the chosen solutions grouped by the goal they serve, with how each works, why it should, and its owner if known. Explain what comes first, what depends on what, and what each solution unlocks or sustains. Include any material spending limit and work put aside to make room. Follow with solutions still being considered and a line on why each rejected option lost. Link any child strategy.
 7. **What we're betting on** (about 250 words): the critical assumptions, each with how it's being tested or what's watching it and what you'll do if it fails.
 8. **Next moves** (about 200 words): open decisions and next steps, each with whose call or job it is.
 9. **Terms and links** (outside the word count): each term the page uses with its agreed meaning, then links to the record, the parent and child strategies, and the key sources.

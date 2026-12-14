@@ -17,7 +17,7 @@ Stop when the next part can be handed to a team, person, or agent who could pick
 - **Starting point and goals:** conditions, in checkable terms.
 - **Parent reasoning and what must keep holding:** why this part is in the plan, and the `maintain` goals it must respect.
 - **Evidence and critical assumptions:** what is known, what is assumed, and which assumption would change the approach if false.
-- **Boundaries:** budget, time, authority, and what is out of scope.
+- **Boundaries:** budget, time, authority, what is out of scope, and when to stop if the work exceeds its appetite.
 - **Success test:** the evidence that the goals are met.
 - **Escalation signals:** the observed conditions that mean the recipient should come back, for example a demand that crosses a boundary.
 

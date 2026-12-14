@@ -4,15 +4,9 @@ One record per strategy. It is the agent's working state, not a document for peo
 
 ## Set up
 
-You ask the user steps 1 to 3 and tell them step 5. The record keeper does step 4.
+For an ongoing strategy, confirm any missing setup details at the first checkpoint: who owns decisions and where to keep the record and [overview](presenting.md#set-up). Suggest a local file such as `.strategy/<slug>.yaml` or a connected shared store the team can access. In a shared store, use a YAML file or [a page containing YAML](#in-a-doc-store).
 
-1. Ask the user where to keep it. Offer:
-   - a local file, such as `.strategy/<slug>.yaml` in a project or a dedicated strategy repo, which can be versioned
-   - a shared store the user has connected, such as Notion, Confluence, or Google Drive, so that other people's sessions can reach it. Store the YAML as a file where the store holds files, or in a doc store as described under [In a doc store](#in-a-doc-store).
-2. In the same question, ask where to keep the overview, as described in [overview and documents](presenting.md).
-3. Ask who the decision owners are.
-4. Create the record from the schema below, seeded from existing documents and the user's account, with each component marked `stated` or `absent`. Then create the overview from it.
-5. Tell the user both locations, and suggest they note the record's location somewhere future sessions will find it, such as the agent's memory or the project's instructions.
+Have the record keeper seed a new record from the existing sources and the session's changes. Use the adviser's maturity judgement for components already worked on. Imported descriptions start as `stated`, with missing components `absent`. Apply the same decision rules at setup as at later checkpoints. If the record already exists and only the overview is missing, create the overview at the confirmed location and add its link to the record. Tell the user where to find both.
 
 ## In a doc store
 
@@ -26,13 +20,13 @@ A doc store, such as Notion or Confluence, keeps the record as a page that peopl
 ## Update rules
 
 - Re-read the record immediately before writing, or in a doc store, check its version history as above. Someone else may have changed it since you loaded it.
-- Give every item a stable ID, `PREFIX-n` with the prefixes in the schema, and never reuse one. The current state is always `NOW`. Cross-reference by ID.
-- Give every item a `name` of two to four words and a `summary`: one plain sentence that tells someone who has forgotten everything what the item is and why it matters. Chat introduces items with these, so write them for the user, not for yourself.
-- Don't delete history. Mark replaced items `superseded`, with `superseded_by`. Keep rejected solutions with the reason they lost.
+- For entries with IDs, use the schema's prefixes and keep IDs stable. The current state is always `NOW`. Cross-reference entries by ID.
+- Use a short, recognisable `name` and, where the schema has one, a plain `summary` that explains what the item is and why it matters. Keep agreed glossary terms as named.
+- Keep rejected solutions and their reasons. For entries with a superseded stage or status, use it and link the replacement with `superseded_by`. A new owner decision is needed to supersede a chosen solution.
 - Change a solution's `stage` to `chosen` or `rejected`, or the `status` of a goal, the diagnosis, or the approach to `decided`, only after a decision owner's explicit choice, and add a matching entry under `decisions` that lists what it changed. A solution's progress is always a change to its `stage`, never a move to another list. Everything else you write is a draft or proposal, with `proposed_by` when a non-owner proposed it.
 - Record ideas in the user's words as solutions at stage `idea`, with `proposed_by` and whatever `from` and `to` they imply, possibly none.
 - Record what the stress test finds where it will be used: failure modes as risks, things that must hold as assumptions (marking those that would change the plan `critical`), and findings as evidence. Keep effort and lead time in the solution's `cost`.
-- Add evidence as it arrives, and link it to the items it supports or challenges. If it undermines a component, mark that component `stale`.
+- Add evidence as it arrives, and link it to the items it supports or challenges. Preserve the original prediction and decision reasons when recording a result. If the finding undermines a component, mark that component `stale`.
 - Add a glossary term as `agreed` only once a participant has confirmed its meaning; until then it's `proposed`. Write conditions, goals, and summaries in glossary terms, never their `aliases`. When a definition changes, supersede the old term rather than editing it, so earlier decisions keep the meaning they were made with.
 - Record `health` as the adviser judged it, and append one `log` entry per session.
 - If the record's `schema` is older than the one below, migrate it before writing and report it. From `strategy-record/3`: goals become `goal` states and `current_state` becomes the conditions of `NOW`; milestones keep their IDs as `milestone` states; each route transition becomes a solution that keeps its route's status, with `candidate` as `considered`; parked ideas become `idea` solutions, used ones are dropped in favour of what they shaped, and dropped ones become `rejected`; `guiding_policy` becomes `approach`; `destination`, `pathways`, and `ideas` keys go.
@@ -130,7 +124,7 @@ solutions:                  # ways to get from one state to another
     cost: ""                # effort and lead time
     stage: considered       # idea | considered | chosen | rejected | superseded
     needs: [ASM-1]          # assumptions it depends on
-    with: []                # solutions that must also happen (AND); alternatives share a from and to (OR)
+    with: []                # solutions that must also happen (AND)
     playbook: ""            # the playbook it came from, if any
     reason: ""              # why chosen or rejected
 

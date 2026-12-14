@@ -8,15 +8,15 @@ All facts, thresholds, budgets, and actors below are fictional. They illustrate 
 
 **Where we are now:** Two people can work on acquisition; there are some satisfied customers but no reliable cost or conversion data. One potential partner is interested, without a commitment. The team can afford a small pilot, not a broad launch.
 
-**Diagnosis:** The binding constraint is evidence of a viable acquisition mechanism. Increasing activity before testing conversion and delivery cost could consume the quarter without finding one. This diagnosis is provisional until the existing customer evidence is inspected.
+**Diagnosis:** The binding constraint is evidence of a viable acquisition mechanism. The first estimate is customers reached × paid conversion × contribution per customer, less acquisition cost. With a tight delivery limit, a bigger audience only helps if conversion and contribution can cover costs within that limit. Check existing evidence before sizing the pilot.
 
 **Working back from the goal:**
 
 - **Repeatable acquisition** (goal) needs **All of**:
-  - **Economics proven** (milestone): a pilot shows conversion and delivery cost good enough to repeat.
+  - **Viable pilot economics** (milestone): a pilot shows conversion and delivery costs that justify a repeat test.
   - Capacity to deliver repeatedly.
-- **Economics proven** is reached from **Pilot agreed** (milestone: a dated, measurable pilot is ready to run) by **Run the pilot** (solution), **with** **Measure delivery cost** (solution) alongside it.
-- **Pilot agreed** is reached from where we are now by **Either**:
+- **Viable pilot economics** is reached from **Pilot ready** (milestone: a dated, measurable pilot is ready to run) by **Run the pilot** (solution), **with** **Measure delivery cost** (solution) alongside it.
+- **Pilot ready** is reached from where we are now by **Either**:
   - **Partner pilot** (solution): agree a pilot with the interested partner, using their audience, **or**
   - **Direct test** (solution): prepare a measurable offer for an audience the team reaches itself.
 
@@ -30,7 +30,7 @@ All facts, thresholds, budgets, and actors below are fictional. They illustrate 
 
 **Refinement and hand-off:** Refine the partner pilot into a smaller strategy for securing a pilot agreement: identify a partner sponsor, establish a mutual benefit, and agree scope and measurement. Hand it off once a proposed owner has the partner context, spending boundary, success conditions, and escalation trigger for exclusivity demands. Do not prescribe every email. Keep the shared delivery measurement dependency with the coordinating lead.
 
-**Review:** Pilot results update the diagnosis and the rest of the plan. If it works, save the partner pilot as a playbook with its result. The immediate plan is concrete; the expansion plan stays coarse until evidence supports it.
+**Review:** The prediction was that access to the partner's audience would produce paid conversions that cover costs within the team's delivery limit. The pilot cleared that bar, but the partner's founder personally introduced every buyer. That supports a founder-led referral offer under those conditions. It leaves the broader channel economics open. A bounded pilot through ordinary partner staff would test whether it transfers. Save the lesson only with that limit attached and the user's agreement.
 
 ### The hand-off, written out
 
@@ -48,17 +48,29 @@ The contents of the partner pilot hand-off, as its owner would receive them.
 
 The same strategy, a week later, when the stress test is done. It reads as conversation: each item is explained before it's relied on, the bookkeeping is a passing sentence, and it's clear a decision is wanted.
 
-> That's both options properly tested, so we can choose how to get a first pilot running. **Partner pilot** is a two-week trial with the one interested partner, using their audience. **Direct test** is a small paid campaign to an audience you reach yourselves. Either gets you to **Pilot agreed**, the point where a measurable pilot is ready to run and you can finally learn what a customer costs.
+> I'd choose how to get the first pilot ready. **Partner pilot** means securing a dated test with the interested partner and access to their audience. **Direct test** means preparing a small paid campaign to reach customers yourselves. Either route lets you measure conversion and acquisition costs once the pilot runs.
 >
-> I'd start with the partner pilot, and switch to the direct test if there's no dated agreement in two weeks. It's cheaper, and the partner's audience matches your best customers. It does rest on one assumption, **Partner will prioritise us**: that they have a reason to put effort into a small pilot. If their first reply is lukewarm, I'd flip the order.
+> I'd start with the partner pilot. It's cheaper, and their audience matches your best customers. It depends on the partner putting effort into a small pilot. If there's no dated agreement in two weeks and the direct test is affordable, I'd switch.
 >
 > The case for the direct test is that you'd depend on no one. But it costs about twice as much, and you'd be building an ads capability you don't have yet.
 >
 > I've added that assumption to the overview's bets. This one's your call: start with the partner pilot, or the direct test?
 
+## Improving a referral feedback loop
+
+Fictional. A scheduling app for independent trades businesses wants existing customers to bring in new accounts that go on to refer others. The team must **maintain** its onboarding service level: at least 70% of referred accounts publish their first booking page within seven days.
+
+**Proposed mechanism:** Once an account takes its first booking, the app prompts it to refer a peer. A referred account that gets through onboarding and takes a booking gets the same prompt. Successive cohorts could bring in more customers. The first booking can take weeks, so the growth lead watches first booking and invitations over 30 days, alongside seven-day onboarding. In the record, the loop belongs in the solution's `why`. Whether referred customers refer peers in turn is a critical assumption.
+
+**First cycle:** Six customers refer ten new accounts. Eight publish within seven days, and two referred accounts send invitations of their own within 30 days. That's early evidence that the mechanism can repeat. Ten accounts is a small cohort, and a trade event ran that month, so check which invitations came from referred accounts rather than attributing all the growth to the prompt.
+
+**Second cycle:** Referrals rise to 18, but only nine referred accounts publish within seven days. The growth lead sees that new accounts are spending several days waiting for a template review. The guardrail fires. Pause any wider promotion and test a pre-approved template for the next referred cohort. Keep the referral prompt steady so the team can see what changes when the review queue is removed.
+
+**Next review:** Resume expansion only when seven-day publishing recovers, referred accounts still send invitations within 30 days, and support time per account stays within capacity. If publishing improves but referrals stay flat, check whether first bookings or willingness to recommend are the new constraint. Keep the original prediction and add each cohort's results as evidence so the next session can see why the team changed course.
+
 ## An individual's strategy
 
-Fictional. It shows the one-off personal path: a one-page summary with no record or overview.
+Fictional. It shows a one-off decision summarised in chat.
 
 **Goals:** Within a year, move from senior engineer to a role leading a small team, in work I find meaningful, without dropping below my current pay. Non-goal: moving cities.
 

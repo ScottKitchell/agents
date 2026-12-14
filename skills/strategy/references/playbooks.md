@@ -1,6 +1,6 @@
 # Playbooks
 
-A **playbook** is a solution worth reusing, lifted out of one strategy with the reasoning that travels with it: the kind of situation it starts from, the kind it reaches, why it works, what it assumes, and what happened each time it was tried. The library is how later strategies start with tested options instead of a blank page.
+A **playbook** is a reusable solution with the conditions it fits, the mechanism it relies on, and the results from each use. The library gives later strategies options to test in their own context.
 
 ## Use one
 
@@ -8,9 +8,19 @@ When working on solutions, look in the library, at the record's `playbooks` loca
 
 ## Save one
 
-Offer to save a playbook when a solution's result is known (it reached its milestone, or failed instructively), or when a chosen solution would plainly help elsewhere. Saving goes outside this strategy, so ask first, and save only on a yes. Generalise it: replace private names, numbers, and people with the kind of thing they are, and keep only what someone else could act on. Add each new use to the playbook's `track_record`, including failures, which are as useful as successes.
+Offer to save or update a playbook when the result yields a lesson that could travel, or when a chosen solution offers a useful hypothesis to test elsewhere. Ask before writing to the shared library. Generalise private details into conditions that matter for reuse. Leave the track record empty until a result is known, then add each result, including failures. In `lesson`, capture how it compared with the prediction, what the evidence says about the mechanism, and which conditions may limit reuse. Mark provisional mechanisms in `why` and limits in `assumptions` or `fits_when`.
 
 If the user has no library yet, offer one next to their records, such as `.strategy/playbooks/<slug>.yaml`, and record its location in the record's `playbooks`.
+
+## Review a result
+
+Read the original prediction, assumptions and decision reasons before interpreting the result. Keep three judgements distinct:
+
+- **Outcome.** What happened relative to the target and guardrails?
+- **Mechanism.** What evidence links the outcome to the expected cause? Check plausible alternatives such as selection, seasonality or exceptional support. Say how much remains uncertain.
+- **Decision.** Given the information, options and downside at the time, was the bet reasonable? Use the new evidence to decide which assumption, signal or choice to revisit.
+
+Record the observation and the causal inference as evidence linked to the relevant items. If there's no prior prediction, say so and keep the lesson provisional. An exceptional result may suggest a condition for reuse, such as a warm audience, or warrant a test in a less favourable setting before it can support a general claim.
 
 ## Schema
 
