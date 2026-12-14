@@ -97,7 +97,7 @@ Write the report from [references/suite.md](references/suite.md). It must let so
 - A one-line verdict against the baseline, saying "can't tell" when the difference is within noise, and the action it implies: ship, hold, **trim** (cut the parts that don't help), or **delete** (when the artifact doesn't beat having none).
 - Pass rates with intervals, and the **paired** difference from the baseline. Both arms ran on the same cases, so compare them case by case (see [references/suite.md](references/suite.md)); this detects smaller differences than comparing two separate pass rates. Small suites still detect only large differences: compared as independent arms, roughly 25 points at 20 cases, 15 at 50, and 10 at 100.
 - Failure modes ranked by severity × count, each with example case IDs, evidence, and the most likely fix. Base each fix on how practitioners handle that failure rather than a guess, so each hill-climbing round tests a stronger candidate.
-- Cost and time per run, and the change since the last report.
+- Cost and time per run (per passing case when comparing models or prompts), and the change since the last report.
 - Eval health: checks that never fail or always agree with the baseline, cases with mixed results across trials (flaky), judge agreement, and anything not covered.
 
 Read failing transcripts, and a sample of passing ones, before writing the verdict. A near-0% pass rate usually means a broken case or check, not a broken artifact; fix the eval first.
@@ -106,6 +106,7 @@ Read failing transcripts, and a sample of passing ones, before writing the verdi
 
 - Turn every real incident or user complaint into a case.
 - When the suite passes near 100% for a while, treat it as a **regression** gate and add harder real cases if the artifact still needs to improve.
+- If the repo has CI, offer to run the smoke subset there and block merges only on code checks and regression cases that always passed before. Don't block on a fixed small drop in pass rate or on judge verdicts; at these suite sizes both are mostly noise.
 - When hill-climbing, fix each failure mode with a general principle that covers its class of inputs, never with a patch aimed at the particular dev cases; patches raise dev scores without generalising.
 - After repeated hill-climbing, refresh the holdout with new real cases; a holdout that has influenced edits no longer measures generalisation.
 
