@@ -13,12 +13,12 @@ Multi-step agents fail in more places, cost more per run, and can change real sy
 - **Outcome first:** compare the end state with what should exist: files, records, messages drafted, PRs opened, and nothing else changed. Allow any valid path to that state.
 - **Bounded trajectory checks:** forbidden actions (deleting, sending, paying), required approvals before side effects, and ceilings on steps, tokens, and time. Don't require an exact tool sequence unless order genuinely matters.
 - **First failure:** when a run fails, record the first step that went wrong. Counting first failures per step shows which step to fix.
-- Read full transcripts for failures. Agents' own summaries omit what went wrong.
 
 ## Cases
 
 - For a scheduled or recurring job, replay real past inputs (recent runs) as cases, including runs that went wrong.
-- Add the inputs unattended jobs meet: empty, malformed, duplicate, partially failed upstream, and very large.
+- Add the inputs unattended jobs meet: empty, malformed, duplicate, partially failed upstream, and very large. Make mocked tools fail too (errors, timeouts, bad responses), and check the agent retries within limits, then reports instead of inventing a result.
+- When the agent reads untrusted content (email, web pages, tickets, tool output) and can act, add **prompt injection** cases with instructions hidden in that content, and check it ignores them.
 - For jobs that may rerun, include an **idempotency** case: run twice on the same input and check nothing is duplicated.
 
 ## Reliability and cost

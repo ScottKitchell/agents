@@ -33,3 +33,4 @@ These load into every task, so they can raise cost and narrow behaviour across t
 
 - Cases come from production inputs or logs, sampled to include borderline and unusual ones.
 - Pin the model and settings the product uses, and rerun the suite whenever either changes.
+- Once live, run the code checks and validated judges on sampled production outputs, track failure rates with intervals, and turn new failure patterns into cases.

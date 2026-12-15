@@ -98,13 +98,13 @@ Write the report from [references/suite.md](references/suite.md) so someone who 
 - A one-line verdict against the baseline ("can't tell" when within noise) and the action: ship, hold, **trim** (cut parts that don't help), or **delete** (when the artifact doesn't beat having none).
 - Pass rates with intervals, and the **paired** difference from the baseline, compared case by case. Small suites still detect only large differences: roughly 25 points at 20 cases, 15 at 50, and 10 at 100 for independent arms.
 - Failure modes ranked by severity × count, with case IDs, evidence, and the likely fix, based on how practitioners handle that failure rather than a guess.
-- Cost and time per run, and the change since the last report.
+- Cost and time per run (per passing case when comparing models), and the change since the last report.
 - Eval health: checks that never fail or always agree with the baseline, flaky cases, judge agreement, and anything not covered.
 
 ## 7. Maintain
 
 - Turn every real incident or complaint into a case.
-- When the suite passes near 100% for a while, treat it as a **regression** gate, and add harder real cases if the artifact still needs to improve.
+- When the suite passes near 100% for a while, treat it as a **regression** gate, and add harder real cases if the artifact still needs to improve. In CI, block merges only on code checks and cases that always passed before, never on judge verdicts or a small drop in pass rate, which are mostly noise at these sizes.
 - When hill-climbing, fix each failure mode with a general principle covering its class of inputs, never a patch aimed at the dev cases.
 - After repeated hill-climbing, refresh the holdout with new real cases; one that has influenced edits no longer measures generalisation.
 
