@@ -67,6 +67,7 @@ Strong: `Turns PR review comments into a ranked list of changes to make. Use whe
 The body loads only after the skill triggers, so start with the work. Skip introductions, "Overview", and "When to use this skill".
 
 - Prescribe as much as the task needs: ordered steps where order matters or results must be consistent, a script where a step must be exact, and outcome plus criteria where the approach depends on the situation. Always include a verification step and the point to ask the user.
+- Define the reply: what it leads with, the evidence it shows, what the user needs to decide or learn from it, and what to leave out. The reply alone should be enough to act on.
 - Put the rules that must hold for the whole task near the top. Agents may drop or truncate a skill body after a turn or a compaction.
 - For a workflow longer than a few steps or turns, keep its state in a file and tell the agent to re-read `SKILL.md` and the state file before each step.
 - Refer to input as "the user's request". Don't use `$ARGUMENTS`, `${CLAUDE_*}`, or `` !`command` ``: most harnesses show them as literal text.

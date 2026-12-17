@@ -26,12 +26,15 @@ Read the matching reference before writing. Harness formats change every few mon
 
 ## Write
 
-- Start from the agent's job: what it will be doing when it reads this, and what it gets wrong without it. If you can't name a failure a line prevents, leave the line out.
+- Start from the agent's job: what it will be doing when it reads this, and what it gets wrong without it.
+- Draft the smallest version first: the goal, the rule for choosing well, and the proof of done. Aim for about 150 words, then add a line only when you can name the failure it prevents. Workflows with real branches or state need more; the budget is there to make each addition earn its place.
+- For judgement work, give the test that separates a good answer from a plausible one ("pick the design where each piece of state has one owner") instead of steps the model already knows.
 - Include only what the agent can't infer from the code, the task, or its training: non-obvious conventions, constraints, traps, and how to verify the work.
 - Leave out generic best practice, explanations of well-known concepts, summaries of code the agent can read, rules a linter enforces, background and rationale that don't change actions, and commentary about the doc itself (how it works, why it exists, its history). For a skill, that commentary goes in its `README.md`.
 - Write imperative instructions. Say what to do; reserve "don't" for real traps. Long lists of prohibitions make agents timid.
 - Use precise terms the model already knows instead of defining them.
-- State what done looks like and how to check it, and require evidence before claiming success.
+- State what done looks like and how to check it, and require evidence before claiming success. Name the shortcut that would look finished but isn't, such as a convincing write-up nobody tested, and the evidence that rules it out.
+- Keep the user growing and in control. When a doc has the agent do work for someone, say which decisions stay with them and what they should understand afterwards: the choice that mattered, why, and how to judge it next time. Build this into the work and the reply, sized to the task, rather than adding a lecture or a quiz.
 - Say when to stop and ask the user, and what to ask. Otherwise agents guess. For workflows that retry or change external state, also say when to stop trying; approval for the task doesn't widen its scope or permissions.
 - Put each gotcha at the step where it applies, not in a closing list. If the doc has no steps, such as a library or API reference, collect its gotchas in one list near the top.
 - Keep one source of truth. Point to a file instead of copying it, and don't repeat a rule another loaded doc already states.
@@ -52,7 +55,7 @@ Check the doc against everything else that loads with it: global instructions, `
 
 ## Update an existing doc
 
-Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. Grow docs from observed failures: start with the few lines that prevent a real mistake. When the agent hits a mistake that could recur, first make it fail a check (test, linter, type, hook). Add a gotcha or fix the general instruction only when no check can catch it. Don't add a rule for a mistake that won't recur.
+Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. When the agent hits a mistake that could recur, first make it fail a check (test, linter, type, hook). Add a gotcha or fix the general instruction only when no check can catch it. Don't add a rule for a mistake that won't recur.
 
 ## Verify
 
