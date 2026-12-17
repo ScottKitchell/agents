@@ -53,9 +53,9 @@ Make the structure as informative as the names.
 ## Apply CDD to a change
 
 1. **Find the existing model.** Follow a real task from the words people use to the outcome they see. Compare the interface, implementation and tests. Where do they disagree?
-2. **Test the proposed model.** Try the existing concepts first. If two designs seem plausible, find a case where they predict different outcomes. Use the four qualities to decide whether to introduce, redefine, split or merge a concept.
+2. **Test the proposed model.** Try the existing concepts first. When a change crosses a module boundary, sketch two different shapes before choosing. Prefer the one where each rule and piece of state has one owner and callers need to know least. If both seem plausible, find a case where they predict different outcomes. Use the four qualities to decide whether to introduce, redefine, split or merge a concept.
 3. **Make the change.** Put each rule where people would look to change it. If a concept changes meaning, update the affected code, tests, interface and documentation. Preserve existing contracts or plan how consumers will migrate.
-4. **Check the result.** Skim the interface. Predict what will change, what will stay true and where the decision is made. Trace the behaviour to check those predictions. A mismatch may point to a misleading name, a confusing structure or an incorrect rule.
+4. **Check the result.** Skim the interface. Predict what will change, what will stay true and where the decision is made. Trace the behaviour to check those predictions. A mismatch may point to a misleading name, a confusing structure or an incorrect rule. For a risky change, name the one fact its safety depends on and prove it by running the real code.
 
 Do this mentally for a small fix. For a feature, explain the key decision in a sentence or two. For a new area, sketch a **concept map** showing what each concept does and how the concepts relate. Ask the user about unresolved choices that would change behaviour, compatibility or scope.
 

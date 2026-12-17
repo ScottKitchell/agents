@@ -10,6 +10,8 @@ For example, the payment system reports whether a charge succeeded. The subscrip
 
 Use a change to test the boundary. Extending the grace period should change one rule. Replacing the payment provider should leave that rule intact. Frequent joint edits suggest coupling worth investigating. Shared deployment alone tells you little about ownership.
 
+When a change crosses a module boundary, sketch two different shapes (types, signatures and boundaries) before choosing. Prefer the one where each rule and piece of state has one owner, each task has one way to do it and callers need to know least. Show the user both and the reason for the pick when the choice is hard to reverse.
+
 ## Represent the model
 
 - Make the module responsible for each rule easy to find. Add a service or data store only when it meets a specific operational need.

@@ -25,3 +25,5 @@ This caller combines payment and grace period rules but misses other reasons acc
 Choose a case that would pass under one interpretation and fail under another. For a grace period ending at noon, check access just before noon and at noon against the agreed rule. Exercise the public behaviour so the test survives moving the implementation.
 
 In review, follow the affected path from caller to outcome. Investigate vague names and conditionals before reporting them as problems. Report the mistaken prediction, duplicated decision or invalid state it actually causes.
+
+For a risky change, find the one fact its safety depends on, such as “this only removes expired entries”. Look where a symbol search stops, including stored data, API consumers, library source and timing. Prove the fact by running the real code, or report it as unproven. Tell the user the fact, so they can judge the risk themselves.
