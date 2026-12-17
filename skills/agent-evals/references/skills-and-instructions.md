@@ -16,6 +16,7 @@ Test this when the artifact loads from its description, before testing its outpu
 - **Baseline:** no skill, or a snapshot of the previous version when testing a change. Run both arms on the same cases in the same round.
 - Keep the author's personal instructions out of both arms: they can duplicate the skill and hide gaps other users would hit. Most harnesses have a headless mode that skips user config; use it, and give the target arm the skill directly (for example, as an appended system prompt with read access to its references). Load it with its references and the tools it needs; a run that sees only the `SKILL.md` body tests a different artifact.
 - Check the outcome (files produced, answer given, state changed), and read transcripts: a run that follows the skill's steps superficially and misses the point is a fail.
+- Confirm from transcripts, not the agent's own account, that each target run opened the skill and no baseline run saw it, another arm's output, or the git history. Report runs where the skill never loaded separately from runs where it loaded and failed; don't drop them from the totals.
 - A check the baseline also passes every time measures the model, not the skill. Keep it only if it guards against a regression the skill could cause.
 - Run on each model the skill will be used with, when that's more than one.
 - A large gain on a few cases that's also visible in tokens or time is worth more than a small average gain; report both.
