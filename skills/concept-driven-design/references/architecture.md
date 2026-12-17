@@ -21,3 +21,7 @@ Use a change to test the boundary. Extending the grace period should change one 
 Name events for facts that have occurred. A consumer of `PaymentAttemptFailed` can infer neither `SubscriptionEnded` nor `RetryScheduled`. If timing matters, check what consumers can safely conclude when messages arrive late or out of order.
 
 Before changing a stored field or public contract, inspect existing records and consumers. Preserve old meanings with an adapter or a staged migration where needed. Check an old record or client against the new behaviour. Use a contract test for a behavioural guarantee or a dependency rule for an import boundary.
+
+## Keep a concept map
+
+For a non-trivial repo, keep a 15-to-30-line concept map in `CONCEPTS.md` or a `Concepts` section in `AGENTS.md`. Give each core concept one line with its promise, boundary, code path and any deliberate UI-to-code name mapping. Tie entries to real paths and update the map in the same change as any model update so it stays accurate for fresh sessions and PR reviews.

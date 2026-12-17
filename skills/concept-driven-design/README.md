@@ -1,6 +1,6 @@
 # concept-driven-design
 
-Use Concept-Driven Design (CDD) to make behaviour predictable from the shape of the product and code. A user should know what an action will do. A developer should know where to change the rule behind it.
+Use Concept-Driven Design (CDD) so **what you expect is what you get** from the shape of the product and code. A user should know what an action will do. A developer should know where to change the rule behind it.
 
 ## How it fits together
 

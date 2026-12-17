@@ -1,8 +1,8 @@
 # Concept-Driven Design (CDD)
 
-Concept-Driven Design organises software around the ideas people use to understand it. A customer can predict what an action will do. A developer can predict where to change the rule behind it and what else that change will affect.
+Concept-Driven Design builds software around one standard: **what you expect is what you get**. Organise software around the ideas people use to understand it, so a customer can predict what an action will do and a developer can predict where a rule lives and what changing it will affect without reading every line underneath.
 
-That agreement between what people expect and how the system behaves is a sign of **conceptual integrity**. The product, code, tests and documentation tell the same story.
+That agreement between expectation and behaviour is **conceptual integrity**. The product, code, tests and documentation tell the same story.
 
 ## Why it matters
 
@@ -24,7 +24,7 @@ The **shape** is what people can see at a glance. Names, grouping, order and hie
 
 ## Four qualities of a good concept
 
-Aim for the smallest model whose concepts are **faithful, distinct, necessary and composable**.
+"What you expect is what you get" holds when the **shape** sets the right expectation at a glance and every concept in the model is **faithful, distinct, necessary and composable**. Aim for the smallest model that meets all four.
 
 | Quality | Test | Example |
 | --- | --- | --- |
@@ -72,6 +72,21 @@ In this product, access continues for three days after a failed renewal. The pay
 | Friday’s retry succeeded. | “Payment received. Your subscription is active.” | A new attempt succeeded. The first attempt still records a failure. |
 
 Two changes help check the design. Extending the grace period should change one access rule. Replacing the payment provider should leave that rule intact. If either change requires rewriting the account page’s billing logic, the page is making a decision that belongs elsewhere.
+
+## Keep a concept map
+
+Fresh teammates and coding agents start every session without the model in their head. Reconstructing it from source files each time invites guesswork and drift.
+
+For a non-trivial codebase, keep a short **concept map** (15 to 30 lines) in `CONCEPTS.md` or a `Concepts` section in `AGENTS.md`. List each core concept with its one-sentence promise, boundary, main code path and any intentional UI name mapping:
+
+```markdown
+## Concepts
+- **Plan** (`src/plans/`): defines price and included access. Shown as "Programme" in the UI.
+- **Subscription** (`src/subscriptions/`): records a customer's agreement to a plan and decides whether they have access. Does not collect payments.
+- **PaymentAttempt** (`src/billing/attempts/`): records the outcome of one charge. Does not end a subscription on failure.
+```
+
+Keep it tied to real paths and update it in the same change whenever a concept is added, renamed or redefined. A stale map misleads faster than no map at all, so always verify it against the code and UI.
 
 ## Where judgement matters
 
