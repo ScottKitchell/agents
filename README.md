@@ -33,6 +33,7 @@ Each skill's `README.md` explains why it exists, the research behind it, and how
 
 - [AGENTS.global.md](AGENTS.global.md): my global agent instructions, covering guiding principles, shared language, pushback, and writing style.
 - [concept-driven-design/](concept-driven-design/): the longer write-up of Concept-Driven Design, plus draft blog posts about it.
+- [difference/](difference/difference.md): Difference, a cross-domain lens for strategy and planning that reads every action as the gap between two situations, with detail that sharpens as you get closer.
 - [subagents/search-engine/](subagents/search-engine/): a factual search subagent returning source-grounded answers, ranked evidence, and explicit gaps, with adaptive search depth and setup for Grok Build, Claude Code, and Codex.
 - [AGENTS.md](AGENTS.md): rules for agents working in this repo.
 - [scripts/check.mjs](scripts/check.mjs): checks the repo's mechanical rules (skill frontmatter, manual-only adapters, no Claude-only placeholders in skills, README listing, links, no vendor-specific config). Run it with `node scripts/check.mjs`; CI runs it on every push.
