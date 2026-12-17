@@ -27,35 +27,26 @@ Read the matching reference before writing. Harness formats change every few mon
 ## Write
 
 - Start from the agent's job: what it will be doing when it reads this, and what it gets wrong without it.
-- Draft the smallest version first: the goal, the rule for choosing well, and the proof of done. Aim for about 150 words, then add a line only when you can name the failure it prevents. Workflows with real branches or state need more; the budget is there to make each addition earn its place.
+- Draft the smallest version first: the goal, the rule for choosing well, and the proof of done. Try it on a real task, then add only what the agent got wrong or had to hunt for. Let the task set the length: a judgement call may need a paragraph, a fragile workflow several pages. If it keeps growing, check whether it's doing two jobs.
+- Test every line by asking what the agent would do differently without it. If nothing, delete the whole line. The lines that earn their place usually name something specific the agent lacks, such as a command, path, threshold, or trap.
 - For judgement work, give the test that separates a good answer from a plausible one ("pick the design where each piece of state has one owner") instead of steps the model already knows.
-- Include only what the agent can't infer from the code, the task, or its training: non-obvious conventions, constraints, traps, and how to verify the work.
-- Leave out generic best practice, explanations of well-known concepts, summaries of code the agent can read, rules a linter enforces, background and rationale that don't change actions, and commentary about the doc itself (how it works, why it exists, its history). For a skill, that commentary goes in its `README.md`.
+- Leave out rules a linter enforces, explanations of concepts the model already knows, and commentary about the doc itself (how it works, why it exists, its history). For a skill, that commentary goes in its `README.md`.
 - Write imperative instructions. Say what to do; reserve "don't" for real traps. Long lists of prohibitions make agents timid.
-- Use precise terms the model already knows instead of defining them.
 - State what done looks like and how to check it, and require evidence before claiming success. Name the shortcut that would look finished but isn't, such as a convincing write-up nobody tested, and the evidence that rules it out.
 - Keep the user growing and in control. When a doc has the agent do work for someone, say which decisions stay with them and what they should understand afterwards: the choice that mattered, why, and how to judge it next time. Build this into the work and the reply, sized to the task, rather than adding a lecture or a quiz.
 - Say when to stop and ask the user, and what to ask. Otherwise agents guess. For workflows that retry or change external state, also say when to stop trying; approval for the task doesn't widen its scope or permissions.
 - Put each gotcha at the step where it applies, not in a closing list. If the doc has no steps, such as a library or API reference, collect its gotchas in one list near the top.
-- Keep one source of truth. Point to a file instead of copying it, and don't repeat a rule another loaded doc already states.
+- Keep one source of truth. Point to a file instead of copying it. Check the doc against everything else that loads with it (global instructions, `AGENTS.md`, installed skills) and remove contradictions and overlaps. Overlapping skills trigger unpredictably.
 - Every pointer to another file says what it holds and when to read it.
 - Keep content agent-agnostic. Describe actions ("ask the user", "search the codebase"), not one harness's tool names, paths, or syntax. When an agent would otherwise pick the wrong tool, state the action, then name tools only as examples that cover the supported harnesses or a fallback for the rest: "start a separate session, such as `start_session` in the Claude desktop app or a subagent thread in Codex; use a background subagent where neither exists." Put other unavoidable harness specifics, such as frontmatter fields, in thin adapter files.
 
-## Cut
+## Update or trim an existing doc
 
-When reviewing or updating an agent doc, look for whole sections to delete before polishing sentences. Sort each instruction:
+Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions.
 
-- Restates the code, types, or config, or the intended models follow it anyway from the task, repo, and other loaded instructions: delete it.
-- A test, linter, type, hook, or script could enforce it: build the check, confirm it fails on a violation, then delete the line or replace it with a pointer to the check.
-- Needs judgement: keep it, as short as it can be.
-
-Revisit older workarounds when the model or harness changes.
-
-Check the doc against everything else that loads with it: global instructions, `AGENTS.md`, and installed skills. Remove contradictions and overlaps. Overlapping skills trigger unpredictably.
-
-## Update an existing doc
-
-Read the whole doc and anything that points to it first. Keep what works, fix the specific failure, and look for a line to delete for each line you add. When a model or harness changes, expect deletions rather than additions. When the agent hits a mistake that could recur, first make it fail a check (test, linter, type, hook). Add a gotcha or fix the general instruction only when no check can catch it. Don't add a rule for a mistake that won't recur.
+- Look for whole sections to delete before polishing sentences. Shorten by deleting, not by compressing what's left into a summary, which loses details whose use only shows mid-task. If you do rewrite heavily, compare the old and new versions on real tasks.
+- If a test, linter, type, hook, or script could enforce a line, build the check, confirm it fails on a violation, then delete the line or replace it with a pointer to the check.
+- When the agent makes a mistake that could recur, build a check for it too. Add a gotcha or fix the general instruction only when no check can catch it.
 
 ## Verify
 
