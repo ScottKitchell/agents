@@ -31,5 +31,5 @@ Design choices, from research in November 2026:
 ## Iterating
 
 - Harness formats change every few months. Each reference has a "Current docs" list; re-check those links and update the "Checked" date.
-- Test a change by asking a fresh agent session to create or trim a skill and an `AGENTS.md`, with and without the skill, then compare the results.
+- Test a change with the [eval suite](evals/README.md). Run it after editing the skill, and when a new model or harness version arrives.
 - Apply the skill to itself: every change should leave it no longer than it needs to be.

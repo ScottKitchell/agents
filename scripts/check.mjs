@@ -13,6 +13,7 @@ function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (name === ".git" || name === "node_modules") continue;
     const path = join(dir, name);
+    if (/\/evals\/(runs|private)$/.test(path)) continue; // git-ignored eval output
     out.push(path);
     if (statSync(path).isDirectory()) walk(path, out);
   }
