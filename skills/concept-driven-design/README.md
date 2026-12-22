@@ -18,7 +18,7 @@ The [skill](SKILL.md) aims for **conceptual integrity**. A user can predict what
 
 The [full write-up](../../concept-driven-design/concept-driven-design.md) explains the method, worked example and sources. Update it first when the method changes.
 
-The [skill](SKILL.md) gives the principles and prediction test. For structural decisions, it points to three guides.
+The [skill](SKILL.md) gives the principles and prediction test. For anything beyond a small, local change, it points to three guides.
 
 - [Architecture](references/architecture.md) helps locate the owner of a rule, preserve contracts and decide when to document a concept map.
 - [Code](references/code.md) helps choose abstractions, make behaviour clear at the call site and test competing interpretations.

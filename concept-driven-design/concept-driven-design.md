@@ -2,9 +2,9 @@
 
 **Concept-driven design means people can guess how something works, and be right.**
 
-1. **Choose the fewest ideas that predict what happens.** First understand what actually happens. Merge ideas when the difference never matters. Split them when merging would make someone guess wrong.
-2. **Make each idea obvious.** Its name, form and place should show what it does, what it owns and how it relates to other ideas. Hide what people don't need to know to use it.
-3. **Make the whole system predictable.** Understanding one part should help people predict how the rest works. The product, code, data and docs should all tell the same story.
+1. **Simplicity: choose the fewest ideas that predict what happens.** First understand what actually happens. Read the repo's concept map if it has one. Merge ideas when the difference never matters. Split them when merging would make someone guess wrong.
+2. **Clarity: make each idea obvious.** Its name, form and place should show what it does, what it owns and how it relates to other ideas. Hide what people don't need to know to use it.
+3. **Coherence: make the whole system predictable.** Understanding one part should help people predict how the rest works. The product, code, data and docs should all tell the same story.
 
 **Test it:** Guess from the outside, then check. Predict what happens, what stays the same and where you'd make a change. When the guess is wrong, fix the idea, its shape or its behaviour before adding an explanation.
 
@@ -28,20 +28,22 @@ The **shape** is what people can see at a glance. Names, grouping, order and hie
 
 **Drift** occurs when the product, code or documentation begins to contradict the model. A screen that treats every failed payment as the end of a subscription has drifted from the rule above.
 
-## Four qualities of a good concept
+## Test a concept against the principles
 
-"What you expect is what you get" holds when the **shape** sets the right expectation at a glance and every concept in the model is **faithful, distinct, necessary and composable**. Aim for the smallest model that meets all four.
+Aim for the smallest model that passes these checks.
 
-| Quality | Test | Example |
+| Principle | Check | Example |
 | --- | --- | --- |
-| **Faithful** | Does the behaviour match the promise? | If access continues during a three-day grace period, a failed payment on day one must leave access intact. |
-| **Distinct** | Where does this concept’s responsibility end and another’s begin? | A payment attempt records the outcome of a charge. A subscription determines access. |
-| **Necessary** | What becomes harder to explain, predict or change if we remove this concept? | If a proposed `AccessManager` only forwards the subscription’s answer, callers can ask the subscription directly. |
-| **Composable** | Can other parts rely on this promise without knowing how it works? | The account page can show access and payment status together without knowing how long the grace period lasts. |
+| **Simplicity** | What becomes harder to explain, predict or change if we remove this concept? | If a proposed `AccessManager` only forwards the subscription’s answer, callers can ask the subscription directly. |
+| **Simplicity** | Would merging these concepts lose a valid case? | A failed payment and an active subscription can both be true, so one status cannot represent them. |
+| **Clarity** | Can someone tell from the outside what this concept does and what it owns? | `subscription.grantsAccessAt(now)` shows that the subscription decides access. |
+| **Coherence** | Can other parts rely on this concept’s promise without knowing how it works? | The account page can show access and payment status together without knowing how long the grace period lasts. |
 
-Use **Distinct** and **Necessary** together. A plan’s name and price can change independently, yet both can remain simple properties of the plan. A failed payment and an active subscription need separate representation because combining them into one status loses a valid case. Separate meanings can still share a file, table or screen.
+Then run the prediction test. If access continues during a three-day grace period, a failed payment on day one must leave access intact.
 
-To test **Composable**, assume every part keeps its promise. Could the system still give the wrong answer? A payment failure and an active subscription tell us nothing about the next retry date. To display “Next attempt on Friday”, the account page also needs a confirmed schedule.
+Separate concepts only when the difference matters. A plan’s name and price can change independently, yet both can remain simple properties of the plan. Separate meanings can still share a file, table or screen.
+
+For **Coherence**, also assume every part keeps its promise. Could the system still give the wrong answer? A payment failure and an active subscription tell us nothing about the next retry date. To display “Next attempt on Friday”, the account page also needs a confirmed schedule.
 
 ## Make the model visible
 
@@ -59,7 +61,7 @@ Make the structure as informative as the names.
 ## Apply CDD to a change
 
 1. **Find the existing model.** Follow a real task from the words people use to the outcome they see. Compare the interface, implementation and tests. Where do they disagree?
-2. **Test the proposed model.** Try the existing concepts first. When two boundaries seem plausible, try a change that would affect them differently. Prefer the design where each rule has one owner and callers need to know least. Use the four qualities to decide whether to introduce, redefine, split or merge a concept.
+2. **Test the proposed model.** Try the existing concepts first. When two boundaries seem plausible, try a change that would affect them differently. Prefer the design where each rule has one owner and callers need to know least. Use the principles to decide whether to introduce, redefine, split or merge a concept.
 3. **Make the change.** Put each rule where people would look to change it. If a concept changes meaning, update the affected code, tests, interface and documentation. Preserve existing contracts or plan how consumers will migrate.
 4. **Check the result.** Skim the interface. Predict what will change, what will stay true and where the decision is made. Trace the behaviour to check those predictions. A mismatch may point to a misleading name, a confusing structure or an incorrect rule. For a risky change, name the one fact its safety depends on and prove it by running the real code.
 
@@ -103,7 +105,7 @@ Verify each entry against the behaviour and code paths it describes. Update affe
 
 ## Related ideas
 
-- Fred Brooks’s **conceptual integrity** is the goal. The four qualities give teams a way to assess it during everyday design and review.
+- Fred Brooks’s **conceptual integrity** is the goal. The three principles and the prediction test give teams a way to assess it during everyday design and review.
 - Daniel Jackson’s **Concept Design** connects a concept’s purpose to its observable behaviour. CDD also asks how clearly the structure of the code communicates that behaviour.
 - Eric Evans’s **Domain-Driven Design** provides the ideas of ubiquitous language and bounded contexts.
 - Don Norman’s **conceptual models and signifiers** help explain how people infer what they can do from what they see.
