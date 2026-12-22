@@ -4,7 +4,7 @@ Use Concept-Driven Design (CDD) so **what you expect is what you get** from the 
 
 ## How it fits together
 
-The [full write-up](../../concept-driven-design/concept-driven-design.md) explains the method, worked example and sources. Update it first when the method changes. Keep the [skill](SKILL.md) focused on the four qualities of a good concept and how to test them. The guides cover [ownership and contracts](references/architecture.md), [callers and tests](references/code.md) and [user decisions and feedback](references/product.md).
+The [full write-up](../../concept-driven-design/concept-driven-design.md) explains the method, worked example and sources. Update it first when the method changes. The [skill](SKILL.md) gives the three principles and a test for applying them. The guides cover [ownership and contracts](references/architecture.md), [callers and tests](references/code.md) and [user decisions and feedback](references/product.md).
 
 ## Evaluate the skill
 

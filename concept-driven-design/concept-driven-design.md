@@ -1,6 +1,12 @@
 # Concept-Driven Design (CDD)
 
-Concept-Driven Design builds software around one standard: **what you expect is what you get**. Organise software around the ideas people use to understand it, so a customer can predict what an action will do and a developer can predict where a rule lives and what changing it will affect without reading every line underneath.
+**Concept-driven design means people can guess how something works, and be right.**
+
+1. **Choose the fewest ideas that predict what happens.** First understand what actually happens. Merge ideas when the difference never matters. Split them when merging would make someone guess wrong.
+2. **Make each idea obvious.** Its name, form and place should show what it does, what it owns and how it relates to other ideas.
+3. **Make it true everywhere.** The product, code, data and docs should behave the way the ideas say, individually and together.
+
+**Test it:** Guess from the outside, then check. Predict what happens, what stays the same and where you'd make a change. When the guess is wrong, fix the idea, its shape or its behaviour before adding an explanation.
 
 That agreement between expectation and behaviour is **conceptual integrity**. The product, code, tests and documentation tell the same story.
 
