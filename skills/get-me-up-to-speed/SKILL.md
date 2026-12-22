@@ -42,7 +42,9 @@ Anchor new ideas to what the user already knows: a comparison to a familiar syst
 
 ## 4. Give them the language
 
-The user needs to talk the talk in the conversation. Name each term the people involved use, in **bold**, with a plain one-line meaning when it first matters. Use the `concept-driven-design` skill's approach to vocabulary: identify the concepts and their names, use the exact names the team uses, give the standard industry term where one exists, and flag overloaded words, synonyms different people use for the same thing, and jargon that means something different here than elsewhere. Reuse terms consistently once introduced.
+The user needs to talk the talk in the conversation. Name each term the people involved use, in **bold**, with a plain one-line meaning when it first matters. Use the team's exact names, give the standard industry term where one exists, and flag overloaded words, synonyms different people use for the same thing, and jargon that means something different here than elsewhere. Reuse terms consistently once introduced.
+
+For example: "A **draft** is an email waiting for review. Watch this one: support means the version they can edit, while engineering means the locked original. When someone says 'the draft changed', ask which one."
 
 ## 5. Guide and branch
 

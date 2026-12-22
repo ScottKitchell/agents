@@ -18,7 +18,7 @@ Research reviewed on 24 November 2026, building on the instructional-design revi
 
 Broad topics have no natural endpoint, so the lesson is bounded by the user's job (or a default working overview), a visible route of at most five stops, and an explicit "Stop here" at every checkpoint. The five-stop cap is a judgement, not a researched limit.
 
-The checkpoint menu, the definition of "load-bearing" detail and the vocabulary step (borrowed from `concept-driven-design`) are design judgements, not tested protocols.
+The checkpoint menu, the definition of "load-bearing" detail and the vocabulary step are design judgements, not tested protocols.
 
 ## Check changes
 
