@@ -14,3 +14,9 @@ metadata:
 3. **Make the whole system predictable.** Understanding one part should help people predict how the rest works. The product, code, data and docs should all tell the same story.
 
 **Test it:** Guess from the outside, then check. Predict what happens, what stays the same and where you'd make a change. When the guess is wrong, fix the idea, its shape or its behaviour before adding an explanation.
+
+When making structural decisions, consult the relevant guides.
+
+- [Architecture](references/architecture.md) for system boundaries, ownership, contracts and concept maps.
+- [Code](references/code.md) for abstractions, interfaces, implementation and review.
+- [Product and UX](references/product.md) for user journeys, interactions and information hierarchy.

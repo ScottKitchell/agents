@@ -1,23 +1,23 @@
-# CDD for Product and UX
+# CDD for product and UX
 
-## Start with the user's decision
+## Start with the user’s decision
 
-Walk through the task in the user's words. What do they know on arrival, what are they trying to change and what do they expect to remain true? Use familiar patterns unless they imply the wrong behaviour.
+Walk through the task in the user’s words. What do they know on arrival? What should change and what should stay true? Find the closest familiar journey in the product. Try placing the action where people already make that decision before adding a screen.
 
-Place the action where someone would first look for it. Before adding a screen or navigation item, try the existing flow. Group the facts needed for one decision even when different systems own them. Keep internal distinctions out of the interface until they affect what someone can do or expect.
+## Choose what to show together
 
-## Make consequences visible
+Group the facts people need for one decision, even when different systems own them. Make the object, its current state and the main action easy to find at a glance. Reveal an internal distinction when it changes what someone can do or expect.
 
-Use hierarchy, proximity and labels to show what the action affects. Show the cost, timing or loss of access beside the action when it affects the decision. After the action, show the resulting state and the next useful action. Keep the language consistent when they return through another route or receive a notification.
+An editor wants to stop Sam editing a document. Sam has direct access and belongs to the Design team. Show Sam once under **Can edit**, with both reasons visible where the editor manages access.
 
-Suppose cancelling stops renewal and access continues until 30 June.
+## Make consequences predictable
 
-- Beside the renewal date, offer **Turn off auto-renewal**.
-- Before confirmation, show when access ends and whether another charge is due.
-- After confirmation, replace the renewal date with **Access until 30 June**. Offer **Turn on auto-renewal** only if supported.
+Ask someone to predict the outcome from the action label and its position. Put costs, timing and affected people beside the action when they could change the decision.
 
-If the same product also allows immediate termination, make the different outcomes clear before anyone acts. A single **Cancel** label cannot distinguish them.
+Label the action **Remove direct access**. Before confirmation, say “Sam will still be able to edit through the Design team.” After removal, keep Sam visible with **Can edit via Design**. Let the editor inspect who else would be affected before changing team access.
 
-## Check delays, failures and reversals
+## Check what carries across journeys
 
-Skim the screen without explanatory copy. Can someone locate the action and tell what it applies to? Then read the copy and predict the result. Trace a delay, failure or reversal that could invalidate that prediction. Distinguish a request being received from its effect taking place. Show only dates, outcomes and recovery actions the system can support.
+Reuse familiar language and interactions where the consequences match. Where they differ, make the difference visible before commitment. A folder can use the same sharing controls as a document, but the editor needs to know when a change also affects everything inside.
+
+Follow the result through another route, such as a notification or a reopened screen. Try a delay, failure or reversal. Show a request as pending until its effect is confirmed, and offer only recovery actions the system supports. Check effective access from the affected person’s side using a test account.

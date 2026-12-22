@@ -59,11 +59,11 @@ Make the structure as informative as the names.
 ## Apply CDD to a change
 
 1. **Find the existing model.** Follow a real task from the words people use to the outcome they see. Compare the interface, implementation and tests. Where do they disagree?
-2. **Test the proposed model.** Try the existing concepts first. When a change crosses a module boundary, sketch two different shapes before choosing. Prefer the one where each rule and piece of state has one owner and callers need to know least. If both seem plausible, find a case where they predict different outcomes. Use the four qualities to decide whether to introduce, redefine, split or merge a concept.
+2. **Test the proposed model.** Try the existing concepts first. When two boundaries seem plausible, try a change that would affect them differently. Prefer the design where each rule has one owner and callers need to know least. Use the four qualities to decide whether to introduce, redefine, split or merge a concept.
 3. **Make the change.** Put each rule where people would look to change it. If a concept changes meaning, update the affected code, tests, interface and documentation. Preserve existing contracts or plan how consumers will migrate.
 4. **Check the result.** Skim the interface. Predict what will change, what will stay true and where the decision is made. Trace the behaviour to check those predictions. A mismatch may point to a misleading name, a confusing structure or an incorrect rule. For a risky change, name the one fact its safety depends on and prove it by running the real code.
 
-Do this mentally for a small fix. For a feature, explain the key decision in a sentence or two. For a new area, sketch a **concept map** showing what each concept does and how the concepts relate. Ask the user about unresolved choices that would change behaviour, compatibility or scope.
+Do this mentally for a small fix. For a feature, explain the key decision in a sentence or two. When a new area introduces relationships that are hard to infer, sketch a **concept map**. Ask the user about unresolved choices that would change behaviour, compatibility or scope.
 
 ## Worked example: a failed renewal
 
@@ -81,9 +81,9 @@ Two changes help check the design. Extending the grace period should change one 
 
 ## Keep a concept map
 
-Fresh teammates and coding agents start every session without the model in their head. Reconstructing it from source files each time invites guesswork and drift.
+Keep a **concept map** when people need knowledge they would struggle to infer from the code. A useful entry prevents a specific misunderstanding about a high-level concept, its relationships or who owns a decision.
 
-For a non-trivial codebase, keep a short **concept map** (15 to 30 lines) in `CONCEPTS.md` or a `Concepts` section in `AGENTS.md`. List each core concept with its one-sentence promise, boundary, main code path and any intentional UI name mapping:
+Use the repo’s existing map if it has one. Otherwise, put the map in `CONCEPTS.md` and link to it from `AGENTS.md` with a note about when to read it. For the renewal example, the map could look like this.
 
 ```markdown
 ## Concepts
@@ -92,7 +92,7 @@ For a non-trivial codebase, keep a short **concept map** (15 to 30 lines) in `CO
 - **PaymentAttempt** (`src/billing/attempts/`): records the outcome of one charge. Does not end a subscription on failure.
 ```
 
-Keep it tied to real paths and update it in the same change whenever a concept is added, renamed or redefined. A stale map misleads faster than no map at all, so always verify it against the code and UI.
+Verify each entry against the behaviour and code paths it describes. Update affected entries in the same change as the model. Keep implementation details with the code.
 
 ## Where judgement matters
 

@@ -1,29 +1,33 @@
-# CDD for Architecture and Planning
+# CDD for architecture and planning
 
-Open a plan with the behaviour the system must support. Identify which part of the system makes each decision, what information it needs and what existing callers can rely on. Then choose the implementation.
+## Find the existing model
 
-## Decide where each rule belongs
+Start with a real operation. Read the relevant entries in the repo’s concept map, then trace the operation from the user’s action through the code to the stored facts and the result. Where do the names, rules or outcomes disagree?
 
-Trace one operation across boundaries. If several callers reconstruct the same decision from raw fields, put that decision behind the interface of the concept that owns it.
+Try the existing concepts first. If two parts of the system use the same word differently, identify what each side needs to know. A billing contact and a workspace member can share an email address while having independent lifecycles.
 
-For example, the payment system reports whether a charge succeeded. The subscription determines whether access continues during retries. Both the access check and the account page need that decision. Neither should interpret payment error codes.
+## Decide which facts belong together
 
-Use a change to test the boundary. Extending the grace period should change one rule. Replacing the payment provider should leave that rule intact. Frequent joint edits suggest coupling worth investigating. Shared deployment alone tells you little about ownership.
+Find a case where one fact changes and the other stays true. Represent them separately if combining them would lose that case. Use a single state for mutually exclusive alternatives.
 
-When a change crosses a module boundary, sketch two different shapes (types, signatures and boundaries) before choosing. Prefer the one where each rule and piece of state has one owner, each task has one way to do it and callers need to know least. Show the user both and the reason for the pick when the choice is hard to reverse.
+An old app shows any article with a `publishedAt` timestamp. Storing tomorrow’s schedule there would publish the article today. Keep `scheduledFor` separate so editors can reschedule without changing what readers see.
 
-## Represent the model
+## Give each rule an owner
 
-- Make the module responsible for each rule easy to find. Add a service or data store only when it meets a specific operational need.
-- Use a single state for mutually exclusive alternatives. Keep separate fields for facts that can coexist. A read model can combine them for one task.
-- Within a **bounded context**, keep one meaning per term. At the boundary, map the facts the receiving context needs. For example, a billing contact and a workspace member can share an email without sharing a lifecycle.
+When callers reconstruct a decision from raw fields, put the complete decision behind its owner’s interface. A **deep module** lets callers use substantial behaviour with little knowledge of its implementation.
 
-## Check contracts
+Test a proposed boundary with a likely change. If the grace period doubles, the account page and access check should agree after changing one subscription rule. Replacing the payment provider should leave that rule intact.
 
-Name events for facts that have occurred. A consumer of `PaymentAttemptFailed` can infer neither `SubscriptionEnded` nor `RetryScheduled`. If timing matters, check what consumers can safely conclude when messages arrive late or out of order.
+## Check the contract end to end
 
-Before changing a stored field or public contract, inspect existing records and consumers. Preserve old meanings with an adapter or a staged migration where needed. Check an old record or client against the new behaviour. Use a contract test for a behavioural guarantee or a dependency rule for an import boundary.
+Inspect existing consumers and stored records before changing what a field or event means. Preserve the meaning for old clients or describe how they will migrate. If compatibility changes the product decision, surface that trade-off before implementing it.
 
-## Keep a concept map
+Try a delayed or repeated operation. Reschedule an article, then run the original job late. The publishing module must verify that the schedule is still current and due when it commits publication. Check the feed, search results and old app for premature visibility.
 
-For a non-trivial repo, keep a 15-to-30-line concept map in `CONCEPTS.md` or a `Concepts` section in `AGENTS.md`. Give each core concept one line with its promise, boundary, code path and any deliberate UI-to-code name mapping. Tie entries to real paths and update the map in the same change as any model update so it stays accurate for fresh sessions and PR reviews.
+## Maintain a concept map
+
+When a high-level distinction is hard to infer from code, capture it in the repo’s existing map. If none exists, use `CONCEPTS.md` and link to it from `AGENTS.md` with a note about when to read it.
+
+For each core concept, explain what it represents, which decisions it owns, how it relates to other concepts and where its behaviour lives. Include surprising translations between product and code. Leave implementation details with the code.
+
+Verify the relevant entries against actual behaviour and paths. Update them alongside changes to the model. If the map and system disagree, establish which behaviour is intended before changing either.
