@@ -11,6 +11,6 @@ metadata:
 
 1. **Choose the fewest ideas that predict what happens.** First understand what actually happens. Merge ideas when the difference never matters. Split them when merging would make someone guess wrong.
 2. **Make each idea obvious.** Its name, form and place should show what it does, what it owns and how it relates to other ideas. Hide what people don't need to know to use it.
-3. **Make it true everywhere.** The product, code, data and docs should behave the way the ideas say, individually and together.
+3. **Make the whole system predictable.** Understanding one part should help people predict how the rest works. The product, code, data and docs should all tell the same story.
 
 **Test it:** Guess from the outside, then check. Predict what happens, what stays the same and where you'd make a change. When the guess is wrong, fix the idea, its shape or its behaviour before adding an explanation.
