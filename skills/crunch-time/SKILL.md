@@ -18,7 +18,7 @@ Clear sources fast. Do the investigation and sorting yourself, put every decisio
 - **Finding:** Something a source raises that might need a response. Each finding becomes a decision, an action, or nothing.
 - **Decision:** A choice between credible alternatives that needs the user's priorities, preferences, or domain knowledge, and materially changes what happens next.
 - **Action:** A concrete change to a named target whose right course is clear, such as a fix in a PR or a reply to a thread. An action needs approval, not judgement, however large it is. Settled decisions produce actions too.
-- **Decision page:** The one place that shows every decision, its state, and the work under way. The user answers on it or in chat; both count equally, and the page always reflects both.
+- **Decision page:** The one place that shows every decision and what was decided. It holds only a title and the decisions. The user answers on it or in chat; both count equally, and the page always reflects both.
 - **Approval:** Permission to run an action. A crunch-time request alone approves only inspection and discussion. Approval comes from the wider task, a batch approval, or a decision answer, and covers only what it plainly names. A decision answer approves the concrete, reversible local work it settles. Pushing, posting, merging, publishing, and other external changes need approval that names them. Reuse approval already given.
 - **Batch approval:** One decision covering every ready action that lacks approval at that point.
 - **Discussion-only:** A session in which the user asks for nothing to run. Skip batch approvals, run no actions, and list proposed actions in the recap.
@@ -35,11 +35,7 @@ For each finding, establish:
 - Why does this user need to make it?
 - Which plausible alternatives have materially different consequences?
 
-Then classify it:
-
-- **Decision** when credible alternatives have materially different consequences and only the user can weigh them: genuine trade-offs, conflicting requirements, scope, and preference. Do not invent alternatives for a settled issue.
-- **Action** when the right course is clear. Record the action and its target. A large or difficult fix does not by itself need judgement.
-- **Drop** duplicates, resolved findings, and findings that need no response.
+Then make it a decision or an action, or drop it if it is a duplicate, already resolved, or needs no response. Do not invent alternatives for a settled issue.
 
 Settle anything the available evidence can answer during investigation, not on the page. If only the user can supply a fact and it changes the decision, state that dependency and give a conditional recommendation. If evidence cannot be verified, identify the limitation rather than treating it as a user preference.
 
@@ -49,7 +45,7 @@ Merge findings that depend on the same underlying choice, retaining their source
 
 Read [references/page.md](references/page.md) for the page's data format and how to show it in this harness. Use the bundled template; do not design a new page. If no page can be shown, present all the decisions together in chat with the same content.
 
-Order decisions so prerequisites come before the decisions that depend on them, then by impact and urgency. If any ready action lacks approval, make the batch approval D1. Use the page summary for what was inspected and, if useful, what was dropped.
+Order decisions so prerequisites come before the decisions that depend on them, then by impact and urgency. If any ready action lacks approval, make the batch approval D1.
 
 The user should be able to decide well from the page alone. For each decision, give:
 
@@ -57,11 +53,13 @@ The user should be able to decide well from the page alone. For each decision, g
 - **Context:** What raised it, the relevant current behaviour or constraint, and why the choice matters. Explain enough that opening the source is optional; include evidence links for checking detail. Define any term the user may not know.
 - **Visual:** A diagram, screenshot, mock-up, short code excerpt, or small table when seeing it is quicker than reading it, such as a flow, a before and after, or a UI choice. Leave it out when a sentence does the job.
 - **Recommendation:** A concrete course of action, specific enough that the user could approve it as written, and the reason it best fits the known goal. State any assumption that could reverse it.
-- **Options:** Only credible choices, each with the consequence that distinguishes it. Scale detail to the stakes and how hard the choice is to reverse; a small, reversible decision may need only a short paragraph.
+- **Options:** Only credible choices, each with the consequence that distinguishes it. Scale detail to the stakes and how hard the choice is to reverse; a small, reversible decision may need only a short paragraph. If carrying out an option ends in an external change, such as pushing it, say so in its consequence, so that choosing it approves the change too.
 
-Then reply in chat with the link or page, how many decisions are waiting, and nothing the page already says. If inspection finds no decisions, say so rather than manufacturing one, and skip the page unless there are actions to approve.
+Then reply in chat with the link or page, how many decisions are waiting, and, if useful, one sentence on what was dropped. Don't repeat the page. Report progress on actions in chat too. If inspection finds no decisions, say so rather than manufacturing one, and skip the page unless there are actions to approve.
 
 ## Handle answers
+
+This can run for many turns. If your context has been summarised since you last read this file, read it, [references/page.md](references/page.md), and the decisions file again before acting on answers.
 
 The user can answer some or all decisions, in any order, add a note, propose another approach, ask a question, or decide later. Never answer for them, treat silence as acceptance, or treat a recommendation as chosen because it was recommended.
 
@@ -69,12 +67,12 @@ Read an answer and its note together. A note can change or put a condition on th
 
 After each batch of answers:
 
-1. Record settled decisions with their rationale, any condition that affects implementation, and the actions they produce. Keep "decide later" visible as deferred, with any condition for revisiting it. Deferred means unresolved, not rejected.
+1. Record settled decisions with their rationale, any condition that affects implementation, and the actions they produce. Keep "decide later" visible as deferred, with any condition for revisiting it. Deferred means unresolved, not rejected. An action the user unticks is declined; don't raise it again without new evidence.
 2. Re-evaluate the remaining decisions: remove choices that are now settled, revise affected recommendations, and add any decision a newly revealed constraint or concern creates.
 3. Start the newly approved actions.
 4. Update the page once with all of it.
 
-Answer questions asked in chat in chat. Update the page when the exchange settles or changes a decision, so it never disagrees with the conversation. Update it too when work finishes, fails, or raises a decision, but group small changes, since an update can interrupt someone who is reading or typing. Preserve decision and action IDs; never reuse one. Avoid reopening settled choices without new evidence or a user request.
+Answer questions asked in chat in chat. Update the page when the exchange settles or changes a decision, so it never disagrees with the conversation. Update it too when work raises a decision or changes the outcome of one, but group small changes, since an update can interrupt someone who is reading or typing. Preserve decision and action IDs; never reuse one. Avoid reopening settled choices without new evidence or a user request.
 
 ## Run actions
 

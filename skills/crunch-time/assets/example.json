@@ -1,6 +1,5 @@
 {
   "title": "Duplicate records PR",
-  "summary": "Three decisions from the PR and its review. Two review comments were already fixed, so they aren't here.",
   "decisions": [
     {
       "id": "D1",
@@ -35,6 +34,5 @@
         { "label": "Tell affected users too", "consequence": "No surprises, but it needs copy and a send list before release." }
       ]
     }
-  ],
-  "work": []
+  ]
 }

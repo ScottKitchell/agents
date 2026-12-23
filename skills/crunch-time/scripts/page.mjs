@@ -13,7 +13,7 @@ const template = join(dirname(fileURLToPath(import.meta.url)), "../assets/page.h
 function problems(state) {
   const out = [], ids = new Set();
   const need = (ok, msg) => ok || out.push(msg);
-  need(state.title && state.summary, "the page needs a title and summary");
+  need(state.title, "the page needs a title");
   need(Array.isArray(state.decisions), "decisions must be a list");
   for (const d of state.decisions ?? []) {
     const at = d.id ?? d.title;
@@ -22,8 +22,15 @@ function problems(state) {
     ids.add(d.id);
     need(d.title && d.context, `${at}: needs a title and context`);
     need(["open", "settled", "deferred"].includes(d.status), `${at}: status must be open, settled or deferred`);
-    if (d.status !== "open") need(d.outcome, `${at}: needs an outcome`);
-    else if (d.actions) need(d.actions.length && d.actions.every((a) => a.id && a.target && a.change && a.why), `${at}: every action needs id, target, change and why`);
+    if (d.status === "settled") {
+      need(d.answer, `${at}: a settled decision needs an answer`);
+      const codes = state.decisions.flatMap((x) => [x.id, ...(x.actions ?? []).map((a) => a.id)]);
+      need(!(d.answer ?? "").split(/[^\w-]+/).some((word) => codes.includes(word)), `${at}: the answer must say what was decided in words, not decision or action IDs`);
+      need(d.outcome, `${at}: a settled decision needs an outcome`);
+      if (d.actions) need(Array.isArray(d.approved) && d.approved.every((id) => d.actions.some((a) => a.id === id)), `${at}: "approved" must list the IDs of the approved actions`);
+      else need(d.choice === undefined || d.options?.some((o) => o.label === d.choice), `${at}: "choice" must match an option's label`);
+    }
+    if (d.actions) need(d.actions.length && d.actions.every((a) => a.id && a.target && a.change && a.why), `${at}: every action needs id, target, change and why`);
     else {
       need(d.recommendation, `${at}: needs a recommendation with its reason`);
       need(d.options?.length >= 2 && d.options.every((o) => o.label && o.consequence), `${at}: needs two or more options, each with a label and consequence`);
@@ -31,11 +38,9 @@ function problems(state) {
     }
   }
   for (const d of state.decisions ?? []) for (const id of d.after ?? []) need(ids.has(id), `${d.id}: "after" names unknown decision ${id}`);
-  for (const w of state.work ?? []) need(w.target && ["running", "waiting", "done", "failed"].includes(w.status), `work "${w.target}": needs a target and a status of running, waiting, done or failed`);
-  const html = [
-    ...(state.decisions ?? []).flatMap((d) => [d.context, d.recommendation, d.outcome, ...(d.discussion ?? []).filter((m) => m.from !== "user").map((m) => m.text)]),
-    ...(state.work ?? []).map((w) => w.note),
-  ].join("\n");
+  const html = (state.decisions ?? [])
+    .flatMap((d) => [d.context, d.recommendation, d.outcome, ...(d.discussion ?? []).filter((m) => m.from !== "user").map((m) => m.text)])
+    .join("\n");
   need(!/<(script|iframe|object|embed|form)\b|<[^>]*\son\w+\s*=|javascript:/i.test(html), "content can't contain scripts, event handlers, frames or forms; escape quoted source text");
   return out;
 }
@@ -44,7 +49,7 @@ function render(file, host) {
   const state = JSON.parse(readFileSync(file, "utf8"));
   const bad = problems(state);
   if (bad.length) throw new Error(bad.join("\n"));
-  const title = state.title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const title = `CRUNCH-TIME: ${state.title}`.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const page = readFileSync(template, "utf8")
     .replace("<title>Decisions</title>", () => `<title>${title}</title>`)
     .replace("/*HOST*/", host)

@@ -8,15 +8,19 @@ Copy the shape of [assets/example.json](../assets/example.json) into `decisions.
 
 | Field | Use |
 | --- | --- |
-| `title`, `summary` | Page heading and one or two sentences below it. Keep `title` fixed; unsent answers are stored under it. |
+| `title` | Names the task in a few words, such as "Duplicate records PR"; the page shows it as "CRUNCH-TIME: Duplicate records PR". Keep it fixed; unsent answers are stored under it. |
 | `decisions[]` | `id`, `title`, `status` (`open`, `settled`, `deferred`), `context`, `recommendation`, `options[]` of `label`, `consequence` and `recommended`. |
 | `after` | IDs of decisions whose answers could change this one. |
 | `actions[]` | On a batch approval, in place of `options` and `recommendation`: `id`, `target`, `change`, `why`, and `external: true` for anything visible outside the local workspace. The user can untick any of them, so combine steps that only make sense together. |
 | `discussion[]` | `from` (`user` or `agent`) and `text`. Add the user's question and your answer. |
-| `outcome` | What was decided and why. Required once `settled` or `deferred`. |
-| `work[]` | `target`, `status` (`running`, `waiting`, `done`, `failed`) and `note`, for actions under way, with a link to the worker or the evidence. |
+| `answer` | Once settled, what was decided, in a few words that make sense without opening the decision, such as "Commit the changes, but don't push or update installed skills". It shows under the folded heading. |
+| `choice` | Once settled, the `label` of the option the user chose. Leave it out if they chose another approach. |
+| `approved[]` | Once a batch approval is settled, the IDs of the approved actions. |
+| `outcome` | Once settled, the rationale, any condition, any approach that wasn't an option, and later the result of its actions with a link to the evidence. For a deferred decision, when to revisit it. |
 
-`context`, `recommendation`, `outcome`, `note`, and your discussion text are HTML; everything else is plain text. Escape `<`, `>` and `&` in anything quoted from a source. Put a visual in `context` as `<figure>` with a `<figcaption>`: inline SVG using `currentColor` so it reads in light and dark themes, or an `<img>` with a `data:` URI and alt text. Every page adds "Decide later" and a text box, so don't list them as options.
+`context`, `recommendation`, `outcome`, and your discussion text are HTML; everything else is plain text. Escape `<`, `>` and `&` in anything quoted from a source. Put a visual in `context` as `<figure>` with a `<figcaption>`: inline SVG using `currentColor` so it reads in light and dark themes, or an `<img>` with a `data:` URI and alt text. Every page adds "Decide later" and a text box, so don't list them as options.
+
+When a decision is settled, keep its other fields as they were. The page folds it under its heading in the same place, and shows the result where the inputs were. A deferred decision also folds, and can still be answered.
 
 Changing a decision's content makes it answerable again after the user has sent an answer, so every answer you receive must lead to a change: a new status, or a reply in `discussion`.
 
@@ -41,7 +45,7 @@ Keep the artifact private while its answers can approve work: anyone who can edi
 ### Local page
 
 1. Run `node <skill>/scripts/page.mjs serve decisions.json` in the background. It prints `PAGE <url>`, on port 4747 or a free one if that is taken. Open that beside the chat in the harness's browser if it has one, such as the in-app browser in the Codex app, and give the user the link.
-2. Each time the user sends answers, it prints a line starting `ANSWERS` and appends it to `answers.jsonl` beside the decisions file. Watch the output for `^ANSWERS` with a tool that wakes you, such as `Monitor` in Claude Code or `notify_on_output` in Grok Build. If there is none, tell the user to say "sent" in chat, and read `answers.jsonl` at the start of every turn.
+2. Each time the user sends answers, it prints a line starting `ANSWERS` and appends it to `answers.jsonl` beside the decisions file. Watch the output for `^ANSWERS` with a tool that wakes you, such as `Monitor` in Claude Code or `notify_on_output` in Grok Build. If there is none, tell the user to say "sent" in chat, and read `answers.jsonl` at the start of every turn, handling only the lines added since you last read it.
 3. To update, save `decisions.json`, then run `node <skill>/scripts/page.mjs check decisions.json` and fix anything it reports. The open page reloads itself.
 4. Stop the server when you finish.
 
