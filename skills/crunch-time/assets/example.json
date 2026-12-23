@@ -1,0 +1,40 @@
+{
+  "title": "Duplicate records PR",
+  "summary": "Three decisions from the PR and its review. Two review comments were already fixed, so they aren't here.",
+  "decisions": [
+    {
+      "id": "D1",
+      "title": "Approve the clear fixes?",
+      "status": "open",
+      "context": "<p>These have one sensible course, so they need your approval, not your judgement.</p>",
+      "actions": [
+        { "id": "A1", "target": "Duplicate records PR", "change": "Add the missing test for two simultaneous sign-ups.", "why": "The reviewer asked for it and the case is currently untested." },
+        { "id": "A2", "target": "Review thread on naming", "change": "Reply that the rename is done, and resolve the thread.", "why": "The rename is already in the latest commit.", "external": true }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Should this PR also repair the existing duplicates?",
+      "status": "open",
+      "context": "<p>The PR stops new duplicate records. A reviewer also wants the existing ones repaired, which needs a data migration. If we ship prevention alone, people who already have duplicates keep them until a second PR. <a href=\"https://example.com/review\">Review thread</a></p><figure><svg viewBox=\"0 0 640 120\" role=\"img\" aria-label=\"Prevention alone ships now. Including repair adds a migration and its review first.\" font-size=\"15\" fill=\"currentColor\"><text x=\"0\" y=\"36\">Separate</text><rect x=\"110\" y=\"16\" width=\"150\" height=\"30\" rx=\"4\" opacity=\".25\"/><text x=\"122\" y=\"36\">Prevention ships</text><rect x=\"270\" y=\"16\" width=\"230\" height=\"30\" rx=\"4\" opacity=\".12\"/><text x=\"282\" y=\"36\">Repair, reviewed on its own</text><text x=\"0\" y=\"91\">Together</text><rect x=\"110\" y=\"71\" width=\"230\" height=\"30\" rx=\"4\" opacity=\".12\"/><text x=\"122\" y=\"91\">Migration and its review</text><rect x=\"350\" y=\"71\" width=\"150\" height=\"30\" rx=\"4\" opacity=\".25\"/><text x=\"362\" y=\"91\">Both ship</text></svg><figcaption>Order of work, not to scale</figcaption></figure>",
+      "recommendation": "Ship prevention in this PR and track repair separately. The fix gets out sooner and the migration gets its own review. This assumes existing duplicates aren't blocking anyone; if they are, include repair now.",
+      "options": [
+        { "label": "Keep repair separate", "consequence": "Prevention ships now. Existing duplicates stay until the second PR.", "recommended": true },
+        { "label": "Include repair here", "consequence": "One release fixes everything, but it waits for the migration and carries its risk." }
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Who should hear about the repair?",
+      "status": "open",
+      "after": ["D2"],
+      "context": "<p>Repair merges records, so some people will see one entry where they had two. Support has no note about this yet.</p>",
+      "recommendation": "Tell support only. The merge keeps all the data, so a message to every user would raise worry about something most won't notice.",
+      "options": [
+        { "label": "Tell support only", "consequence": "Support can answer questions. Some users may be surprised first.", "recommended": true },
+        { "label": "Tell affected users too", "consequence": "No surprises, but it needs copy and a send list before release." }
+      ]
+    }
+  ],
+  "work": []
+}
