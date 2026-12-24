@@ -28,15 +28,17 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 #crunch label.pick:hover{border-color:var(--soft)}
 #crunch label.pick:has([type=radio]:checked){border-color:var(--key);background:var(--key-fill)}
 #crunch .pick.chosen{border-color:var(--done-ink)}#crunch .chosen .tag{color:var(--done-ink)}
+#crunch .pick>span{flex:1}
 #crunch .pick input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--key)}
 #crunch .tag{font-size:13px;font-weight:600;color:var(--key);margin-left:6px}#crunch .warn{color:var(--warn)}
-#crunch textarea{width:100%;min-height:46px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;field-sizing:content}
+#crunch textarea{width:100%;min-height:46px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;display:block;resize:vertical;field-sizing:content}
 #crunch button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
 #crunch button.go{background:var(--key);border-color:var(--key);color:var(--on-key);font-weight:600}
 #crunch button:disabled{opacity:.45;cursor:default}
 #crunch button.link{border:0;background:none;padding:0;color:var(--soft);text-decoration:underline}
 #crunch .said{margin:0 0 10px}#crunch .said>b+p{display:inline}
 #crunch :focus-visible{outline:2px solid var(--key);outline-offset:2px}#crunch summary:focus-visible{outline-offset:-4px}
+#crunch textarea:focus-visible{outline:none}#crunch .pick:has(textarea:focus-visible){border-color:var(--key)}
 #crunch .talk{margin:12px 0;padding-left:14px;border-left:1px solid var(--line)}
 #crunch .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #crunch footer{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
@@ -49,7 +51,7 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 const S = /*STATE*/null, HOST = "/*HOST*/";
 const root = document.getElementById("crunch"), $ = s => root.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const LATER = "Decide later", APPROVE = "Approve the ticked actions";
+const LATER = "Decide later", OWN = "Something else", APPROVE = "Approve the ticked actions";
 // A deferred decision can still be answered; only a settled one swaps its inputs for the result.
 const open = S.decisions.filter(d => d.status !== "settled");
 const waitsOn = d => (d.after ?? []).filter(id => open.some(o => o.id === id));
@@ -65,20 +67,20 @@ const saved = store.load() ?? {}, drafts = {};
 for (const d of open) {
   const a = saved[d.id], same = a?.print === print(d);
   if (!a || (a.sent && !same)) continue;
-  const labels = [LATER, ...(d.actions ? [APPROVE] : d.options.map(o => o.label))];
+  const labels = [OWN, LATER, ...(d.actions ? [APPROVE] : d.options.map(o => o.label))];
   drafts[d.id] = { ...a, choice: labels.includes(a.choice) ? a.choice : null, changed: !same };
 }
-const filled = a => !!a && !!(a.choice || a.note?.trim());
+const filled = a => !!a?.choice && (a.choice !== OWN || !!a.note?.trim());
 const ready = () => open.filter(d => filled(drafts[d.id]) && !drafts[d.id].sent);
 
 const pick = (d, label, detail, tag = "") => `<label class="pick"><input type="radio" name="${esc(d.id)}" value="${esc(label)}"${drafts[d.id]?.choice === label ? " checked" : ""}>
-  <span><b>${esc(label)}</b>${tag}${detail ? `<br>${esc(detail)}` : ""}</span></label>`;
+  <span><b>${esc(label)}</b>${tag}${detail ? `<br>${detail}` : ""}</span></label>`;
 const actions = d => d.actions.map(x => `<label class="pick"><input type="checkbox" value="${esc(x.id)}"${drafts[d.id]?.skip?.includes(x.id) ? "" : " checked"}>
   <span><b>${esc(x.id)} · ${esc(x.target)}</b>${x.external ? '<span class="tag warn">Visible to others</span>' : ""}<br>${esc(x.change)}<br><span class="soft">${esc(x.why)}</span></span></label>`).join("");
 const talk = d => d.discussion?.length ? `<div class="talk">${d.discussion.map(m => `<div class="said"><b>${m.from === "user" ? "You" : "Agent"}:</b> ${m.from === "user" ? esc(m.text) : m.text}</div>`).join("")}</div>` : "";
+const ownText = d => `<textarea rows="1" aria-label="Your own answer to ${esc(d.id)}" placeholder="Change an option, propose another, or ask a question">${esc(drafts[d.id]?.note)}</textarea>`;
 const inputs = d => `${d.actions ? `<fieldset aria-label="Actions to include">${actions(d)}</fieldset>` : ""}
-  <fieldset aria-label="Your answer">${d.actions ? pick(d, APPROVE) : d.options.map(o => pick(d, o.label, o.consequence, o.recommended ? '<span class="tag">Recommended</span>' : "")).join("")}${pick(d, LATER)}</fieldset>
-  <textarea id="note-${esc(d.id)}" rows="1" aria-label="Note on ${esc(d.id)}" placeholder="Add a condition, propose something else, or ask a question">${esc(drafts[d.id]?.note)}</textarea>
+  <fieldset aria-label="Your answer">${d.actions ? pick(d, APPROVE) : d.options.map(o => pick(d, o.label, esc(o.consequence), o.recommended ? '<span class="tag">Recommended</span>' : "")).join("")}${pick(d, OWN, ownText(d))}${pick(d, LATER, "Sets this aside so the rest can finish. You can still answer it later.")}</fieldset>
   <div class="row"><small class="soft" data-state style="flex:1"></small><button class="link" data-clear>Clear</button></div>`;
 const result = d => `<fieldset aria-label="Your decision">${d.actions
     ? d.actions.map(x => { const yes = d.approved.includes(x.id); return `<div class="pick${yes ? " chosen" : ""}"><span><b>${esc(x.id)} · ${esc(x.target)}</b><span class="tag${yes ? "" : " warn"}">${yes ? "Approved" : "Not approved"}</span><br>${esc(x.change)}<br><span class="soft">${esc(x.why)}</span></span></div>`; }).join("")
@@ -94,14 +96,12 @@ root.innerHTML = `<h1>${esc(heading)}</h1>${S.decisions.map(card).join("")}
   <footer class="row"><span id="status" role="status"></span><button id="copy">Copy answers</button><button id="send" class="go"></button></footer>`;
 
 function answer(d) {
-  const a = drafts[d.id], out = [];
-  if (a.choice) out.push(a.choice + ".");
+  const a = drafts[d.id], out = [a.choice === OWN ? `${OWN}: ${a.note.trim()}` : a.choice + "."];
   if (a.choice === APPROVE) {
     const skip = a.skip ?? [], yes = d.actions.filter(x => !skip.includes(x.id)).map(x => x.id);
     out.push(`Approved: ${yes.join(", ") || "none"}.`);
     if (skip.length) out.push(`Not approved: ${skip.join(", ")}.`);
   }
-  if (a.note?.trim()) out.push((a.choice ? "Note: " : "No choice yet. ") + a.note.trim());
   return `${d.id} (${d.title}) ${out.join(" ")}`;
 }
 const message = list => `Crunch-time answers for "${S.title}":\n${list.map(answer).join("\n")}`;
@@ -110,8 +110,8 @@ function refresh() {
   for (const d of open) {
     const a = drafts[d.id];
     const el = document.getElementById(d.id);
-    el.querySelector("[data-state]").textContent = a?.sent ? "Sent. Change your answer to send it again." : a?.changed && filled(a) ? "This decision changed after you drafted your answer. Check it still holds." : "";
-    el.querySelector("[data-clear]").hidden = !filled(a);
+    el.querySelector("[data-state]").textContent = a?.sent ? "Sent. Change your answer to send it again." : a?.changed && filled(a) ? "This decision changed after you drafted your answer. Check it still holds." : a?.choice === OWN && !filled(a) ? "Write your answer to send it." : "";
+    el.querySelector("[data-clear]").hidden = !a?.choice;
   }
   const n = ready().length;
   $("#send").textContent = n ? `Send ${n} answer${n > 1 ? "s" : ""}` : "Send answers";
@@ -120,12 +120,16 @@ function refresh() {
 }
 const say = t => { $("#status").textContent = t; };
 const save = () => { store.save(drafts); refresh(); };
-root.addEventListener("input", e => {
-  const el = e.target.closest("details"); if (!el) return;
+function record(el) {
   const d = open.find(x => x.id === el.dataset.id);
   drafts[d.id] = { choice: el.querySelector("[type=radio]:checked")?.value ?? null, note: el.querySelector("textarea").value,
     skip: [...el.querySelectorAll("[type=checkbox]:not(:checked)")].map(x => x.value), print: print(d) };
   say(""); save();
+}
+const chooseOwn = box => { box.closest(".pick").querySelector("[type=radio]").checked = true; };
+root.addEventListener("input", e => {
+  if (e.target.matches("textarea")) chooseOwn(e.target);
+  record(e.target.closest("details"));
 });
 
 let comments = null;
@@ -143,14 +147,17 @@ const senders = {
   },
 };
 root.addEventListener("click", async e => {
+  // Clicking the box chooses it; tabbing through it doesn't, so keyboard users keep their choice.
+  if (e.target.matches("textarea")) {
+    const el = e.target.closest("details");
+    if (drafts[el.dataset.id]?.choice !== OWN) { chooseOwn(e.target); record(el); }
+    return;
+  }
   const b = e.target.closest("button"); if (!b) return;
   if ("clear" in b.dataset) {
     const el = b.closest("details");
-    delete drafts[el.dataset.id];
     el.querySelectorAll("[type=radio]").forEach(x => { x.checked = false; });
-    el.querySelectorAll("[type=checkbox]").forEach(x => { x.checked = true; });
-    el.querySelector("textarea").value = "";
-    return save();
+    return record(el);
   }
   const list = ready(), text = message(list);
   if (b.id === "copy") {

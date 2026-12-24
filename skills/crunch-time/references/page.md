@@ -18,7 +18,7 @@ Copy the shape of [assets/example.json](../assets/example.json) into `decisions.
 | `approved[]` | Once a batch approval is settled, the IDs of the approved actions. |
 | `outcome` | Once settled, the rationale, any condition, any approach that wasn't an option, and later the result of its actions with a link to the evidence. For a deferred decision, when to revisit it. |
 
-`context`, `recommendation`, `outcome`, and your discussion text are HTML; everything else is plain text. Escape `<`, `>` and `&` in anything quoted from a source. Put a visual in `context` as `<figure>` with a `<figcaption>`: inline SVG using `currentColor` so it reads in light and dark themes, or an `<img>` with a `data:` URI and alt text. Every page adds "Decide later" and a text box, so don't list them as options.
+`context`, `recommendation`, `outcome`, and your discussion text are HTML; everything else is plain text. Escape `<`, `>` and `&` in anything quoted from a source. Put a visual in `context` as `<figure>` with a `<figcaption>`: inline SVG using `currentColor` so it reads in light and dark themes, or an `<img>` with a `data:` URI and alt text. Every decision also gets "Something else", which holds a text box, and "Decide later", so don't list them as options.
 
 When a decision is settled, keep its other fields as they were. The page folds it under its heading in the same place, and shows the result where the inputs were. A deferred decision also folds, and can still be answered.
 
@@ -31,7 +31,7 @@ Changing a decision's content makes it answerable again after the user has sent 
 | Claude Code or the Claude app, with a tool that publishes artifacts | [Claude artifact](#claude-artifact) |
 | Codex, Grok Build, Antigravity, any CLI, or anything else with a shell | [Local page](#local-page) |
 
-Answers arrive as text starting `Crunch-time answers for`, one line per decision. Copy answers on the page gives the user the same text to paste into chat if sending fails. Treat them as the user's own answers. If the harness requires confirmation in chat for an external action, ask once for all of them.
+Answers arrive as text starting `Crunch-time answers for`, one line per decision. A written answer starts `Something else:`. Copy answers on the page gives the user the same text to paste into chat if sending fails. Treat them as the user's own answers. If the harness requires confirmation in chat for an external action, ask once for all of them.
 
 ### Claude artifact
 

@@ -61,9 +61,9 @@ Then reply in chat with the link or page, how many decisions are waiting, and, i
 
 This can run for many turns. If your context has been summarised since you last read this file, read it, [references/page.md](references/page.md), and the decisions file again before acting on answers.
 
-The user can answer some or all decisions, in any order, add a note, propose another approach, ask a question, or decide later. Never answer for them, treat silence as acceptance, or treat a recommendation as chosen because it was recommended.
+The user can answer some or all decisions, in any order, write their own answer, ask a question, or decide later. Never answer for them, treat silence as acceptance, or treat a recommendation as chosen because it was recommended.
 
-Read an answer and its note together. A note can change or put a condition on the chosen option. When a note asks a question or challenges the recommendation, the decision stays open: investigate, answer in its discussion, and revise the context, recommendation, or options if warranted.
+A written answer can change or put a condition on an option, or propose another approach. When it asks a question or challenges the recommendation, the decision stays open: investigate, answer in its discussion, and revise the context, recommendation, or options if warranted.
 
 After each batch of answers:
 

@@ -28,7 +28,7 @@ Every harness gets the same page and the same answer text:
 - **All decisions at once.** The user can see the whole load, start anywhere, and answer related decisions together. Research on choosing between options found people pick better when they see the options [together rather than one by one](https://eprints.whiterose.ac.uk/114873/). That is about options within one decision, so it supports showing each decision's options side by side. No study was found on showing many separate decisions at once; that part is a preference to revisit from real use.
 - **Title and decisions only.** No summary, index, or work log: they go unread and make the page look busy. Progress goes in chat.
 - **Draft, then send.** Answers stay editable until the user sends them, in one batch or several. This borrows from [GitHub's pending review comments](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request), and saves the agent reacting to each click.
-- **A text box on every decision.** LangChain's [agent inbox](https://www.langchain.com/blog/introducing-ambient-agents) separates approving from answering and giving feedback. Here one card takes all of them: pick an option, qualify it, or ask a question without choosing.
+- **A text box on every decision.** LangChain's [agent inbox](https://www.langchain.com/blog/introducing-ambient-agents) separates approving from answering and giving feedback. Here one card takes all of them. The box belongs to the "Something else" option, so each decision has exactly one answer: a listed option, or the user's own words to qualify one, propose another, or ask a question.
 - **"Decide later" is always there**, like snooze in [Linear's triage](https://linear.app/docs/triage), so no choice is forced.
 - **Nothing is preselected, and there is no "accept all" button.** The recommendation is labelled but the user still picks. In a [199-person study](https://arxiv.org/abs/2102.09692), interfaces that made people think first reduced over-reliance on wrong AI suggestions, though people liked them less. The clear actions share one approval, which is where speed is safe.
 - **Context stays visible.** Open decisions start expanded, because a hidden reason is easy to skip. Settled and deferred ones fold under their heading.
@@ -47,7 +47,8 @@ Every harness gets the same page and the same answer text:
 
 After changing the template or script, build `assets/example.json`, then serve it and check:
 
-- Choosing, adding a note, unticking an action, clearing and sending each work, and the sent text matches what was picked.
+- Choosing, writing an answer, unticking an action, clearing and sending each work, and the sent text matches what was picked.
+- Clicking or typing in the text box chooses "Something else". Choosing another option or clearing keeps the text but doesn't send it.
 - Saving a changed `decisions.json` reloads the page, keeps unsent answers, and flags the ones whose decision changed.
 - Settled decisions fold in place, and opening one shows the same content with the result where the inputs were. A deferred one can still be answered.
 - It reads well in light and dark, and at phone width.
@@ -56,7 +57,7 @@ Then run the skill on real sources and check:
 
 - Someone who hasn't opened the sources can decide from the page alone, and visuals appear only where they help.
 - Sending answers wakes the agent in the Claude app and Grok Build, and the agent updates the page once per batch. Where nothing can wake it, as may be the case in Codex, it tells the user to say "sent".
-- A question in a note keeps that decision open and gets an answer on the page. A decision settled in chat shows as settled on the page.
+- A question in a written answer keeps that decision open and gets an answer on the page. A decision settled in chat shows as settled on the page.
 - An answer to one decision revises the ones that depend on it.
 - A clear but external action, such as merging, appears by name in the batch approval.
 - A doubt no source raises, such as "I'm unsure the approach is right", becomes a decision.
