@@ -31,20 +31,22 @@ Changing a decision's content makes it answerable again after the user has sent 
 | Claude Code or the Claude app, with a tool that publishes artifacts | [Claude artifact](#claude-artifact) |
 | Codex, Grok Build, Antigravity, any CLI, or anything else with a shell | [Local page](#local-page) |
 
+Open the page for the user as soon as it's ready, without waiting for them to click the link. Put it beside the chat if the harness can, otherwise open the URL in their default browser with the system's open command, such as `open` on macOS. Open it once; updates appear in the page already open.
+
 Answers arrive as text starting `Crunch-time answers for`, one line per decision. A written answer starts `Something else:`. Copy answers on the page gives the user the same text to paste into chat if sending fails. Treat them as the user's own answers. If the harness requires confirmation in chat for an external action, ask once for all of them.
 
 ### Claude artifact
 
 1. Run `node <skill>/scripts/page.mjs build decisions.json index.html`.
 2. Publish `index.html` as a new private artifact, then declare its capabilities as `{"comments": {}}`. Sending needs this.
-3. Send the user the link. Sending answers posts a comment to you, which starts your next turn. The first time, Claude asks the user to let the page comment for them.
+3. Open the artifact, such as with `show_pane` and its `artifact` pane in the Claude desktop app, and give the user the link too. Sending answers posts a comment to you, which starts your next turn. The first time, Claude asks the user to let the page comment for them.
 4. To update, rebuild and republish to the same artifact. Then reply to the comment in one line and resolve it.
 
 Keep the artifact private while its answers can approve work: anyone who can edit it can send answers.
 
 ### Local page
 
-1. Run `node <skill>/scripts/page.mjs serve decisions.json` in the background. It prints `PAGE <url>`, on port 4747 or a free one if that is taken. Open that beside the chat in the harness's browser if it has one, such as the in-app browser in the Codex app, and give the user the link.
+1. Run `node <skill>/scripts/page.mjs serve decisions.json` in the background. It prints `PAGE <url>`, on port 4747 or a free one if that is taken. Open that URL, such as in the in-app browser in the Codex app, and give the user the link too.
 2. Each time the user sends answers, it prints a line starting `ANSWERS` and appends it to `answers.jsonl` beside the decisions file. Watch the output for `^ANSWERS` with a tool that wakes you, such as `Monitor` in Claude Code or `notify_on_output` in Grok Build. If there is none, tell the user to say "sent" in chat, and read `answers.jsonl` at the start of every turn, handling only the lines added since you last read it.
 3. To update, save `decisions.json`, then run `node <skill>/scripts/page.mjs check decisions.json` and fix anything it reports. The open page reloads itself.
 4. Stop the server when you finish.

@@ -26,6 +26,7 @@ Every harness gets the same page and the same answer text:
 
 - **Decisions and actions are separate concepts.** Every finding becomes a decision (credible alternatives, needs judgement), an action (clear course, needs only approval), or nothing. Separating judgement from approval means a large but obvious change, such as a merge, never masquerades as a decision.
 - **All decisions at once.** The user can see the whole load, start anywhere, and answer related decisions together. Research on choosing between options found people pick better when they see the options [together rather than one by one](https://eprints.whiterose.ac.uk/114873/). That is about options within one decision, so it supports showing each decision's options side by side. No study was found on showing many separate decisions at once; that part is a preference to revisit from real use.
+- **The page opens itself.** The user asked for the page by invoking the skill, so a click to reach it is wasted. It opens once, because reopening on each update would pull focus from someone answering.
 - **Title and decisions only.** No summary, index, or work log: they go unread and make the page look busy. Progress goes in chat.
 - **Draft, then send.** Answers stay editable until the user sends them, in one batch or several. This borrows from [GitHub's pending review comments](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request), and saves the agent reacting to each click.
 - **A text box on every decision.** LangChain's [agent inbox](https://www.langchain.com/blog/introducing-ambient-agents) separates approving from answering and giving feedback. Here one card takes all of them. The box belongs to the "Something else" option, so each decision has exactly one answer: a listed option, or the user's own words to qualify one, propose another, or ask a question.
@@ -55,6 +56,7 @@ After changing the template or script, build `assets/example.json`, then serve i
 
 Then run the skill on real sources and check:
 
+- The page opens without a click, once, and updates don't open another copy.
 - Someone who hasn't opened the sources can decide from the page alone, and visuals appear only where they help.
 - Sending answers wakes the agent in the Claude app and Grok Build, and the agent updates the page once per batch. Where nothing can wake it, as may be the case in Codex, it tells the user to say "sent".
 - A question in a written answer keeps that decision open and gets an answer on the page. A decision settled in chat shows as settled on the page.

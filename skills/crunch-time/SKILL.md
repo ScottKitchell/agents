@@ -55,7 +55,7 @@ The user should be able to decide well from the page alone. For each decision, g
 - **Recommendation:** A concrete course of action, specific enough that the user could approve it as written, and the reason it best fits the known goal. State any assumption that could reverse it.
 - **Options:** Only credible choices, each with the consequence that distinguishes it. Scale detail to the stakes and how hard the choice is to reverse; a small, reversible decision may need only a short paragraph. If carrying out an option ends in an external change, such as pushing it, say so in its consequence, so that choosing it approves the change too.
 
-Then reply in chat with the link or page, how many decisions are waiting, and, if useful, one sentence on what was dropped. Don't repeat the page. Report progress on actions in chat too. If inspection finds no decisions, say so rather than manufacturing one, and skip the page unless there are actions to approve.
+Then open the page for the user and reply in chat with its link, how many decisions are waiting, and, if useful, one sentence on what was dropped. Don't repeat the page. Report progress on actions in chat too. If inspection finds no decisions, say so rather than manufacturing one, and skip the page unless there are actions to approve.
 
 ## Handle answers
 
