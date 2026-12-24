@@ -8,7 +8,7 @@ Copy the shape of [assets/example.json](../assets/example.json) into `decisions.
 
 | Field | Use |
 | --- | --- |
-| `title` | Names the task in a few words, such as "Duplicate records PR"; the page shows it as "CRUNCH-TIME: Duplicate records PR". Keep it fixed; unsent answers are stored under it. |
+| `title` | Names the task in a few words, such as "Duplicate records PR"; the page shows it as "🫵 /crunch-time: Duplicate records PR". Keep it fixed; unsent answers are stored under it. |
 | `decisions[]` | `id`, `title`, `status` (`open`, `settled`, `deferred`), `context`, `recommendation`, `options[]` of `label`, `consequence` and `recommended`. |
 | `after` | IDs of decisions whose answers could change this one. |
 | `actions[]` | On a batch approval, in place of `options` and `recommendation`: `id`, `target`, `change`, `why`, and `external: true` for anything visible outside the local workspace. The user can untick any of them, so combine steps that only make sense together. |

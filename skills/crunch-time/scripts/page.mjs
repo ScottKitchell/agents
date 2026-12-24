@@ -49,7 +49,7 @@ function render(file, host) {
   const state = JSON.parse(readFileSync(file, "utf8"));
   const bad = problems(state);
   if (bad.length) throw new Error(bad.join("\n"));
-  const title = `CRUNCH-TIME: ${state.title}`.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const title = `🫵 /crunch-time: ${state.title}`.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const page = readFileSync(template, "utf8")
     .replace("<title>Decisions</title>", () => `<title>${title}</title>`)
     .replace("/*HOST*/", host)

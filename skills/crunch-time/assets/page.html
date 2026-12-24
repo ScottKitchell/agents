@@ -91,7 +91,7 @@ const card = d => `<details class="${d.status}" id="${esc(d.id)}" data-id="${esc
   <div>${d.context}</div>${d.recommendation ? `<div class="rec"><b>Recommendation:</b> ${d.recommendation}</div>` : ""}${talk(d)}
   ${d.status === "settled" ? result(d) : inputs(d)}${d.outcome ? `<div>${d.outcome}</div>` : ""}</div></details>`;
 
-const heading = "CRUNCH-TIME: " + S.title;
+const heading = "🫵 /crunch-time: " + S.title;
 root.innerHTML = `<h1>${esc(heading)}</h1>${S.decisions.map(card).join("")}
   <footer class="row"><span id="status" role="status"></span><button id="copy">Copy answers</button><button id="send" class="go"></button></footer>`;
 
