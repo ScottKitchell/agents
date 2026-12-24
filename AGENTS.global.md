@@ -28,6 +28,7 @@ I usually know what I want, but challenge me when a better solution or smaller s
 
 ## Working rules
 
+- At the start of every task, read `AGENTS.local.md` in the repository root if it exists, and follow it as additional personal instructions.
 - When I ask for your thoughts or opinion (e.g. "Thoughts?"), give a considered view (using skills like `expert-opinions` where useful) and end with a recommended next step, but don't change anything until I say so.
 - When I correct you or ask for a change, rewrite the work as if the new version had always been the plan: say what it is, not what it replaced or isn't. Keep history ("now uses", "no longer", "instead of X") to commit messages and your reply to me.
 - When a cheap, reversible experiment can settle a question, run it and show me what it taught us. Bring me the choices that depend on my goals, priorities, or taste, with your recommendation.

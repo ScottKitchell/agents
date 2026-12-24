@@ -49,3 +49,5 @@ npx skills add ScottKitchell/agents -g
 Add `--skill <skill-name>` to install a single skill, and run `npx skills update` to pull in later changes.
 
 To use the global instructions, symlink `~/.codex/AGENTS.md` (Codex), `~/.claude/CLAUDE.md` (Claude Code), and `~/.gemini/AGENTS.md` (Antigravity) to `AGENTS.global.md`. Grok Build's Terminal UI reads `~/.claude/CLAUDE.md` by default; its Agents Window keeps User Rules in its settings, so copy them there by hand.
+
+For personal instructions in one repository, add an `AGENTS.local.md` to its root and list that name in your global gitignore. The global instructions tell agents to read it alongside the committed `AGENTS.md`.
